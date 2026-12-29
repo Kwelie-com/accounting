@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Backup &amp; Restore Manual</title>
+    <link rel="stylesheet" href="../help_style.css">
+    <link rel="stylesheet" href="../help_mock.css?v=2">
+    <script src="../help_theme.js"></script>
+</head>
+<body>
+    <div class="manual-container">
+        <nav class="side-nav">
+            <h3>On This Page</h3>
+            <ul>
+                <li><a href="#creating">Creating a Backup</a></li>
+                <li><a href="#restoring">Restoring a Backup</a></li>
+            </ul>
+            <p class="nav-link"><a href="index.html">← Main Menu</a></p>
+        </nav>
+        <main class="content-area">
+            <img src="images/kwelie.svg" alt="Logo" class="logo-header">
+            <h1>Backup &amp; Restore</h1>
+            <p>Protecting your financial data is essential. This tool helps you create backups and restore them if necessary.</p>
+            <p><strong>Navigation:</strong> <code>Administrator → Backup / Restore</code></p>
+            <div class="mock" role="img" aria-label="Backup / Restore">
+                <div class="mock__bar"><span></span><span></span><span></span><em>kwelie — Backup &amp; Restore</em></div>
+                <div class="mock__body">
+                    <div class="mock__side"><i></i><i></i><i></i><i></i><i class="on"></i></div>
+                    <div class="mock__main">
+                        <div class="mform">
+                            <div class="mform__title">Create Backup</div>
+                            <div class="mnote">Generates a compressed copy of your database.</div>
+                            <span class="mbtn mbtn--primary">Create and Download Backup</span>
+                            <hr style="border:none;border-top:1px solid var(--line);margin:4px 0">
+                            <div class="mform__title">Restore from Backup</div>
+                            <div class="mnote warn">Overwrites your current database.</div>
+                            <div class="mfile"><b>Choose backup file (.sqlite.gz)</b>No file selected — browse…</div>
+                            <div class="mfield"><span class="mlabel">Type RESTORE to confirm</span><div class="minput ph">RESTORE</div></div>
+                            <div class="mform__actions"><span class="mbtn mbtn--danger">Restore from Backup</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <h2 id="creating">Creating a Backup</h2>
+            <p>Clicking the <strong>Create and Download Backup</strong> button will generate a complete, compressed copy of your database (a <code>.sqlite.gz</code> file). It is highly recommended to do this regularly and store the downloaded file in a secure, separate location (e.g., a cloud drive, an external hard drive).</p>
+
+            <h2 id="restoring">Restoring from a Backup</h2>
+            <p>This is a powerful but dangerous action. Restoring will completely overwrite your current database with the data from the uploaded backup file.</p>
+            <div class="warning">
+                <strong>WARNING:</strong> Any data entered since the backup was created will be permanently lost. Always create a fresh backup before performing a restore.
+            </div>
+            <ol>
+                <li>Select the <code>.sqlite.gz</code> backup file you wish to restore.</li>
+                <li>Type <code>RESTORE</code> into the confirmation box to enable the button.</li>
+                <li>Click the <strong>Restore from Backup</strong> button.</li>
+            </ol>
+            <div class="note">
+                <strong>Note:</strong> As an extra safety net, the system automatically creates a server-side backup of your current database before a restore is applied. However, you should still keep your own manual backups in a separate location.
+            </div>
+        </main>
+    </div>
+</body>
+</html>

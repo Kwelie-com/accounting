@@ -1,0 +1,10 @@
+[
+    { "label": "Transactions Table", "type": "ClientStatement_TransactionsTable" },
+    { "label": "Aging Table", "type": "ClientStatement_AgingTable" },
+    { "label": "Client Name", "type": "ClientStatement_ClientName" },
+    { "label": "Client Code", "type": "ClientStatement_ClientCode" },
+    { "label": "Client Email", "type": "ClientStatement_ClientEmail" },
+    { "label": "Client Phone", "type": "ClientStatement_ClientPhone" },
+    { "label": "Client Info", "type": "ClientStatement_ClientInfo" },
+    { "label": "Statement Date", "type": "ClientStatement_StatementDate" }
+]

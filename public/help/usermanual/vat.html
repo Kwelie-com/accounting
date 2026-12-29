@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>VAT Management Manual</title>
+    <link rel="stylesheet" href="../help_style.css">
+    <link rel="stylesheet" href="../help_mock.css?v=2">
+    <script src="../help_theme.js"></script>
+</head>
+<body>
+    <div class="manual-container">
+        <nav class="side-nav">
+            <h3>On This Page</h3>
+            <ul>
+                <li><a href="#vat-rates">VAT Rates</a></li>
+                <li><a href="#vat-periods">VAT Periods</a></li>
+                <li><a href="#vat-report">VAT Report</a></li>
+            </ul>
+            <p class="nav-link"><a href="index.html">← Main Menu</a></p>
+        </nav>
+        <main class="content-area">
+            <img src="images/kwelie.svg" alt="Logo" class="logo-header">
+            <h1>VAT Management</h1>
+            <p>This section covers all features related to Value-Added Tax for registered businesses.</p>
+
+            <h2 id="vat-rates">VAT Rates</h2>
+            <p><strong>Navigation:</strong> <code>VAT → VAT Rates</code></p>
+            <p>Here you can define all the VAT percentages your business uses (e.g., a standard rate of 15%, a zero rate of 0%). You can add, edit, and delete rates, and set one rate as the default for new transactions.</p>
+            <div class="mock" role="img" aria-label="Manage VAT Rates">
+                <div class="mock__bar"><span></span><span></span><span></span><em>kwelie — Manage VAT Rates</em></div>
+                <div class="mock__body">
+                    <div class="mock__side"><i></i><i></i><i></i><i></i><i class="on"></i></div>
+                    <div class="mock__main">
+                        <div class="mtoolbar"><span class="mbtn mbtn--primary">Add VAT Rate</span></div>
+                        <div class="mtable">
+                            <div class="mtable__head" style="grid-template-columns:1.4fr 1fr 1fr 1.6fr"><span>Rate Name</span><span>Rate Value (%)</span><span>Default</span><span></span></div>
+                            <div class="mtable__row" style="grid-template-columns:1.4fr 1fr 1fr 1.6fr"><span>Standard</span><span>15%</span><span><span class="mpill mpill--ok">Default</span></span><span><span class="act"><i class="g"></i><i class="r"></i><i title="Set as Default"></i></span></span></div>
+                            <div class="mtable__row" style="grid-template-columns:1.4fr 1fr 1fr 1.6fr"><span>Reduced</span><span>5%</span><span>—</span><span><span class="act"><i class="g"></i><i class="r"></i><i title="Set as Default"></i></span></span></div>
+                            <div class="mtable__row" style="grid-template-columns:1.4fr 1fr 1fr 1.6fr"><span>Zero</span><span>0%</span><span>—</span><span><span class="act"><i class="g"></i><i class="r"></i><i title="Set as Default"></i></span></span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <p>Click <strong>Add VAT Rate</strong> to create a new rate.</p>
+            <div class="mock" role="img" aria-label="Add VAT Rate">
+                <div class="mock__bar"><span></span><span></span><span></span><em>kwelie — Add VAT Rate</em></div>
+                <div class="mock__body">
+                    <div class="mock__side"><i></i><i></i><i></i><i></i><i class="on"></i></div>
+                    <div class="mock__main">
+                        <div class="mdim">
+                            <div class="mmodal">
+                                <div class="mmodal__head">Add VAT Rate<span class="mmodal__x">&times;</span></div>
+                                <div class="mmodal__body">
+                                    <div class="mfield"><span class="mlabel">Rate Name <b>*</b></span><div class="minput ph">e.g. Standard</div></div>
+                                    <div class="mfield"><span class="mlabel">Rate Value (%) <b>*</b></span><div class="minput ph">15</div></div>
+                                    <div class="mfield"><span class="mlabel">Set as Default</span><div class="minput">☐&nbsp;&nbsp;Use for new transactions</div></div>
+                                </div>
+                                <div class="mmodal__foot"><span class="mbtn mbtn--primary">Add VAT Rate</span><span class="mbtn">Cancel</span></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <h2 id="vat-periods">VAT Periods</h2>
+            <p><strong>Navigation:</strong> <code>VAT → VAT Periods</code></p>
+            <p>You must define VAT Periods (e.g., monthly, bi-monthly) that correspond to your tax filing schedule. These periods must not overlap.</p>
+            <div class="mock" role="img" aria-label="Manage VAT Periods">
+                <div class="mock__bar"><span></span><span></span><span></span><em>kwelie — Manage VAT Periods</em></div>
+                <div class="mock__body">
+                    <div class="mock__side"><i></i><i></i><i></i><i></i><i class="on"></i></div>
+                    <div class="mock__main">
+                        <div class="mtoolbar"><span class="mbtn mbtn--primary">Add VAT Period</span></div>
+                        <div class="mtable">
+                            <div class="mtable__head" style="grid-template-columns:1.4fr 1fr 1fr 1fr 1.6fr"><span>Name</span><span>Start Date</span><span>End Date</span><span>Status</span><span></span></div>
+                            <div class="mtable__row" style="grid-template-columns:1.4fr 1fr 1fr 1fr 1.6fr"><span>Q3 2026</span><span>2026-07-01</span><span>2026-09-30</span><span><span class="mpill mpill--ok">Open</span></span><span><span class="act"><i class="g"></i><i title="Close"></i><i class="r"></i></span></span></div>
+                            <div class="mtable__row" style="grid-template-columns:1.4fr 1fr 1fr 1fr 1.6fr"><span>Q2 2026</span><span>2026-04-01</span><span>2026-06-30</span><span><span class="mpill mpill--off">Closed</span></span><span><span class="act"><i class="g"></i><i title="Reopen"></i><i class="r"></i></span></span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <p>Click <strong>Add VAT Period</strong> to create a new period. All three fields are required.</p>
+            <div class="mock" role="img" aria-label="Add VAT Period">
+                <div class="mock__bar"><span></span><span></span><span></span><em>kwelie — Add VAT Period</em></div>
+                <div class="mock__body">
+                    <div class="mock__side"><i></i><i></i><i></i><i></i><i class="on"></i></div>
+                    <div class="mock__main">
+                        <div class="mdim">
+                            <div class="mmodal">
+                                <div class="mmodal__head">Add VAT Period<span class="mmodal__x">&times;</span></div>
+                                <div class="mmodal__body">
+                                    <div class="mfield"><span class="mlabel">VAT Period Name <b>*</b></span><div class="minput ph">e.g. Q4 2026</div></div>
+                                    <div class="mfield"><span class="mlabel">Start Date <b>*</b></span><div class="minput ph">2026-10-01</div></div>
+                                    <div class="mfield"><span class="mlabel">End Date <b>*</b></span><div class="minput ph">2026-12-31</div></div>
+                                </div>
+                                <div class="mmodal__foot"><span class="mbtn mbtn--primary">Add VAT Period</span><span class="mbtn">Cancel</span></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <p><strong>Closing a Period:</strong> This is a critical step. When you close a VAT period, the system calculates the net amount payable to or receivable from the tax authority and creates a settlement journal entry. You cannot post VAT transactions to a date within a closed period. Use <strong>Reopen</strong> to reverse this if you need to make corrections.</p>
+
+            <h2 id="vat-report">VAT Report</h2>
+            <p><strong>Navigation:</strong> <code>VAT → VAT Report</code></p>
+            <p>This report provides a detailed breakdown of all VAT transactions within a selected VAT Period or Date Range, showing the calculation for VAT payable and VAT receivable. It is the primary tool for completing your tax filings.</p>
+            <div class="mock" role="img" aria-label="VAT Report">
+                <div class="mock__bar"><span></span><span></span><span></span><em>kwelie — VAT Report</em></div>
+                <div class="mock__body">
+                    <div class="mock__side"><i></i><i></i><i></i><i></i><i class="on"></i></div>
+                    <div class="mock__main">
+                        <div class="mform">
+                            <div class="mform__title">VAT Report</div>
+                            <div class="mfield"><span class="mlabel">VAT Period</span><div class="mselect">Q3 2026</div></div>
+                            <div class="mgrid2">
+                                <div class="mfield"><span class="mlabel">Start Date</span><div class="minput ph">2026-07-01</div></div>
+                                <div class="mfield"><span class="mlabel">End Date</span><div class="minput ph">2026-09-30</div></div>
+                            </div>
+                            <div class="mform__actions"><span class="mbtn mbtn--primary">Generate VAT Report</span><span class="mbtn mbtn--gold">Generate VAT Report PDF</span></div>
+                        </div>
+                        <div class="mreport">
+                            <div class="mreport__title">VAT Report Results</div>
+                            <div class="mreport__sub">Q3 2026</div>
+                            <div class="mreport__row"><span>Output VAT (on sales)</span><span>14,430.00</span></div>
+                            <div class="mreport__row"><span>Input VAT (on purchases)</span><span>6,120.00</span></div>
+                            <div class="mreport__row total"><span>Pay VAT</span><span>8,310.00</span></div>
+                        </div>
+                        <div class="mnote">The report also includes a <b>Transaction Listing by VAT Rate</b>. Depending on the result, the remark will read <b>Pay VAT of …</b>, <b>Refundable VAT of …</b>, or <b>No VAT payable or credit at this time.</b></div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+</body>
+</html>

@@ -1,0 +1,15 @@
+{
+"title": "Client Process Parameters",
+"fields": [
+{
+"type": "select",
+"name": "process_id",
+"label": "Select Process (Job Card/Delivery Note)",
+"optionsEndpoint": "ajax=list_client_processes"
+}
+],
+"buttons": [
+{ "label": "Cancel", "action": "close" },
+{ "label": "Generate PDF", "action": "submit" }
+]
+}

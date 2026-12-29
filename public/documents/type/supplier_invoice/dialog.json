@@ -1,0 +1,15 @@
+{
+"title": "Supplier Invoice Parameters",
+"fields": [
+{
+"type": "select",
+"name": "bill_id",
+"label": "Select Supplier Invoice",
+"optionsEndpoint": "ajax=list_supplier_invoices"
+}
+],
+"buttons": [
+{ "label": "Cancel", "action": "close" },
+{ "label": "Generate PDF", "action": "submit" }
+]
+}

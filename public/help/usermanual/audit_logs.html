@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Audit Logs Manual</title>
+    <link rel="stylesheet" href="../help_style.css">
+    <link rel="stylesheet" href="../help_mock.css?v=2">
+    <script src="../help_theme.js"></script>
+</head>
+<body>
+    <div class="manual-container">
+        <nav class="side-nav">
+            <h3>On This Page</h3>
+            <ul>
+                <li><a href="#overview">Overview</a></li>
+                <li><a href="#viewing">Viewing Audit Logs</a></li>
+                <li><a href="#adding">Adding Audit Logs</a></li>
+            </ul>
+            <p class="nav-link"><a href="index.html">← Main Menu</a></p>
+        </nav>
+        <main class="content-area">
+            <img src="images/kwelie.svg" alt="Logo" class="logo-header">
+            <h1>Audit Logs</h1>
+            <p>The Audit Log is a tamper-evident trail of the actions taken in the system. It records who did what, to which record, and when.</p>
+
+            <h2 id="overview">Overview</h2>
+            <p><strong>Navigation:</strong> <code>Administrator → Audit Logs</code></p>
+            <p>Many actions in the system — creating or deleting records, closing periods, changing settings — are automatically written to the audit log. Each entry captures the <strong>User</strong>, the <strong>Action</strong>, the <strong>Entity</strong> and its ID, any <strong>Additional Info</strong>, and a <strong>Timestamp</strong>. This provides a reliable history for reconciliation, dispute resolution, and compliance.</p>
+            <div class="note">
+                <strong>Note:</strong> Entries written automatically by the system are marked as <strong>System Log</strong> and cannot be deleted, which protects the integrity of the trail.
+            </div>
+
+            <h2 id="viewing">Viewing Audit Logs</h2>
+            <p>The Audit Logs screen lists all entries, most recent first. Use <strong>Toggle Filters</strong> to narrow the list by user, action, entity, or date range.</p>
+            <div class="mock" role="img" aria-label="Audit Logs">
+                <div class="mock__bar"><span></span><span></span><span></span><em>kwelie — Audit Logs</em></div>
+                <div class="mock__body">
+                    <div class="mock__side"><i></i><i></i><i></i><i></i><i class="on"></i></div>
+                    <div class="mock__main">
+                        <div class="mtoolbar">
+                            <span class="mbtn mbtn--primary">Add Audit Log</span>
+                            <span class="mbtn">Toggle Filters</span>
+                            <span class="mspace"></span>
+                        </div>
+                        <div class="mform">
+                            <div class="mgrid2">
+                                <div class="mfield"><span class="mlabel">User ID</span><div class="minput ph">e.g. 1</div></div>
+                                <div class="mfield"><span class="mlabel">Action</span><div class="minput ph">e.g. create</div></div>
+                                <div class="mfield"><span class="mlabel">Entity</span><div class="minput ph">e.g. journal_entry</div></div>
+                                <div class="mfield"><span class="mlabel">Entity ID</span><div class="minput ph">e.g. 42</div></div>
+                            </div>
+                            <div class="mgrid2">
+                                <div class="mfield"><span class="mlabel">Start Date</span><div class="minput ph">2026-07-01</div></div>
+                                <div class="mfield"><span class="mlabel">End Date</span><div class="minput ph">2026-09-30</div></div>
+                            </div>
+                            <div class="mform__actions"><span class="mbtn mbtn--primary">Filter</span><span class="mbtn">Reset</span></div>
+                        </div>
+                        <div class="mtable">
+                            <div class="mtable__head" style="grid-template-columns:0.8fr 1fr 1fr 0.8fr 1.6fr 1fr 0.9fr"><span>User</span><span>Action</span><span>Entity</span><span>Entity ID</span><span>Additional Info</span><span>Timestamp</span><span></span></div>
+                            <div class="mtable__row" style="grid-template-columns:0.8fr 1fr 1fr 0.8fr 1.6fr 1fr 0.9fr"><span>admin</span><span>create</span><span>journal_entry</span><span>42</span><span>New journal entry</span><span>2026-09-15 10:24</span><span><span class="act"><i class="r" title="Delete"></i></span></span></div>
+                            <div class="mtable__row" style="grid-template-columns:0.8fr 1fr 1fr 0.8fr 1.6fr 1fr 0.9fr"><span>system</span><span>close_period</span><span>financial_period</span><span>3</span><span>Period closed</span><span>2026-07-01 09:00</span><span><span class="act"><i title="System Log"></i></span></span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <p>The available actions for each entry are:</p>
+            <ul>
+                <li><strong>Delete:</strong> Remove a manually-added (non-system) entry. System entries cannot be deleted.</li>
+                <li><strong>System Log:</strong> A marker showing the entry was written automatically by the system.</li>
+            </ul>
+
+            <h2 id="adding">Adding Audit Logs</h2>
+            <p>You can also record a manual note in the audit log. Click <strong>Add Audit Log</strong> to open the form.</p>
+            <div class="mock" role="img" aria-label="Add Audit Log">
+                <div class="mock__bar"><span></span><span></span><span></span><em>kwelie — Add Audit Log</em></div>
+                <div class="mock__body">
+                    <div class="mock__side"><i></i><i></i><i></i><i></i><i class="on"></i></div>
+                    <div class="mock__main">
+                        <div class="mdim">
+                            <div class="mmodal">
+                                <div class="mmodal__head">Add Audit Log<span class="mmodal__x">&times;</span></div>
+                                <div class="mmodal__body">
+                                    <div class="mfield"><span class="mlabel">Action <b>*</b></span><div class="minput ph">e.g. manual_adjustment</div></div>
+                                    <div class="mfield"><span class="mlabel">Entity</span><div class="minput ph">e.g. journal_entry</div></div>
+                                    <div class="mfield"><span class="mlabel">Entity ID</span><div class="minput ph">e.g. 42</div></div>
+                                    <div class="mfield"><span class="mlabel">Additional Info</span><div class="mtextarea">Describe the action…</div></div>
+                                </div>
+                                <div class="mmodal__foot"><span class="mbtn mbtn--primary">Add Audit Log</span><span class="mbtn">Cancel</span></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="note">
+                <strong>Note:</strong> Manual entries are attributed to the user who adds them and can be deleted later, unlike automatic system entries.
+            </div>
+        </main>
+    </div>
+</body>
+</html>

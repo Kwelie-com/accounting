@@ -1,0 +1,10 @@
+{
+  "name": "VAT Report",
+  "toolbar": "toolbar.json",
+  "property": "property.json",
+  "dialog": "dialog.json",
+  "dialogPhp": "dialog.php",
+  "fpdf": "fpdf.php",
+  "objectsJs": "objects.js"
+}
+

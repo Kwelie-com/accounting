@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Supplier Statements</title>
+    <link rel="stylesheet" href="../help_style.css">
+    <link rel="stylesheet" href="../help_mock.css?v=2">
+    <script src="../help_theme.js"></script>
+</head>
+<body>
+    <div class="manual-container">
+        <nav class="side-nav">
+            <h3>On This Page</h3>
+            <ul>
+                <li><a href="#overview">Overview</a></li>
+                <li><a href="#individual">Individual Statement</a></li>
+                <li><a href="#reading">Reading a Statement</a></li>
+            </ul>
+            <p class="nav-link"><a href="index.html">← Supplier Manual Menu</a></p>
+        </nav>
+        <main class="content-area">
+            <img src="images/kwelie.svg" alt="Logo" class="logo-header">
+            <h1>6. Supplier Statements</h1>
+            <h2 id="overview">Overview</h2>
+            <p><strong>Navigation:</strong> <code>Suppliers -> Bulk Statements</code>, or the <strong>Statement</strong> action on a supplier (Manage Suppliers or Supplier History).</p>
+            <p>Supplier statements show each supplier's account activity over a period and how much you currently owe them. You can generate a statement for a single supplier, or a list of all suppliers in bulk.</p>
+            <h3>Bulk Supplier Statements</h3>
+            <p>On the <strong>Bulk Supplier Statements</strong> screen, choose a <strong>Statements as of Date</strong>, optionally tick <strong>Include suppliers with a zero balance</strong>, and click <strong>Generate Supplier List</strong>. The result lists every supplier's <strong>Balance Owed</strong> as of that date, with a <strong>View</strong> link (opens the individual statement) and a <strong>Print Statement</strong> button (PDF) per supplier.</p>
+            <div class="mock" role="img" aria-label="Bulk Supplier Statements">
+                <div class="mock__bar"><span></span><span></span><span></span><em>kwelie — Bulk Supplier Statements</em></div>
+                <div class="mock__body">
+                    <div class="mock__side"><i></i><i></i><i class="on"></i><i></i><i></i></div>
+                    <div class="mock__main">
+                        <div class="mform">
+                            <div class="mfield"><span class="mlabel">Statements as of Date</span><div class="minput">2026-10-01</div></div>
+                            <div class="mform__actions"><span class="mbtn mbtn--primary">Generate Supplier List</span></div>
+                        </div>
+                        <div class="mtable">
+                            <div class="mtable__head"><span>Supplier Name</span><span>Account Code</span><span>Balance Owed</span><span>Actions</span><span></span></div>
+                            <div class="mtable__row"><span>Acme Steel</span><span>SUP001</span><span>2,313.00</span><span><span class="act"><i class="g"></i><i></i></span></span><span></span></div>
+                            <div class="mtable__row"><span>Globex Office Supplies</span><span>SUP002</span><span>1,250.00</span><span><span class="act"><i class="g"></i><i></i></span></span><span></span></div>
+                            <div class="mtable__row"><span>Initech Fuels</span><span>SUP003</span><span>0.00</span><span><span class="act"><i class="g"></i><i></i></span></span><span></span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <h2 id="individual">Individual Statement</h2>
+            <p>The <strong>Supplier Statement</strong> screen (opened via the Statement action on a supplier, or the View link in the bulk list) asks for a <strong>Supplier</strong> and a <strong>Statement as of Date</strong>. Click <strong>Generate Statement</strong> to see:</p>
+            <ul>
+                <li><strong>Transactions</strong> — every movement on the supplier's Accounts Payable account up to the date: <strong>Date</strong>, <strong>Description</strong>, <strong>Debit (Payable ↓)</strong>, <strong>Credit (Payable ↑)</strong>, and the running <strong>Balance</strong>.</li>
+                <li><strong>Aging (Outstanding Balance)</strong> — how long each unpaid invoice has been outstanding, in <strong>Current</strong>, <strong>30 Days</strong>, <strong>60 Days</strong>, <strong>90 Days</strong>, and <strong>120+ Days</strong> buckets, with the <strong>Total Due</strong>.</li>
+            </ul>
+            <p>Once a statement is generated, <strong>Generate Statement PDF</strong> prints it using a supplier-statement layout.</p>
+            <div class="mock" role="img" aria-label="Supplier Statement">
+                <div class="mock__bar"><span></span><span></span><span></span><em>kwelie — Supplier Statement</em></div>
+                <div class="mock__body">
+                    <div class="mock__side"><i></i><i></i><i class="on"></i><i></i><i></i></div>
+                    <div class="mock__main">
+                        <div class="mform">
+                            <div class="mgrid2">
+                                <div class="mfield"><span class="mlabel">Supplier</span><div class="mselect">Acme Steel (SUP001)</div></div>
+                                <div class="mfield"><span class="mlabel">Statement as of Date</span><div class="minput">2026-10-01</div></div>
+                            </div>
+                            <div class="mform__actions"><span class="mbtn mbtn--primary">Generate Statement</span><span class="mbtn mbtn--gold">Generate Statement PDF</span></div>
+                        </div>
+                        <div class="mreport">
+                            <div class="mreport__title">Statement for Acme Steel as of 2026-10-01</div>
+                            <div class="mreport__sub">Transactions</div>
+                            <div class="mreport__row"><span>2026-09-12 — Supplier Invoice #BILL00001</span><span>5,313.00</span></div>
+                            <div class="mreport__row"><span>2026-09-25 — Supplier Payment #PAY00001</span><span>-3,000.00</span></div>
+                            <div class="mreport__row total"><span>Balance (what you owe)</span><span>2,313.00</span></div>
+                        </div>
+                        <div class="mstat">
+                            <div><small>Current</small><strong>2,313.00</strong></div>
+                            <div><small>30 Days</small><strong>0.00</strong></div>
+                            <div><small>60 Days</small><strong>0.00</strong></div>
+                            <div><small>90 Days</small><strong>0.00</strong></div>
+                            <div><small>120+ Days</small><strong>0.00</strong></div>
+                            <div><small>Total Due</small><strong>2,313.00</strong></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <h2 id="reading">Reading a Statement</h2>
+            <div class="note"><strong>Accounts Payable sign convention:</strong> A supplier's balance is what you <em>owe</em> them. The running balance is calculated as <strong>credits − debits</strong> (the opposite of client statements) — invoices (credits to AP) increase what you owe, payments and debit notes (debits to AP) reduce it. A positive balance is an amount payable.</div>
+            <p>The <strong>aging breakdown</strong> uses the outstanding amount (grand total − amount paid) of each unpaid invoice, helping you prioritise payments: the Current bucket holds invoices not yet due, and the 30/60/90/120+ buckets show how long overdue invoices have been outstanding.</p>
+        </main>
+    </div>
+</body>
+</html>

@@ -1,0 +1,16 @@
+[
+    {
+        "name": "Exo",
+        "family": "Exo",
+        "files": {
+            "regular": "Exo-Regular.ttf"
+        }
+    },
+    {
+        "name": "Ubuntu",
+        "family": "Ubuntu",
+        "files": {
+            "regular": "Ubuntu-Regular.ttf"
+        }
+    }
+]

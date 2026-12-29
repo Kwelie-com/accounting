@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Managing Suppliers</title>
+    <link rel="stylesheet" href="../help_style.css">
+    <link rel="stylesheet" href="../help_mock.css?v=2">
+    <script src="../help_theme.js"></script>
+</head>
+<body>
+    <div class="manual-container">
+        <nav class="side-nav">
+            <h3>On This Page</h3>
+            <ul>
+                <li><a href="#overview">Overview</a></li>
+                <li><a href="#adding">Adding a Supplier</a></li>
+                <li><a href="#history">Supplier History</a></li>
+                <li><a href="#actions">Supplier Actions</a></li>
+            </ul>
+            <p class="nav-link"><a href="index.html">← Supplier Manual Menu</a></p>
+        </nav>
+        <main class="content-area">
+            <img src="images/kwelie.svg" alt="Logo" class="logo-header">
+            <h1>1. Managing Suppliers</h1>
+            <h2 id="overview">Overview</h2>
+            <p><strong>Navigation:</strong> <code>Suppliers -> Manage Suppliers</code></p>
+            <p>This is the central screen for viewing all your suppliers. From here you can filter, sort, and access individual supplier actions. The list shows each supplier's <strong>Supplier Code</strong>, <strong>Name</strong>, <strong>Contact</strong>, <strong>Email</strong>, <strong>Phone</strong>, and <strong>Information</strong> (address/notes — hover for the full text, or use the copy icon to copy it). Columns are sortable by clicking their headers, and the <strong>Toggle Filters</strong> button reveals filter fields for Supplier Code, Supplier Name, Email, Phone, and Information.</p>
+            <div class="mock" role="img" aria-label="Manage Suppliers list">
+                <div class="mock__bar"><span></span><span></span><span></span><em>kwelie — Manage Suppliers</em></div>
+                <div class="mock__body">
+                    <div class="mock__side"><i></i><i></i><i class="on"></i><i></i><i></i></div>
+                    <div class="mock__main">
+                        <div class="mtoolbar">
+                            <span class="mbtn mbtn--primary">+ Add New Supplier</span>
+                            <span class="mbtn">Toggle Filters</span>
+                            <span class="mspace"></span>
+                            <span class="msearch">Filter</span>
+                        </div>
+                        <div class="mtable">
+                            <div class="mtable__head"><span>Code</span><span>Name</span><span>Contact</span><span>Email</span><span>Actions</span></div>
+                            <div class="mtable__row"><span>SUP001</span><span>Acme Steel</span><span>J. Smith</span><span>orders@acme.co</span><span><span class="act"><i class="g"></i><i></i><i class="r"></i></span></span></div>
+                            <div class="mtable__row"><span>SUP002</span><span>Globex Office Supplies</span><span>P. Naidoo</span><span>ap@globex.com</span><span><span class="act"><i class="g"></i><i></i><i class="r"></i></span></span></div>
+                            <div class="mtable__row"><span>SUP003</span><span>Initech Fuels</span><span>T. Botha</span><span>billing@initech.com</span><span><span class="act"><i class="g"></i><i></i><i class="r"></i></span></span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <h2 id="adding">Adding a New Supplier</h2>
+            <p>Click the <strong>Add New Supplier</strong> button to open the form. The required fields are <strong>Supplier Account Code</strong> and <strong>Supplier Name</strong>.</p>
+            <ul>
+                <li><strong>Supplier Account Code</strong> (required): letters, numbers, underscores, and hyphens only (max 20 characters). This becomes the per-supplier Liability sub-account code under the Accounts Payable parent (2110).</li>
+                <li><strong>Supplier Name</strong> (required): must be unique.</li>
+                <li><strong>Contact Person</strong>, <strong>Phone Number</strong>, <strong>Email Address</strong>: optional contact details.</li>
+                <li><strong>Supplier Information (Address, Notes, etc.)</strong>: free-text details such as the supplier's address and tax number.</li>
+            </ul>
+            <div class="mock" role="img" aria-label="Add New Supplier form">
+                <div class="mock__bar"><span></span><span></span><span></span><em>kwelie — Add New Supplier</em></div>
+                <div class="mock__body">
+                    <div class="mock__side"><i></i><i></i><i class="on"></i><i></i><i></i></div>
+                    <div class="mock__main">
+                        <div class="mform">
+                            <div class="mform__title">Add New Supplier</div>
+                            <div class="mfield"><span class="mlabel">Supplier Account Code <b>*</b></span><div class="minput ph">e.g. SUP001</div></div>
+                            <div class="mfield"><span class="mlabel">Supplier Name <b>*</b></span><div class="minput ph">e.g. Acme Steel</div></div>
+                            <div class="mgrid2">
+                                <div class="mfield"><span class="mlabel">Contact Person</span><div class="minput ph">J. Smith</div></div>
+                                <div class="mfield"><span class="mlabel">Phone Number</span><div class="minput ph">+27 11 000 0000</div></div>
+                            </div>
+                            <div class="mfield"><span class="mlabel">Email Address</span><div class="minput ph">orders@acme.co</div></div>
+                            <div class="mfield"><span class="mlabel">Supplier Information (Address, Notes, etc.)</span><div class="mtextarea">Address, tax number, notes…</div></div>
+                            <div class="mform__actions"><span class="mbtn mbtn--primary">Add Supplier</span><span class="mbtn">Cancel</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="note"><strong>Automatic Account Creation:</strong> When you create a new supplier, the system automatically creates a corresponding <strong>Liability</strong> sub-account for them under your main "Accounts Payable" account (2110). This is how the system tracks how much you owe each individual supplier.</div>
+            <h2 id="history">Supplier History</h2>
+            <p>Click <strong>History</strong> on a supplier to open a complete audit trail of every action taken related to that supplier — supplier edits, purchase requests, goods receipts, invoices, debit notes, and payments. Each row shows the <strong>Timestamp</strong>, <strong>User</strong>, <strong>Action</strong>, <strong>Entity</strong>, and <strong>Details</strong>. From the history screen you can also jump straight to the supplier's <strong>Statement</strong>.</p>
+            <h2 id="actions">Supplier Actions</h2>
+            <p>From the "Manage Suppliers" list, you have several actions for each supplier:</p>
+            <ul>
+                <li><strong>History:</strong> View the complete audit trail for this supplier (see above).</li>
+                <li><strong>Edit:</strong> Modify the supplier's name, contact person, phone, email, and information. The Supplier Account Code is locked and cannot be changed after creation.</li>
+                <li><strong>Delete:</strong> Remove a supplier. This is only possible if there are no transactions on their Accounts Payable account; the main Accounts Payable supplier record itself can never be deleted.</li>
+                <li><strong>Statement:</strong> Quickly generate a financial statement for this specific supplier (see <a href="statements.html">Supplier Statements</a>).</li>
+                <li><strong>Documents:</strong> View the files attached to this supplier (receipts, tax clearance, etc.).</li>
+            </ul>
+        </main>
+    </div>
+</body>
+</html>

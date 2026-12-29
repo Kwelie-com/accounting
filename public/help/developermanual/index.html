@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Developer Manual</title>
+    <link rel="stylesheet" href="../help_style.css">
+</head>
+<body>
+    <img src="images/kwelie_logo.svg" alt="KWELIE Logo" class="logo-main">
+    <h1>Developer Manual</h1>
+    <p>This manual covers the architecture, module system, and development guidelines for
+    extending the KWELIE Accounting System. It describes the hook system, the service container,
+    how to build a module, how to add custom document types, and how to expose your module to the
+    AI assistant and REST API.</p>
+
+    <div class="toc-grid">
+        <div class="toc-section">
+            <h3><a href="module_creation.html">1. Creating a Module</a></h3>
+            <p>The primary way to extend the system. Build a complete module: manifest,
+            init/deinit, pages, hooks, widgets, settings tabs, and AI actions.</p>
+        </div>
+        <div class="toc-section">
+            <h3><a href="hooks.html">2. Using the Hook System</a></h3>
+            <p>Inject functionality into the core without modifying its files. The
+            dispatch/gather modes, the <code>do_action()</code> helper, and every hook point the
+            core fires.</p>
+        </div>
+        <div class="toc-section">
+            <h3><a href="document_types.html">3. Custom Document Types</a></h3>
+            <p>Add new, data-driven PDF document types to the Document Editor &mdash; toolbar,
+            property panel, canvas preview, and FPDF renderer.</p>
+        </div>
+        <div class="toc-section">
+            <h3><a href="ai_development.html">4. Developing with AI</a></h3>
+            <p>Expose your module's actions to the AI assistant and REST API through the
+            <code>REGISTER_MODULE_ACTIONS</code> hook, and use an LLM as a development partner.</p>
+        </div>
+    </div>
+
+    <h2 id="core-concepts">Core Concepts</h2>
+    <div class="note">
+        <p><strong>Key Directory Structure:</strong></p>
+        <ul>
+            <li><code>public/</code>: Web-accessible files (CSS, JS, user-facing PHP pages). The
+            web server's document root points here.</li>
+            <li><code>private/</code>: Secure application logic and data. Not web-accessible.</li>
+            <li><code>private/core/</code>: The core application files, including
+            <code>hooks.php</code> (the <code>HookService</code>) and
+            <code>services.php</code> (the <code>AppServices</code> container).
+            <strong>Do not modify these files.</strong></li>
+            <li><code>private/modules/</code>: Where installed modules live at runtime
+            (<code>MODULES_PATH</code>). This is where your module runs.</li>
+            <li><code>MODULES/</code>: The module <em>source</em> at the repo root (AIChat, Bank,
+            Client, Supplier). Not the runtime path &mdash; installed copies load from
+            <code>private/modules/</code>.</li>
+        </ul>
+        <p><strong>Global Variables:</strong> In most scripts, the database connection is available
+        as <code>$pdo</code>. The active <code>HookService</code> is stored in the service
+        container and retrieved with <code>AppServices::get('hooks')</code>.</p>
+        <p><strong>The two extension mechanisms:</strong> modules plug into the core through
+        <em>hooks</em> (event listeners fired at fixed points) and through <em>data</em> (rows in
+        the <code>modules</code>, <code>menu_items</code>, <code>roles</code>, and
+        <code>accounts</code> tables, plus files copied into <code>public/</code>). Both are driven
+        by the module's <code>module.json</code> manifest and its <code>init.php</code> /
+        <code>deinit.php</code> lifecycle scripts.</p>
+    </div>
+</body>
+</html>

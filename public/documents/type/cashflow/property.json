@@ -1,0 +1,154 @@
+{
+  "properties": {
+    "CFTable": [
+      {
+        "label": "X:",
+        "type": "number",
+        "id": "cftable-x",
+        "step": "0.01"
+      },
+      {
+        "label": "Y:",
+        "type": "number",
+        "id": "cftable-y",
+        "step": "0.01"
+      },
+      {
+        "label": "W:",
+        "type": "number",
+        "id": "cftable-w",
+        "step": "0.01"
+      },
+      {
+        "label": "H:",
+        "type": "number",
+        "id": "cftable-h",
+        "step": "0.01"
+      },
+      {
+        "label": "Table Border Show",
+        "type": "checkbox",
+        "id": "cftable-bordershow"
+      },
+      {
+        "label": "Table Border Color",
+        "type": "color",
+        "id": "cftable-bordercolor"
+      },
+      {
+        "label": "Table Border Width",
+        "type": "number",
+        "id": "cftable-borderwidth",
+        "step": "0.01"
+      },
+      {
+        "label": "Table Header Font Family",
+        "type": "select",
+        "id": "cftable-headerfontfam",
+        "options": [
+          { "value": "Courier",     "text": "Courier" },
+          { "value": "Helvetica",   "text": "Helvetica / Arial" },
+          { "value": "Times",       "text": "Times" }
+        ]
+      },
+      {
+        "label": "Table Header Bold",
+        "type": "checkbox",
+        "id": "cftable-headerBold"
+      },
+      {
+        "label": "Table Header Italic",
+        "type": "checkbox",
+        "id": "cftable-headerItalic"
+      },
+      {
+        "label": "Table Header Underline",
+        "type": "checkbox",
+        "id": "cftable-headerUnderline"
+      },
+      {
+        "label": "Table Header Font Size",
+        "type": "number",
+        "id": "cftable-headerfontsize",
+        "step": "0.5"
+      },
+      {
+        "label": "Table Header Font Color",
+        "type": "color",
+        "id": "cftable-headerfontcolor"
+      },
+      {
+        "label": "Table Header Fill",
+        "type": "checkbox",
+        "id": "cftable-headerfill"
+      },
+      {
+        "label": "Table Header Fill Color",
+        "type": "color",
+        "id": "cftable-headerfillcolor"
+      },
+      {
+        "label": "Table Data Font Family",
+        "type": "select",
+        "id": "cftable-datafontfam",
+        "options": [
+          { "value": "Courier",     "text": "Courier" },
+          { "value": "Helvetica",   "text": "Helvetica / Arial" },
+          { "value": "Times",       "text": "Times" }
+        ]
+      },
+      {
+        "label": "Table Data Bold",
+        "type": "checkbox",
+        "id": "cftable-dataBold"
+      },
+      {
+        "label": "Table Data Italic",
+        "type": "checkbox",
+        "id": "cftable-dataItalic"
+      },
+      {
+        "label": "Table Data Underline",
+        "type": "checkbox",
+        "id": "cftable-dataUnderline"
+      },
+      {
+        "label": "Table Data Font Size",
+        "type": "number",
+        "id": "cftable-datafontsize",
+        "step": "0.5"
+      },
+      {
+        "label": "Table Data Font color",
+        "type": "color",
+        "id": "cftable-datafontcolor"
+      },
+      {
+        "label": "Table Data Fill",
+        "type": "select",
+        "id": "cftable-datafill",
+        "options": [
+          { "value": "none",   "text": "None" },
+          { "value": "solid",  "text": "Fill" },
+          { "value": "stripe", "text": "Even/Odd" }
+        ]
+      },
+      {
+        "label": "Table Data Fill color",
+        "type": "color",
+        "id": "cftable-datafillcolor"
+      },
+      {
+        "label": "Table Data Secondary Fill color",
+        "type": "color",
+        "id": "cftable-datafillcolor2"
+      },
+      {
+        "label": "Columns",
+        "type": "columns",
+        "id": "cftable-columns-editor"
+      }
+    ]
+  }
+}
+

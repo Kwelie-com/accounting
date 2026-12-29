@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Managing Clients</title>
+<link rel="stylesheet" href="../help_style.css">
+<link rel="stylesheet" href="../help_mock.css?v=2">
+    <script src="../help_theme.js"></script>
+</head>
+<body>
+<div class="manual-container">
+<nav class="side-nav">
+<h3>On This Page</h3>
+<ul>
+<li><a href="#overview">Overview</a></li>
+<li><a href="#adding">Adding a Client</a></li>
+<li><a href="#editing">Editing a Client</a></li>
+<li><a href="#history">Client History</a></li>
+<li><a href="#actions">Client Actions</a></li>
+</ul>
+<p class="nav-link"><a href="index.html">← Client Manual Menu</a></p>
+</nav>
+<main class="content-area">
+<img src="images/kwelie.svg" alt="Logo" class="logo-header">
+<h1>1. Managing Clients</h1>
+
+<h2 id="overview">Overview</h2>
+<p><strong>Navigation:</strong> <code>Clients -> Manage Clients</code></p>
+<p>This is the central screen for viewing all your clients. The table lists each client's <strong>Client Code</strong>, <strong>Name</strong>, <strong>Email</strong>, <strong>Phone</strong>, and <strong>Information</strong>, with an <strong>Actions</strong> column on the right. The column headers are clickable and sort the list (click again to reverse the order).</p>
+<p>The <strong>Information</strong> column shows the first line of the client's notes; hover over a cell to see the full text, and use the 📋 icon to copy it to the clipboard.</p>
+<div class="mock" role="img" aria-label="Manage Clients list">
+<div class="mock__bar"><span></span><span></span><span></span><em>kwelie — Manage Clients</em></div>
+<div class="mock__body">
+<div class="mock__side"><i></i><i></i><i class="on"></i><i></i><i></i></div>
+<div class="mock__main">
+<div class="mtoolbar">
+<span class="mbtn mbtn--primary">Add New Client</span>
+<span class="mbtn">Toggle Filters</span>
+<span class="mspace"></span>
+</div>
+<div class="mtable">
+<div class="mtable__head"><span>Client Code</span><span>Name</span><span>Email</span><span>Information</span><span></span></div>
+<div class="mtable__row"><span>ACME</span><span>Acme Corp</span><span>billing@acme.co</span><span>12 Main Rd, Johannesburg</span><span><span class="act"><i class="g"></i><i></i><i class="r"></i></span></span></div>
+<div class="mtable__row"><span>GLOBEX</span><span>Globex</span><span>ap@globex.com</span><span>45 Harbor St, Cape Town</span><span><span class="act"><i class="g"></i><i></i><i class="r"></i></span></span></div>
+<div class="mtable__row"><span>INITECH</span><span>Initech</span><span>accounts@initech.com</span><span>7 Park Ave, Durban</span><span><span class="act"><i class="g"></i><i></i><i class="r"></i></span></span></div>
+</div>
+</div>
+</div>
+</div>
+<p>Use the <strong>Toggle Filters</strong> button to reveal the filter form (<strong>Client Code</strong>, <strong>Client Name</strong>, <strong>Email</strong>, <strong>Phone</strong>, <strong>Information</strong>) with <strong>Filter</strong> and <strong>Reset</strong> buttons. Active filters are summarised in the "Applied Filters" line above the table. The pagination controls at the bottom let you move between pages and change the number of results shown per page.</p>
+
+<h2 id="adding">Adding a Client</h2>
+<p>Click the <strong>Add New Client</strong> button to open the form in a dialog. The fields are:</p>
+<ul>
+<li><strong>Client Account Code</strong> (required) — letters, numbers, underscores, and hyphens only, up to 20 characters. This code becomes the code of the client's receivables account.</li>
+<li><strong>Client Name</strong> (required)</li>
+<li><strong>Phone Number</strong></li>
+<li><strong>Email Address</strong></li>
+<li><strong>Client Information (Address, Notes, etc.)</strong></li>
+</ul>
+<p>The Account Code and the Name must each be unique across your clients. Click <strong>Add Client</strong> to save.</p>
+<div class="mock" role="img" aria-label="Add New Client form">
+<div class="mock__bar"><span></span><span></span><span></span><em>kwelie — Add New Client</em></div>
+<div class="mock__body">
+<div class="mock__side"><i></i><i></i><i class="on"></i><i></i><i></i></div>
+<div class="mock__main">
+<div class="mform">
+<div class="mform__title">Add New Client</div>
+<div class="mfield"><span class="mlabel">Client Account Code <b>*</b></span><div class="minput ph">e.g. ACME</div></div>
+<div class="mfield"><span class="mlabel">Client Name <b>*</b></span><div class="minput ph">e.g. Acme Corp</div></div>
+<div class="mgrid2">
+<div class="mfield"><span class="mlabel">Phone Number</span><div class="minput ph">+27 11 000 0000</div></div>
+<div class="mfield"><span class="mlabel">Email Address</span><div class="minput ph">billing@acme.co</div></div>
+</div>
+<div class="mfield"><span class="mlabel">Client Information (Address, Notes, etc.)</span><div class="mtextarea">12 Main Rd, Johannesburg</div></div>
+<div class="mform__actions"><span class="mbtn mbtn--primary">Add Client</span><span class="mbtn">Cancel</span></div>
+</div>
+</div>
+</div>
+</div>
+<div class="note">
+<strong>Automatic Account Creation:</strong> When you create a new client, the system automatically creates a corresponding sub-account for them under your main Accounts Receivable account, using the client's Account Code. This is how the system tracks how much each individual client owes you.</div>
+
+<h2 id="editing">Editing a Client</h2>
+<p>Click <strong>Edit</strong> on a client row to open the edit dialog. The <strong>Client Account Code</strong> is shown but locked — it cannot be changed. You can update the <strong>Client Name</strong>, <strong>Phone Number</strong>, <strong>Email Address</strong>, and <strong>Client Information</strong>, then click <strong>Save Changes</strong>.</p>
+<p>If you rename a client, the name of their receivables account is updated to match automatically.</p>
+<div class="mock" role="img" aria-label="Edit Client form">
+<div class="mock__bar"><span></span><span></span><span></span><em>kwelie — Edit Client</em></div>
+<div class="mock__body">
+<div class="mock__side"><i></i><i></i><i class="on"></i><i></i><i></i></div>
+<div class="mock__main">
+<div class="mform">
+<div class="mform__title">Edit Client: Acme Corp (ACME)</div>
+<div class="mfield"><span class="mlabel">Client Account Code</span><div class="minput">ACME</div></div>
+<div class="mfield"><span class="mlabel">Client Name <b>*</b></span><div class="minput">Acme Corp</div></div>
+<div class="mgrid2">
+<div class="mfield"><span class="mlabel">Phone Number</span><div class="minput">+27 11 000 0000</div></div>
+<div class="mfield"><span class="mlabel">Email Address</span><div class="minput">billing@acme.co</div></div>
+</div>
+<div class="mfield"><span class="mlabel">Client Information (Address, Notes, etc.)</span><div class="mtextarea">12 Main Rd, Johannesburg</div></div>
+<div class="mnote">The Client Account Code is locked and cannot be changed.</div>
+<div class="mform__actions"><span class="mbtn mbtn--primary">Save Changes</span><span class="mbtn">Cancel</span></div>
+</div>
+</div>
+</div>
+</div>
+
+<h2 id="history">Client History</h2>
+<p>Click <strong>History</strong> on a client row to open the <em>History for Client: &lt;name&gt;</em> page. It lists every audited action related to that client — the client record itself plus all of their requests, processes, invoices, and credit notes — showing the <strong>Timestamp</strong>, <strong>User</strong>, <strong>Action</strong>, <strong>Entity</strong>, and <strong>Details</strong>. Use the <strong>Back to Manage Clients</strong> button to return to the list.</p>
+<div class="mock" role="img" aria-label="Client History">
+<div class="mock__bar"><span></span><span></span><span></span><em>kwelie — History for Client: Acme Corp</em></div>
+<div class="mock__body">
+<div class="mock__side"><i></i><i></i><i class="on"></i><i></i><i></i></div>
+<div class="mock__main">
+<div class="mtoolbar"><span class="mbtn">Back to Manage Clients</span><span class="mspace"></span></div>
+<div class="mtable">
+<div class="mtable__head"><span>Timestamp</span><span>User</span><span>Action</span><span>Entity</span><span>Details</span></div>
+<div class="mtable__row"><span>2026-09-15 10:22</span><span>admin</span><span>Create</span><span>Client Invoice</span><span>Created Invoice: INV00001</span></div>
+<div class="mtable__row"><span>2026-09-12 09:01</span><span>admin</span><span>Create</span><span>Client Request</span><span>Created quote: QN00001</span></div>
+<div class="mtable__row"><span>2026-09-01 08:30</span><span>admin</span><span>Create</span><span>Clients</span><span>Created client: Acme Corp</span></div>
+</div>
+</div>
+</div>
+</div>
+
+<h2 id="actions">Client Actions</h2>
+<p>From the Manage Clients list, each client row offers the following actions:</p>
+<ul>
+<li><strong>History:</strong> View the complete audit trail for this client (see above).</li>
+<li><strong>Edit:</strong> Modify the client's contact information in a dialog.</li>
+<li><strong>Delete:</strong> Remove a client. You are asked to confirm first, and the deletion only succeeds if the client's receivables account has no transactions — if it does, the deletion is refused and both the client and their account remain.</li>
+<li><strong>Statement:</strong> Open the Client Statement page pre-selected for this client (see <a href="statements.html">Client Statements</a>).</li>
+<li><strong>Documents:</strong> Open the document-attachment list for this client, where supporting files (SBD forms, tax clearance, signed job cards, courier waybills, etc.) can be attached and viewed.</li>
+</ul>
+</main>
+</div>
+</body>
+</html>

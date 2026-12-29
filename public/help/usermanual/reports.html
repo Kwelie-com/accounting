@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Financial Reports Manual</title>
+    <link rel="stylesheet" href="../help_style.css">
+    <link rel="stylesheet" href="../help_mock.css?v=2">
+    <script src="../help_theme.js"></script>
+</head>
+<body>
+    <div class="manual-container">
+        <nav class="side-nav">
+            <h3>On This Page</h3>
+            <ul>
+                <li><a href="#generating">Generating Reports</a></li>
+                <li><a href="#trial-balance">Trial Balance</a></li>
+                <li><a href="#income-statement">Income Statement</a></li>
+                <li><a href="#balance-sheet">Balance Sheet</a></li>
+                <li><a href="#cash-flow">Cash Flow Statement</a></li>
+                <li><a href="#cash-flow-forecast">Cash Flow Forecast</a></li>
+                <li><a href="#budget-vs-actual">Budget vs Actual</a></li>
+                <li><a href="#year-end">Year-End Close</a></li>
+            </ul>
+            <p class="nav-link"><a href="index.html">← Main Menu</a></p>
+        </nav>
+        <main class="content-area">
+            <img src="images/kwelie.svg" alt="Logo" class="logo-header">
+            <h1>Financial Reports</h1>
+
+            <h2 id="generating">Generating Reports</h2>
+            <p>The Reports menu is where you can analyse your financial data. For most reports you can either select a predefined <strong>Financial Period</strong> or specify a custom <strong>Date Range</strong>, then generate the report on screen or export it to PDF using a layout from the Document Editor.</p>
+            <div class="mock" role="img" aria-label="Generate Report">
+                <div class="mock__bar"><span></span><span></span><span></span><em>kwelie — Reports</em></div>
+                <div class="mock__body">
+                    <div class="mock__side"><i></i><i></i><i></i><i class="on"></i><i></i></div>
+                    <div class="mock__main">
+                        <div class="mform">
+                            <div class="mform__title">Generate Report</div>
+                            <div class="mfield"><span class="mlabel">Financial Period</span><div class="mselect">Period 1 (Jul–Sep)</div></div>
+                            <div class="mgrid2">
+                                <div class="mfield"><span class="mlabel">Start Date</span><div class="minput ph">2026-07-01</div></div>
+                                <div class="mfield"><span class="mlabel">End Date</span><div class="minput ph">2026-09-30</div></div>
+                            </div>
+                            <div class="mform__actions"><span class="mbtn mbtn--primary">Generate</span><span class="mbtn mbtn--gold">Generate PDF</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <h2 id="trial-balance">Trial Balance</h2>
+            <p><strong>Purpose:</strong> This is an internal report used to verify that the total of all debit balances equals the total of all credit balances in the ledger. It is the first step in ensuring your books are mathematically correct before generating other reports.</p>
+            <p>Select a Financial Period or a Date Range, choose the <strong>Simple</strong> or <strong>Advanced</strong> view, then click <strong>Generate Trial Balance</strong> (or <strong>Generate Trial Balance PDF</strong>).</p>
+            <div class="mock" role="img" aria-label="Trial Balance form">
+                <div class="mock__bar"><span></span><span></span><span></span><em>kwelie — Trial Balance</em></div>
+                <div class="mock__body">
+                    <div class="mock__side"><i></i><i></i><i></i><i class="on"></i><i></i></div>
+                    <div class="mock__main">
+                        <div class="mform">
+                            <div class="mform__title">Trial Balance</div>
+                            <div class="mfield"><span class="mlabel">Financial Period</span><div class="mselect">Period 1 (Jul–Sep)</div></div>
+                            <div class="mgrid2">
+                                <div class="mfield"><span class="mlabel">Start Date</span><div class="minput ph">2026-07-01</div></div>
+                                <div class="mfield"><span class="mlabel">End Date</span><div class="minput ph">2026-09-30</div></div>
+                            </div>
+                            <div class="mtoolbar"><span class="mbtn mbtn--sm">Simple</span><span class="mbtn mbtn--sm">Advanced</span></div>
+                            <div class="mform__actions"><span class="mbtn mbtn--primary">Generate Trial Balance</span><span class="mbtn mbtn--gold">Generate Trial Balance PDF</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <p>The <strong>Simple</strong> view lists each account with its Account Type, Code, Name, and Debit / Credit totals. The <strong>Advanced</strong> view adds opening and closing detail: B/F Debit, B/F Credit, Total Debit, Total Credit, Closing Debit, and Closing Credit.</p>
+            <div class="mock" role="img" aria-label="Trial Balance report">
+                <div class="mock__bar"><span></span><span></span><span></span><em>kwelie — Trial Balance</em></div>
+                <div class="mock__body">
+                    <div class="mock__side"><i></i><i></i><i></i><i class="on"></i><i></i></div>
+                    <div class="mock__main">
+                        <div class="mreport">
+                            <div class="mreport__title">Trial Balance</div>
+                            <div class="mreport__sub">Period 1 (Jul–Sep) · Simple view</div>
+                            <div class="mreport__row"><span>1120  Accounts Receivable</span><span>24,100.00   /   —</span></div>
+                            <div class="mreport__row"><span>1130  Cash &amp; Bank</span><span>182,450.00   /   —</span></div>
+                            <div class="mreport__row"><span>2120  VAT Control</span><span>—   /   1,500.00</span></div>
+                            <div class="mreport__row"><span>4000  Sales Revenue</span><span>—   /   96,200.00</span></div>
+                            <div class="mreport__row"><span>5000  Office Rent</span><span>5,000.00   /   —</span></div>
+                            <div class="mreport__row total"><span>Total</span><span>211,550.00   /   211,550.00</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <h2 id="income-statement">Income Statement</h2>
+            <p>Also known as a Profit &amp; Loss (P&amp;L) statement, this report shows your business's financial performance over a period by subtracting total Expenses from total Revenue to arrive at the <strong>Net Income</strong> or Net Loss.</p>
+            <div class="mock" role="img" aria-label="Income Statement">
+                <div class="mock__bar"><span></span><span></span><span></span><em>kwelie — Income Statement</em></div>
+                <div class="mock__body">
+                    <div class="mock__side"><i></i><i></i><i></i><i class="on"></i><i></i></div>
+                    <div class="mock__main">
+                        <div class="mform">
+                            <div class="mform__title">Income Statement</div>
+                            <div class="mfield"><span class="mlabel">Financial Period</span><div class="mselect">Period 1 (Jul–Sep)</div></div>
+                            <div class="mform__actions"><span class="mbtn mbtn--primary">Generate Income Statement</span><span class="mbtn mbtn--gold">Generate Income Statement PDF</span></div>
+                        </div>
+                        <div class="mreport">
+                            <div class="mreport__title">Income Statement</div>
+                            <div class="mreport__sub">Period 1 (Jul–Sep)</div>
+                            <div class="mreport__row"><span>Total Revenue</span><span>96,200.00</span></div>
+                            <div class="mreport__row"><span>Total Expenses</span><span>41,300.00</span></div>
+                            <div class="mreport__row total"><span>Net Income</span><span>54,900.00</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <h2 id="balance-sheet">Balance Sheet</h2>
+            <p>A snapshot of your company's financial position on a specific date. It shows what you own (Assets) and what you owe (Liabilities). The remaining value is the owner's Equity. It is based on the fundamental accounting equation: Assets = Liabilities + Equity.</p>
+            <div class="mock" role="img" aria-label="Balance Sheet">
+                <div class="mock__bar"><span></span><span></span><span></span><em>kwelie — Balance Sheet</em></div>
+                <div class="mock__body">
+                    <div class="mock__side"><i></i><i></i><i></i><i class="on"></i><i></i></div>
+                    <div class="mock__main">
+                        <div class="mform">
+                            <div class="mform__title">Balance Sheet</div>
+                            <div class="mfield"><span class="mlabel">Financial Period</span><div class="mselect">Period 1 (Jul–Sep)</div></div>
+                            <div class="mfield"><span class="mlabel">As of Date</span><div class="minput ph">2026-09-30</div></div>
+                            <div class="mform__actions"><span class="mbtn mbtn--primary">Generate Balance Sheet</span><span class="mbtn mbtn--gold">Generate Balance Sheet PDF</span></div>
+                        </div>
+                        <div class="mreport">
+                            <div class="mreport__title">Balance Sheet</div>
+                            <div class="mreport__sub">As of 2026-09-30</div>
+                            <div class="mreport__row"><span>Assets</span><span></span></div>
+                            <div class="mreport__row indent"><span>Cash &amp; Bank</span><span>182,450.00</span></div>
+                            <div class="mreport__row indent"><span>Accounts Receivable</span><span>24,100.00</span></div>
+                            <div class="mreport__row"><span>Liabilities</span><span></span></div>
+                            <div class="mreport__row indent"><span>VAT Payable</span><span>1,500.00</span></div>
+                            <div class="mreport__row"><span>Equity</span><span></span></div>
+                            <div class="mreport__row indent"><span>Retained Earnings</span><span>204,050.00</span></div>
+                            <div class="mreport__row total"><span>Total Assets</span><span>206,550.00</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <h2 id="cash-flow">Cash Flow Statement</h2>
+            <p>This statement tracks the movement of cash through the business, categorised into <strong>Operating</strong>, <strong>Investing</strong>, and <strong>Financing</strong> activities. It helps you understand how your company is generating and using cash, ending with the <strong>Net Increase in Cash</strong>.</p>
+            <div class="mock" role="img" aria-label="Cash Flow Statement">
+                <div class="mock__bar"><span></span><span></span><span></span><em>kwelie — Cash Flow Statement</em></div>
+                <div class="mock__body">
+                    <div class="mock__side"><i></i><i></i><i></i><i class="on"></i><i></i></div>
+                    <div class="mock__main">
+                        <div class="mform">
+                            <div class="mform__title">Cash Flow Statement</div>
+                            <div class="mfield"><span class="mlabel">Financial Period</span><div class="mselect">Period 1 (Jul–Sep)</div></div>
+                            <div class="mform__actions"><span class="mbtn mbtn--primary">Generate</span><span class="mbtn mbtn--gold">Generate Cash Flow PDF</span></div>
+                        </div>
+                        <div class="mreport">
+                            <div class="mreport__title">Cash Flow Statement</div>
+                            <div class="mreport__sub">Period 1 (Jul–Sep)</div>
+                            <div class="mreport__row"><span>Operating Activities</span><span>38,400.00</span></div>
+                            <div class="mreport__row"><span>Investing Activities</span><span>−12,000.00</span></div>
+                            <div class="mreport__row"><span>Financing Activities</span><span>5,000.00</span></div>
+                            <div class="mreport__row total"><span>Net Increase in Cash</span><span>31,400.00</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <h2 id="cash-flow-forecast">Cash Flow Forecast</h2>
+            <p>The Cash Flow Forecast projects your future cash position. It starts from your <strong>Historical Cash Movement</strong> (account 1130) and <strong>Current Cash Balance</strong>, then applies expected movements to produce a <strong>Projected Cash Flow</strong> and an <strong>Ending Cash Projection</strong>.</p>
+            <div class="mock" role="img" aria-label="Cash Flow Forecast">
+                <div class="mock__bar"><span></span><span></span><span></span><em>kwelie — Cash Flow Forecast</em></div>
+                <div class="mock__body">
+                    <div class="mock__side"><i></i><i></i><i></i><i class="on"></i><i></i></div>
+                    <div class="mock__main">
+                        <div class="mform">
+                            <div class="mform__title">Cash Flow Forecast</div>
+                            <div class="mform__actions"><span class="mbtn mbtn--primary">Generate Forecast</span></div>
+                        </div>
+                        <div class="mreport">
+                            <div class="mreport__title">Cash Flow Forecast</div>
+                            <div class="mreport__sub">Based on account 1130</div>
+                            <div class="mreport__row"><span>Historical Cash Movement (1130)</span><span>182,450.00</span></div>
+                            <div class="mreport__row"><span>Current Cash Balance</span><span>182,450.00</span></div>
+                            <div class="mreport__row"><span>Projected Cash Flow</span><span>+31,400.00</span></div>
+                            <div class="mreport__row total"><span>Ending Cash Projection</span><span>213,850.00</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <h2 id="budget-vs-actual">Budget vs Actual</h2>
+            <p>This report compares the amounts you budgeted against what actually happened, for each account and period. It shows the <strong>Variance</strong> (and <strong>Variance %</strong>) and marks each line as <strong>Favorable</strong> or <strong>Unfavorable</strong>.</p>
+            <div class="mock" role="img" aria-label="Budget vs Actual">
+                <div class="mock__bar"><span></span><span></span><span></span><em>kwelie — Budget vs Actual</em></div>
+                <div class="mock__body">
+                    <div class="mock__side"><i></i><i></i><i></i><i class="on"></i><i></i></div>
+                    <div class="mock__main">
+                        <div class="mform">
+                            <div class="mform__title">Budget vs Actual</div>
+                            <div class="mfield"><span class="mlabel">Financial Period</span><div class="mselect">Period 1 (Jul–Sep)</div></div>
+                            <div class="mform__actions"><span class="mbtn mbtn--primary">Generate Report</span></div>
+                        </div>
+                        <div class="mtable">
+                            <div class="mtable__head" style="grid-template-columns:1.4fr 0.9fr 1fr 1fr 1fr 1fr 1fr"><span>Account</span><span>Type</span><span>Period</span><span>Budget</span><span>Actual</span><span>Variance</span><span>Status</span></div>
+                            <div class="mtable__row" style="grid-template-columns:1.4fr 0.9fr 1fr 1fr 1fr 1fr 1fr"><span>Office Rent</span><span>Expense</span><span>P1</span><span>5,000.00</span><span>5,000.00</span><span>0.00</span><span><span class="mpill mpill--ok">Favorable</span></span></div>
+                            <div class="mtable__row" style="grid-template-columns:1.4fr 0.9fr 1fr 1fr 1fr 1fr 1fr"><span>Marketing</span><span>Expense</span><span>P1</span><span>3,000.00</span><span>4,200.00</span><span>−1,200.00</span><span><span class="mpill mpill--warn">Unfavorable</span></span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="note">
+                <strong>Note:</strong> If no budgets exist for the selected period, the report shows: <em>No budgets found for the selected period. Create budgets in Manage Budgets first.</em> See <a href="budgets.html">Budgets</a> to set your targets.
+            </div>
+
+            <h2 id="year-end">Year-End Close</h2>
+            <p>The <strong>Year-End Close Wizard</strong> guides you through closing your financial year. It first runs a set of <strong>Pre-Close Checks</strong> — confirming that the <strong>M13 Unallocated</strong> account is at zero and that all overlapping VAT periods are closed — and shows an <strong>Income Statement Preview</strong> of the year's result before you confirm.</p>
+            <div class="mock" role="img" aria-label="Year-End Close Wizard">
+                <div class="mock__bar"><span></span><span></span><span></span><em>kwelie — Year-End Close Wizard</em></div>
+                <div class="mock__body">
+                    <div class="mock__side"><i></i><i></i><i></i><i class="on"></i><i></i></div>
+                    <div class="mock__main">
+                        <div class="mform">
+                            <div class="mform__title">Year-End Close Wizard</div>
+                            <div class="mfield"><span class="mlabel">Financial Period</span><div class="mselect">Period 4 (Apr–Jun)</div></div>
+                            <div class="mnote">Pre-Close Checks: <b>M13 Unallocated</b> = 0.00 ✓ · <b>VAT periods</b> closed ✓</div>
+                            <div class="mreport">
+                                <div class="mreport__title">Income Statement Preview</div>
+                                <div class="mreport__row"><span>Total Revenue</span><span>310,000.00</span></div>
+                                <div class="mreport__row"><span>Total Expenses</span><span>255,100.00</span></div>
+                                <div class="mreport__row total"><span>Net Income</span><span>54,900.00</span></div>
+                            </div>
+                            <div class="mform__actions"><span class="mbtn mbtn--primary">Confirm Close Period</span><span class="mbtn">Back</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="warning">
+                <strong>Warning:</strong> Closing a period is final. It locks the period, zeroes out all Revenue and Expense accounts, and transfers the Net Income into Retained Earnings. See <a href="admin_periods.html">Financial Periods</a> for the full closing process.
+            </div>
+        </main>
+    </div>
+</body>
+</html>

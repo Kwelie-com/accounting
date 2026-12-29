@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Client Requests</title>
+<link rel="stylesheet" href="../help_style.css">
+<link rel="stylesheet" href="../help_mock.css?v=2">
+    <script src="../help_theme.js"></script>
+</head>
+<body>
+<div class="manual-container">
+<nav class="side-nav">
+<h3>On This Page</h3>
+<ul>
+<li><a href="#overview">Overview</a></li>
+<li><a href="#creating">Creating a Request</a></li>
+<li><a href="#editing">Editing &amp; Revisions</a></li>
+<li><a href="#actions">Request Actions</a></li>
+</ul>
+<p class="nav-link"><a href="index.html">← Client Manual Menu</a></p>
+</nav>
+<main class="content-area">
+<img src="images/kwelie.svg" alt="Logo" class="logo-header">
+<h1>2. Client Requests</h1>
+
+<h2 id="overview">Overview</h2>
+<p><strong>Navigation:</strong> <code>Clients -> Client Requests</code></p>
+<p>"Requests" are non-binding documents you send to a client before any work is done or an official invoice is issued. They do not create any accounting entries. The system supports three types:</p>
+<ul>
+<li><strong>Quote</strong> (numbered <code>QN…</code>): A fixed price offer for a product or service.</li>
+<li><strong>Estimate</strong> (numbered <code>ES…</code>): An approximate cost for a project, which may change.</li>
+<li><strong>Pro Forma Invoice</strong> (numbered <code>PF…</code>): A preliminary bill sent to a client in advance of a shipment or delivery of goods.</li>
+</ul>
+<p>Each document is saved as a <strong>Draft</strong> and given an automatic number (prefix plus five digits). The <strong>Status</strong> column tracks the document's state: <strong>Draft</strong>, <strong>Sent</strong>, <strong>Converted to Process</strong>, <strong>Converted to Invoice</strong>, <strong>Cancelled</strong>, or <strong>Revised</strong>.</p>
+<div class="mock" role="img" aria-label="Client Requests list">
+<div class="mock__bar"><span></span><span></span><span></span><em>kwelie — Client Requests</em></div>
+<div class="mock__body">
+<div class="mock__side"><i></i><i></i><i class="on"></i><i></i><i></i></div>
+<div class="mock__main">
+<div class="mtoolbar">
+<span class="mbtn mbtn--primary">Add Quote</span>
+<span class="mbtn">Add Estimate</span>
+<span class="mbtn">Add Pro Forma</span>
+<span class="mspace"></span>
+<span class="mbtn">Toggle Filters</span>
+</div>
+<div class="mtable">
+<div class="mtable__head"><span>Number</span><span>Client</span><span>Type</span><span>Date</span><span>Status</span></div>
+<div class="mtable__row"><span>QN00001</span><span>Acme Corp (ACME)</span><span>Quote</span><span>2026-09-15</span><span><span class="mpill mpill--new">Draft</span></span></div>
+<div class="mtable__row"><span>ES00002</span><span>Globex (GLOBEX)</span><span>Estimate</span><span>2026-09-10</span><span><span class="mpill mpill--warn">Sent</span></span></div>
+<div class="mtable__row"><span>PF00003</span><span>Initech (INITECH)</span><span>Pro Forma</span><span>2026-09-02</span><span><span class="mpill mpill--ok">Converted</span></span></div>
+</div>
+</div>
+</div>
+</div>
+<p>The list also shows the <strong>Total</strong> (grand total including VAT) for each document. Use <strong>Toggle Filters</strong> to filter by <strong>Request No.</strong>, <strong>Client Code</strong>, <strong>Document Type</strong>, <strong>Date From</strong>, <strong>Date To</strong>, and <strong>Status</strong>. The column headers are clickable and sort the list.</p>
+
+<h2 id="creating">Creating a Request</h2>
+<p>Click <strong>Add Quote</strong>, <strong>Add Estimate</strong>, or <strong>Add Pro Forma</strong> to open the creation form.</p>
+<ul>
+<li><strong>Client</strong> (required) — selecting a client automatically fills in the Attention fields from the client's name and phone number.</li>
+<li><strong>Attention (Name)</strong> and <strong>Attention (Number)</strong></li>
+<li><strong>Date</strong> (required) and <strong>Valid Until</strong> (defaults to one month ahead)</li>
+</ul>
+<p>Add line items with a <strong>Description</strong>, <strong>Qty</strong>, <strong>Unit Price</strong>, and <strong>VAT Rate</strong> (No VAT, or one of your configured rates). Use the 🛒 icon next to a description to pick a <a href="items.html">predefined item</a>, the ▲/▼ buttons to reorder lines, and <strong>Add Item</strong> to add more lines. The <strong>Subtotal</strong>, <strong>VAT Total</strong>, and <strong>Grand Total</strong> update as you type. Add any <strong>Notes</strong>, then click <strong>Create Quote</strong> (or <strong>Create Estimate</strong> / <strong>Create Pro Forma</strong>) to save the document as a Draft.</p>
+<div class="mock" role="img" aria-label="Add New Quote form">
+<div class="mock__bar"><span></span><span></span><span></span><em>kwelie — Add New Quote</em></div>
+<div class="mock__body">
+<div class="mock__side"><i></i><i></i><i class="on"></i><i></i><i></i></div>
+<div class="mock__main">
+<div class="mform">
+<div class="mform__title">Add New Quote</div>
+<div class="mfield"><span class="mlabel">Client <b>*</b></span><div class="mselect">Acme Corp (ACME)</div></div>
+<div class="mgrid2">
+<div class="mfield"><span class="mlabel">Attention (Name)</span><div class="minput ph">Acme Corp</div></div>
+<div class="mfield"><span class="mlabel">Attention (Number)</span><div class="minput ph">+27 11 000 0000</div></div>
+</div>
+<div class="mgrid2">
+<div class="mfield"><span class="mlabel">Date <b>*</b></span><div class="minput ph">2026-10-01</div></div>
+<div class="mfield"><span class="mlabel">Valid Until</span><div class="minput ph">2026-11-01</div></div>
+</div>
+<div class="mtable">
+<div class="mtable__head"><span>Description</span><span>Qty</span><span>Unit Price</span><span>VAT Rate</span><span>Line Total</span></div>
+<div class="mtable__row"><span>Website design</span><span>1</span><span>15,000.00</span><span>15%</span><span>17,250.00</span></div>
+<div class="mtable__row"><span>Monthly support</span><span>3</span><span>2,000.00</span><span>15%</span><span>6,900.00</span></div>
+</div>
+<div class="mstat">
+<div><small>Subtotal</small><strong>19,000.00</strong></div>
+<div><small>VAT Total</small><strong>2,850.00</strong></div>
+<div><small>Grand Total</small><strong>21,850.00</strong></div>
+</div>
+<div class="mfield"><span class="mlabel">Notes</span><div class="mtextarea">Optional notes…</div></div>
+<div class="mform__actions"><span class="mbtn mbtn--primary">Create Quote</span><span class="mbtn">Cancel</span></div>
+</div>
+</div>
+</div>
+</div>
+
+<h2 id="editing">Editing &amp; Revisions</h2>
+<p>Only requests in <strong>Draft</strong> status can be edited. The edit form lets you change the <strong>Date</strong>, <strong>Valid Until</strong>, <strong>Attention</strong> details, <strong>Phone</strong>, <strong>Email</strong>, <strong>Client Information (Address / Info)</strong>, the item lines, and the <strong>Notes</strong>. The client itself is locked and cannot be changed.</p>
+<p>Saving a draft creates a new <strong>revision</strong>: the document number gains a <code>_revN</code> suffix (for example <code>QN00001_rev1</code>) so you can tell revised versions apart in the list.</p>
+
+<h2 id="actions">Request Actions</h2>
+<p>From the request list, each row offers the following actions:</p>
+<ul>
+<li><strong>Edit:</strong> Modify any detail of a draft request (see above).</li>
+<li><strong>Delete:</strong> Remove a draft request, after a confirmation.</li>
+<li><strong>Convert:</strong> The next step in the workflow — available for Draft and Sent requests. Opens the <em>Convert Request</em> dialog (below).</li>
+<li><strong>Duplicate:</strong> Opens a new document of the same type pre-filled with the original's client, dates, and items — useful for producing a similar document.</li>
+<li><strong>Print:</strong> Generate a PDF of the document using a client-request layout (if more than one layout is configured, you choose which one). The PDF opens in a new tab.</li>
+<li><strong>Documents:</strong> Attach and view supporting files for this request.</li>
+</ul>
+<div class="mock" role="img" aria-label="Convert Request dialog">
+<div class="mock__bar"><span></span><span></span><span></span><em>kwelie — Convert Request</em></div>
+<div class="mock__body">
+<div class="mock__side"><i></i><i></i><i class="on"></i><i></i><i></i></div>
+<div class="mock__main">
+<div class="mdim">
+<div class="mmodal">
+<div class="mmodal__head">Convert Request <span class="mmodal__x">×</span></div>
+<div class="mmodal__body">
+<div class="mtabs"><i class="on">Convert to Process Document</i><i>Convert to Invoice</i></div>
+<div class="mfield"><span class="mlabel">Process Type</span><div class="mselect">Job Card</div></div>
+<div class="mgrid2">
+<div class="mfield"><span class="mlabel">Order Number</span><div class="minput ph">PO-1042</div></div>
+<div class="mfield"><span class="mlabel">Supplier Number</span><div class="minput ph"></div></div>
+</div>
+<div class="mnote">Choosing "Convert to Invoice" instead shows Order Number, Supplier Number, and a Due Date (default +30 days).</div>
+</div>
+<div class="mmodal__foot"><span class="mbtn mbtn--sm">Cancel</span><span class="mbtn mbtn--primary mbtn--sm">Confirm Conversion</span></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<p>In the dialog you choose one of two targets:</p>
+<ul>
+<li><strong>Convert to Process Document:</strong> pick the <strong>Process Type</strong> (Job Card or Delivery Note) and optionally an Order Number and Supplier Number. This creates a process dated today, linked to the request, with the request's items carried over — and the request becomes <strong>Converted to Process</strong>. See <a href="processes.html">Client Processes</a>.</li>
+<li><strong>Convert to Invoice:</strong> set the Order Number, Supplier Number, and <strong>Due Date</strong> (default +30 days). This creates an invoice dated today using the request's items, and the request becomes <strong>Converted to Invoice</strong>. Today must fall within an open financial period (and an open VAT period if the request carries VAT).</li>
+</ul>
+</main>
+</div>
+</body>
+</html>

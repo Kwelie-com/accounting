@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Supplier Invoices &amp; Debit Notes</title>
+    <link rel="stylesheet" href="../help_style.css">
+    <link rel="stylesheet" href="../help_mock.css?v=2">
+    <script src="../help_theme.js"></script>
+</head>
+<body>
+    <div class="manual-container">
+        <nav class="side-nav">
+            <h3>On This Page</h3>
+            <ul>
+                <li><a href="#invoices">Supplier Invoices</a></li>
+                <li><a href="#creating">Creating a Supplier Invoice</a></li>
+                <li><a href="#debit-notes">Debit Notes</a></li>
+            </ul>
+            <p class="nav-link"><a href="index.html">← Supplier Manual Menu</a></p>
+        </nav>
+        <main class="content-area">
+            <img src="images/kwelie.svg" alt="Logo" class="logo-header">
+            <h1>4. Supplier Invoices &amp; Debit Notes</h1>
+            <h2 id="invoices">Supplier Invoices</h2>
+            <p><strong>Navigation:</strong> <code>Suppliers -> Supplier Invoices</code></p>
+            <p>The Supplier Invoice (formerly "vendor bill") is the bill received from a supplier. Creating one is a critical step because it is the first point in the procurement workflow that <strong>creates accounting entries</strong>.</p>
+            <div class="note"><strong>Accounting Impact:</strong> When a supplier invoice is created, the system creates a Journal Entry that <strong>debits the expense/asset account you choose on each line</strong> (grouped per account) and credits the supplier's Accounts Payable account. If VAT applies, it also debits VAT Receivable (2122). Unlike sales invoices, each line selects its own expense/asset account — real bills hit multiple accounts.</div>
+            <p>The list shows <strong>Bill Number</strong> (e.g. <code>BILL00001</code>), <strong>Supplier</strong>, <strong>Their Inv Ref</strong> (the supplier's own invoice reference), <strong>Date</strong>, <strong>Total</strong>, and <strong>Status</strong>. An invoice starts as <strong>Invoiced</strong> and moves to <strong>Partially Paid</strong> or <strong>Paid</strong> as payments are recorded; an invoice can be marked <strong>Overdue</strong> (the dashboard's "Overdue Supplier Invoices" widget also treats invoices past their due date as overdue), and a reversed invoice becomes <strong>Debited</strong>.</p>
+            <p>Available actions per invoice:</p>
+            <ul>
+                <li><strong>Debit Note:</strong> reverse the invoice (see below).</li>
+                <li><strong>Record Payment:</strong> pay the invoice — available while it is Invoiced, Partially Paid, or Overdue (see <a href="supplier_payments.html">Supplier Payments</a>).</li>
+                <li><strong>Print:</strong> generate a PDF of the invoice using a supplier-invoice layout.</li>
+                <li><strong>Documents:</strong> view the files attached to the invoice (e.g. a scan of the supplier's bill).</li>
+                <li>For a <strong>Debited</strong> invoice: <strong>View Original</strong> prints the original invoice, and the row shows the linked <strong>Debited #DBN…</strong> debit note with its own Documents link.</li>
+            </ul>
+            <div class="mock" role="img" aria-label="Supplier Invoices list">
+                <div class="mock__bar"><span></span><span></span><span></span><em>kwelie — Supplier Invoices</em></div>
+                <div class="mock__body">
+                    <div class="mock__side"><i></i><i></i><i class="on"></i><i></i><i></i></div>
+                    <div class="mock__main">
+                        <div class="mtoolbar">
+                            <span class="mbtn mbtn--primary">+ Add Supplier Invoice</span>
+                            <span class="mbtn">Toggle Filters</span>
+                            <span class="mspace"></span>
+                            <span class="msearch">Filter</span>
+                        </div>
+                        <div class="mtable">
+                            <div class="mtable__head"><span>Bill Number</span><span>Supplier</span><span>Their Inv Ref</span><span>Status</span><span>Actions</span></div>
+                            <div class="mtable__row"><span>BILL00001</span><span>Acme Steel (SUP001)</span><span>INV-8841</span><span><span class="mpill mpill--warn">Partially_paid</span></span><span><span class="act"><i class="g"></i><i></i></span></span></div>
+                            <div class="mtable__row"><span>BILL00002</span><span>Globex (SUP002)</span><span>GB-2210</span><span><span class="mpill mpill--ok">Paid</span></span><span><span class="act"><i></i><i></i></span></span></div>
+                            <div class="mtable__row"><span>BILL00003</span><span>Initech (SUP003)</span><span>—</span><span><span class="mpill mpill--off">Debited</span></span><span><span class="act"><i></i><i></i></span></span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <h2 id="creating">Creating a Supplier Invoice</h2>
+            <p>Click <strong>Add Supplier Invoice</strong> to read in a bill. If the bill relates to a purchase order, enter its number in the <strong>PO Number</strong> field to keep the paper trail.</p>
+            <ol>
+                <li>Select the <strong>Supplier</strong>. Their name and phone number are filled into the <strong>Attention (Name)</strong> and <strong>Attention (Number)</strong> fields automatically.</li>
+                <li>Enter the supplier's own reference in <strong>Supplier's Invoice Ref</strong>, the invoice <strong>Date</strong>, and the <strong>Due Date</strong>.</li>
+                <li>Add line items: a <strong>Description</strong>, <strong>Qty</strong>, <strong>Unit Price</strong>, <strong>VAT Rate</strong>, and — the key step — the <strong>Expense/Asset Account</strong> the cost should post to (required on every line; it defaults to the module's default expense account). Use <strong>Add Item</strong> for more lines, the cart icon to pick from your predefined supplier items, and the <strong>Manage Items</strong> button to maintain that catalog.</li>
+                <li>Watch the running <strong>Subtotal</strong>, <strong>VAT Total</strong>, and <strong>Grand Total</strong>, add any <strong>Notes</strong>, then click <strong>Create Supplier Invoice</strong>.</li>
+            </ol>
+            <div class="warning"><strong>Period checks:</strong> the invoice date must fall within an <strong>open financial period</strong>, and if any line carries VAT the date must also fall within an <strong>open VAT period</strong>. The form rejects dates outside those ranges.</div>
+            <div class="mock" role="img" aria-label="Add New Supplier Invoice form">
+                <div class="mock__bar"><span></span><span></span><span></span><em>kwelie — Add New Supplier Invoice</em></div>
+                <div class="mock__body">
+                    <div class="mock__side"><i></i><i></i><i class="on"></i><i></i><i></i></div>
+                    <div class="mock__main">
+                        <div class="mform">
+                            <div class="mform__title">Add New Supplier Invoice</div>
+                            <div class="mgrid2">
+                                <div class="mfield"><span class="mlabel">Supplier <b>*</b></span><div class="mselect">Acme Steel (SUP001)</div></div>
+                                <div class="mfield"><span class="mlabel">Supplier's Invoice Ref</span><div class="minput ph">INV-8841</div></div>
+                            </div>
+                            <div class="mgrid2">
+                                <div class="mfield"><span class="mlabel">Date <b>*</b></span><div class="minput">2026-10-01</div></div>
+                                <div class="mfield"><span class="mlabel">Due Date</span><div class="minput">2026-10-31</div></div>
+                            </div>
+                            <div class="mtable">
+                                <div class="mtable__head"><span>Description</span><span>Qty</span><span>Unit Price</span><span>VAT Rate</span><span>Expense/Asset Account</span></div>
+                                <div class="mtable__row"><span>Steel sheet 2mm</span><span>10</span><span>450.00</span><span>15%</span><span>5000 - Expenses</span></div>
+                                <div class="mtable__row"><span>Delivery</span><span>1</span><span>120.00</span><span>15%</span><span>5120 - Freight</span></div>
+                            </div>
+                            <div class="mstat">
+                                <div><small>Subtotal</small><strong>4,620.00</strong></div>
+                                <div><small>VAT Total</small><strong>693.00</strong></div>
+                                <div><small>Grand Total</small><strong>5,313.00</strong></div>
+                            </div>
+                            <div class="mform__actions"><span class="mbtn mbtn--primary">Create Supplier Invoice</span><span class="mbtn">Cancel</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <h2 id="debit-notes">Debit Notes</h2>
+            <p>A Debit Note reverses a previously posted supplier invoice. This is the correct way to handle returns, corrections, or cancellations of a billed purchase.</p>
+            <p><strong>Navigation:</strong> From the "Supplier Invoices" screen, click the <strong>Debit Note</strong> button on an existing invoice (available while the invoice is not a draft, cancelled, or already debited). The form shows the original invoice's details and lines, and asks for a <strong>Reason for Debit Note</strong> — which is required. Debit notes are always dated today.</p>
+            <div class="warning"><strong>Accounting Impact:</strong> Creating a debit note generates a reversing journal entry — it debits the supplier's Accounts Payable account and credits the same expense/asset and VAT Receivable accounts used by the original invoice, cancelling out its financial impact. The invoice's status becomes <strong>Debited</strong>, and the row shows the linked debit note number (e.g. <code>Debited #DBN00001</code>) with a <strong>View Original</strong> button. A debit note cannot be undone.</div>
+            <div class="mock" role="img" aria-label="Create Debit Note form">
+                <div class="mock__bar"><span></span><span></span><span></span><em>kwelie — Create Debit Note</em></div>
+                <div class="mock__body">
+                    <div class="mock__side"><i></i><i></i><i class="on"></i><i></i><i></i></div>
+                    <div class="mock__main">
+                        <div class="mform">
+                            <div class="mform__title">Create Debit Note for Supplier Invoice #BILL00001</div>
+                            <div class="mstat">
+                                <div><small>Supplier</small><strong>Acme Steel</strong></div>
+                                <div><small>Date</small><strong>2026-10-01</strong></div>
+                                <div><small>Total</small><strong>5,313.00</strong></div>
+                            </div>
+                            <div class="mfield"><span class="mlabel">Reason for Debit Note <b>*</b></span><div class="mtextarea">Goods returned — damaged on arrival.</div></div>
+                            <p class="mnote warn">This reverses the accounting entries and cannot be undone. The invoice is marked "Debited".</p>
+                            <div class="mform__actions"><span class="mbtn mbtn--danger">Create Debit Note</span><span class="mbtn">Cancel</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+</body>
+</html>

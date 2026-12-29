@@ -1,0 +1,16 @@
+[
+    { "label": "Supplier Code", "type": "PurchaseOrder_SupplierCode" },
+    { "label": "Supplier Name", "type": "PurchaseOrder_SupplierName" },
+    { "label": "Supplier Email", "type": "PurchaseOrder_SupplierEmail" },
+    { "label": "Supplier Phone", "type": "PurchaseOrder_SupplierPhone" },
+    { "label": "Supplier Info", "type": "PurchaseOrder_SupplierInfo" },
+    { "label": "PO No.", "type": "PurchaseOrder_PONumber" },
+    { "label": "Attn Name", "type": "PurchaseOrder_AttentionName" },
+    { "label": "Attn No.", "type": "PurchaseOrder_AttentionNumber" },
+    { "label": "Request Date", "type": "PurchaseOrder_Date" },
+    { "label": "Due Date", "type": "PurchaseOrder_DueDate" },
+    { "label": "Doc Type", "type": "PurchaseOrder_DocType" },
+    { "label": "Items Table", "type": "PurchaseOrder_ItemsTable" },
+    { "label": "Totals Table", "type": "PurchaseOrder_TotalsTable" },
+    { "label": "Note", "type": "PurchaseOrder_Note" }
+]

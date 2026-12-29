@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Creating a Module</title>
+    <link rel="stylesheet" href="../help_style.css">
+</head>
+<body>
+    <div class="manual-container">
+        <nav class="side-nav">
+            <h3>On This Page</h3>
+            <ul>
+                <li><a href="#anatomy">Module Anatomy</a></li>
+                <li><a href="#manifest">The Manifest</a></li>
+                <li><a href="#config">Module Config</a></li>
+                <li><a href="#init">Activation: init.php</a></li>
+                <li><a href="#deinit">Deactivation: deinit.php</a></li>
+                <li><a href="#pages">Public Pages</a></li>
+                <li><a href="#boundaries">Boundary Rules</a></li>
+                <li><a href="#extensions">Extending: Hooks, Widgets, Settings, AI</a></li>
+                <li><a href="#packaging">Packaging &amp; Install</a></li>
+            </ul>
+            <p class="nav-link"><a href="index.html">&larr; Main Menu</a></p>
+        </nav>
+        <main class="content-area">
+            <img src="images/kwelie.svg" alt="Logo" class="logo-header">
+            <h1>Creating a Module</h1>
+            <p>A module is a self-contained folder that adds pages, menu items, roles, hooks,
+            dashboard widgets, settings tabs, AI actions, and document types to the core
+            application. This guide walks through the anatomy of a real module (the Bank module is
+            used as the reference) and the lifecycle the Module Manager drives.</p>
+
+            <h2 id="anatomy">Module Anatomy</h2>
+            <p>At runtime every module lives in <code>private/modules/&lt;Folder&gt;/</code>
+            (<code>MODULES_PATH</code>). The folder name is the module's identity &mdash; it is the
+            <code>path</code> stored in the <code>modules</code> table and the key the
+            <code>HookService</code> uses to find the manifest. A typical module looks like this
+            (trimmed from <code>MODULES/Bank/</code>):</p>
+            <pre><code>private/modules/Bank/
+├── module.json              # manifest: name, version, hooks[]
+├── config.php               # module settings (returns an array)
+├── init.php                 # runs on Activate
+├── deinit.php               # runs on Deactivate
+├── hooks/                   # one file per registered hook point
+│   ├── transaction_actions.php
+│   ├── dashboard_hooks.php
+│   ├── settings_tab.php
+│   ├── module_actions.php
+│   └── register_document_entity.php
+├── actions/                 # AI / REST action handlers
+│   └── bank_actions.php
+├── widgets/                 # dashboard widget fragments
+│   └── bank_balances_widget.php
+├── settings/                # Settings-hub tab (render + handle)
+│   ├── render.php
+│   └── handle.php
+├── type/                    # document types (copied to public/documents/type/)
+├── layouts/                 # default *.layout files
+├── help/                    # help pages (copied to public/help/)
+└── manage_bank_accounts.php # public page controllers (copied to public/)</code></pre>
+            <p>Only <code>module.json</code>, <code>init.php</code>, and <code>deinit.php</code> are
+            required. Everything else is optional and added as the module grows. The
+            <code>MODULES/</code> folder at the repo root holds the module <em>source</em>; the
+            installed copy that actually runs is in <code>private/modules/</code>.</p>
+
+            <h2 id="manifest">The Manifest: module.json</h2>
+            <p>The manifest tells the system what the module is and which hooks it registers. The
+            Module Manager reads <code>name</code>, <code>version</code>, and <code>description</code>
+            for its tables; the <code>HookService</code> reads <code>hooks</code>. A real example
+            (trimmed from <code>MODULES/Bank/module.json</code>):</p>
+            <pre><code>{
+    "name": "Bank",
+    "version": "1.12",
+    "description": "Manages bank accounts, statement imports, and reconciliation.",
+    "update": "https://kwelie.com/modules/Bank/",
+    "hooks": [
+        { "hook_point": "TRANSACTIONS_ACTIONS_COLUMN", "file": "hooks/transaction_actions.php", "priority": 10 },
+        { "hook_point": "REGISTER_DASHBOARD_WIDGETS", "file": "hooks/dashboard_hooks.php" },
+        { "hook_point": "REGISTER_SETTINGS_TABS", "file": "hooks/settings_tab.php", "priority": 10 },
+        { "hook_point": "RENDER_FOOTER_SCRIPTS", "file": "hooks/footer_scripts.php" },
+        { "hook_point": "DOCUMENT_ENTITY_TYPES", "file": "hooks/register_document_entity.php", "priority": 10 },
+        { "hook_point": "REGISTER_MODULE_ACTIONS", "file": "hooks/module_actions.php", "priority": 10 }
+    ]
+}</code></pre>
+            <ul>
+                <li><code>name</code> &mdash; display name. The installer also derives the on-disk
+                folder name from it (non-alphanumerics stripped), so keep it stable.</li>
+                <li><code>version</code> &mdash; shown in the Module Manager; bump it on every
+                release.</li>
+                <li><code>update</code> &mdash; optional URL the in-app updater checks.</li>
+                <li><code>hooks[]</code> &mdash; each entry needs <code>hook_point</code> and
+                <code>file</code>; <code>priority</code> is optional (default <code>10</code>). See
+                the <a href="hooks.html">Hook System</a> page for how these run.</li>
+            </ul>
+
+            <h2 id="config">Module Config: config.php</h2>
+            <p>A module keeps its own tunable settings in <code>config.php</code>, which simply
+            returns an array. Both the module's runtime code and its Settings tab read and write
+            this file. The real Bank config:</p>
+            <pre><code>&lt;?php
+// Bank Module Configuration
+return array (
+  'bank_account_parent' =&gt; '1130',
+  'unallocated_account_code' =&gt; '1300',
+);</code></pre>
+            <p>Read it anywhere in the module with
+            <code>$cfg = require(MODULES_PATH . 'Bank/config.php');</code>. If the module exposes a
+            Settings tab (see <a href="#extensions">Extending</a>), that tab is the sole editor of
+            this file &mdash; Module Manager activates with these defaults and the tab changes them
+            afterwards.</p>
+
+            <h2 id="init">Activation: init.php</h2>
+            <p><code>init.php</code> runs when an administrator clicks <strong>Activate</strong>.
+            Its job is to set up everything the module needs: menu items, roles, the
+            <code>modules</code> row, and copying public-facing files into <code>public/</code>.
+            It must be idempotent-safe (it refuses to run twice) and transactional. The essential
+            shape, taken from <code>MODULES/Bank/init.php</code>:</p>
+            <pre><code>&lt;?php
+if (!defined('CONFIG_LOADED')) {
+    require_once(__DIR__ . '/../config.php'); // module bootstrap -&gt; main config
+}
+
+$modulePath = basename(__DIR__);            // 'Bank' - the folder name is the identity
+$manifest   = json_decode(file_get_contents(__DIR__ . '/module.json'), true);
+$moduleName = $manifest['name'] ?? $modulePath;
+
+// Refuse to run if a modules row already exists.
+$stmt = $pdo-&gt;prepare("SELECT * FROM modules WHERE path = :path");
+$stmt-&gt;execute([':path' =&gt; $modulePath]);
+if ($stmt-&gt;fetch(PDO::FETCH_ASSOC)) {
+    die("Module '$moduleName' is already installed.\n");
+}
+
+$pdo-&gt;beginTransaction();
+try {
+    // 1. Menu: a top-level dropdown + one child per page.
+    //    $nextOrder is computed from the existing top-level items (e.g. one below "Help").
+    $stmt = $pdo-&gt;prepare("INSERT INTO menu_items
+        (name, url, parent_id, order_num, is_dropdown, is_visible, is_system, required_role)
+        VALUES (:name, :url, :parent_id, :order_num, :is_dropdown, :is_visible, :is_system, :required_role)");
+    $stmt-&gt;execute([':name' =&gt; 'Bank', ':url' =&gt; null, ':parent_id' =&gt; null,
+        ':order_num' =&gt; $nextOrder, ':is_dropdown' =&gt; 1, ':is_visible' =&gt; 1,
+        ':is_system' =&gt; 0, ':required_role' =&gt; 'bank_accounts']);
+    $parentId = $pdo-&gt;lastInsertId();
+    // ... insert child items with ':parent_id' =&gt; $parentId ...
+
+    // 2. Roles (is_system = 0 so they can be removed on deinit).
+    $stmtRole = $pdo-&gt;prepare("INSERT OR IGNORE INTO roles (name, is_system) VALUES (?, 0)");
+    foreach (['bank_accounts', 'bank_accounts_import', 'bank_accounts_reconcile'] as $role) {
+        $stmtRole-&gt;execute([$role]);
+    }
+
+    // 3. Register the module itself.
+    $stmtModule = $pdo-&gt;prepare("INSERT INTO modules (name, path, is_active) VALUES (:name, :path, 1)");
+    $stmtModule-&gt;execute([':name' =&gt; $moduleName, ':path' =&gt; $modulePath]);
+    $moduleId = $pdo-&gt;lastInsertId();
+
+    // 4. Copy public-facing files into the web root.
+    foreach (['manage_bank_accounts.php', 'import_bank_statement.php'] as $file) {
+        copy(__DIR__ . '/' . $file, PUBLIC_PATH . $file);
+    }
+
+    // 5. Claim the accounts this module owns (see Boundary Rules).
+    $pdo-&gt;prepare("UPDATE accounts SET module_id = ? WHERE code IN (...)")
+        -&gt;execute([$moduleId, /* ...account codes... */]);
+
+    $pdo-&gt;commit();
+    echo "Module '$moduleName' installed successfully.\n";
+} catch (Exception $e) {
+    if ($pdo-&gt;inTransaction()) $pdo-&gt;rollBack();
+    die("Error during installation: " . $e-&gt;getMessage() . "\n");
+}</code></pre>
+            <div class="note">
+                <p>The Module Manager wraps the call in <code>ob_start()</code> and treats any
+                output containing "error" or "failed" as a failure, so <code>init.php</code> should
+                echo a clear success line on the happy path and <code>die()</code> with a message on
+                the unhappy path.</p>
+            </div>
+
+            <h2 id="deinit">Deactivation: deinit.php</h2>
+            <p><code>deinit.php</code> is the mirror of <code>init.php</code> and runs on
+            <strong>Deactivate</strong>. It must undo everything <code>init.php</code> created:
+            delete the menu items and roles, reset the accounts' <code>module_id</code> back to
+            <code>0</code>, delete the <code>modules</code> row, and remove the copied public files.
+            The real Bank deinit (trimmed):</p>
+            <pre><code>&lt;?php
+if (!defined('CONFIG_LOADED')) {
+    require_once(__DIR__ . '/../config.php');
+}
+$modulePath = basename(__DIR__);
+
+$stmt = $pdo-&gt;prepare("SELECT id FROM modules WHERE path = ?");
+$stmt-&gt;execute([$modulePath]);
+$moduleId = (int)($stmt-&gt;fetchColumn() ?: 0);
+
+$pdo-&gt;beginTransaction();
+try {
+    // 1. Menu items (children first, then the parent).
+    $parentId = $pdo-&gt;query("SELECT id FROM menu_items WHERE name = 'Bank' AND parent_id IS NULL")
+        -&gt;fetchColumn();
+    if ($parentId) {
+        $pdo-&gt;prepare("DELETE FROM menu_items WHERE parent_id = ?")-&gt;execute([$parentId]);
+        $pdo-&gt;prepare("DELETE FROM menu_items WHERE id = ?")-&gt;execute([$parentId]);
+    }
+
+    // 2. Roles (only the non-system ones this module created).
+    $pdo-&gt;prepare("DELETE FROM roles WHERE name IN (?, ?, ?) AND is_system = 0")
+        -&gt;execute(['bank_accounts', 'bank_accounts_import', 'bank_accounts_reconcile']);
+
+    // 3. Release the accounts + transactions back to the core.
+    if ($moduleId &gt; 0) {
+        $pdo-&gt;prepare("UPDATE accounts SET module_id = 0 WHERE module_id = ?")-&gt;execute([$moduleId]);
+        $pdo-&gt;prepare("UPDATE transactions SET module_id = 0 WHERE module_id = ?")-&gt;execute([$moduleId]);
+    }
+
+    // 4. Delete the module record.
+    $pdo-&gt;prepare("DELETE FROM modules WHERE path = ?")-&gt;execute([$modulePath]);
+    $pdo-&gt;commit();
+} catch (Exception $e) {
+    if ($pdo-&gt;inTransaction()) $pdo-&gt;rollBack();
+    die("Error during metadata cleanup: " . $e-&gt;getMessage() . "\n");
+}
+
+// 5. Remove the copied public files + help + layouts (outside the DB transaction).
+foreach (['manage_bank_accounts.php', 'import_bank_statement.php'] as $file) {
+    if (file_exists(PUBLIC_PATH . $file)) @unlink(PUBLIC_PATH . $file);
+}</code></pre>
+            <p>After deinit the module folder still exists in <code>private/modules/</code> but has
+            no <code>modules</code> row, so the Module Manager shows it as <em>Deactivated</em> with
+            a <strong>Remove</strong> button (which deletes the folder).</p>
+
+            <h2 id="pages">Public Pages</h2>
+            <p>The pages a user actually sees are ordinary page controllers. They are stored in the
+            module folder and copied into <code>public/</code> by <code>init.php</code>. Every page
+            boots the auth component, gates on a role, and renders through the shared header and
+            footer:</p>
+            <pre><code>&lt;?php
+require_once('components/auth.php');
+
+if (!checkRole(['bank_accounts'])) {
+    header('Location: index.php');
+    exit;
+}
+
+require_once('components/header.php');
+?&gt;
+&lt;h1&gt;Bank Accounts&lt;/h1&gt;
+&lt;!-- page markup --&gt;
+&lt;?php
+require_once('components/footer.php');
+?&gt;</code></pre>
+            <p>Run any POST handlers <em>before</em> <code>components/header.php</code> so a
+            redirect fires before output is sent (the same rule the core pages follow).</p>
+
+            <h2 id="boundaries">Boundary Rules</h2>
+            <p>The core and modules share one chart of accounts and one set of tables. The
+            <code>module_id</code> column is the boundary that keeps them from colliding:</p>
+            <ul>
+                <li><strong>Claim your accounts.</strong> When <code>init.php</code> creates (or
+                adopts) accounts, set their <code>module_id</code> to your module's id. The core UI
+                then stops recursing under those accounts, so a module's subtree is invisible to
+                core forms and reports.</li>
+                <li><strong>Release them on deinit.</strong> <code>deinit.php</code> resets
+                <code>module_id</code> to <code>0</code> (core-owned) for both <code>accounts</code>
+                and <code>transactions</code> rows.</li>
+                <li><strong>Use your own roles.</strong> Prefix role names (e.g.
+                <code>bank_accounts</code>) and create them with <code>is_system = 0</code> so
+                <code>deinit.php</code> can remove them. Gate every page and hook with
+                <code>checkRole()</code> / <code>hasRole()</code>.</li>
+                <li><strong>Do not edit core files.</strong> All behaviour is added through hooks,
+                pages, and the <code>modules</code>/<code>menu_items</code>/<code>roles</code>
+                tables &mdash; never by patching <code>private/core/</code>.</li>
+            </ul>
+
+            <h2 id="extensions">Extending: Hooks, Widgets, Settings, AI</h2>
+            <p>Beyond pages, a module plugs into the core through gather/dispatch hooks. Each is a
+            small shim file registered in <code>module.json</code>:</p>
+            <ul>
+                <li><strong>Table buttons &amp; form fields</strong> &mdash; <code>dispatch</code>
+                hooks such as <code>TRANSACTIONS_ACTIONS_COLUMN</code> and
+                <code>EDIT_ACCOUNT_FORM_BOTTOM</code>. See the
+                <a href="hooks.html#example">Hook System example</a>.</li>
+                <li><strong>Dashboard widgets</strong> &mdash; append to
+                <code>$context['widgets']</code> in a <code>REGISTER_DASHBOARD_WIDGETS</code> hook.
+                Each widget is a body-only PHP fragment in <code>widgets/</code> with a PHPDoc
+                header (name, description, required role). The Bank module registers four this way.</li>
+                <li><strong>Settings tabs</strong> &mdash; append a tab descriptor to
+                <code>$context['tabs']</code> in a <code>REGISTER_SETTINGS_TABS</code> hook. The
+                descriptor points at <code>settings/render.php</code> (emits the &lt;section&gt; on
+                GET) and <code>settings/handle.php</code> (defines the POST handler). This is how a
+                module edits its own <code>config.php</code> from the Administrator &rarr; Settings
+                hub.</li>
+                <li><strong>AI / REST actions</strong> &mdash; append action definitions to
+                <code>$context['actions']</code> in a <code>REGISTER_MODULE_ACTIONS</code> hook so
+                the AI assistant (and the REST API) can call your module. See the
+                <a href="ai_development.html">AI Development</a> page.</li>
+                <li><strong>Document types</strong> &mdash> a <code>type/</code> folder per document
+                type, copied to <code>public/documents/type/</code> by <code>init.php</code>. See the
+                <a href="document_types.html">Document Types</a> page.</li>
+            </ul>
+
+            <h2 id="packaging">Packaging &amp; Install</h2>
+            <p>To distribute a module, package the <strong>entire module folder</strong> as a ZIP
+            and rename it to <code>.dmod</code>:</p>
+            <ol>
+                <li>Take the module folder (e.g. <code>Bank/</code>) with all its subfolders.</li>
+                <li>ZIP the folder so the archive's top level is the folder itself.</li>
+                <li>Rename <code>Bank.zip</code> to <code>Bank.dmod</code>.</li>
+            </ol>
+            <div class="warning">
+                <p>The Module Manager only accepts the <code>.dmod</code> extension, and it validates
+                every stored path before extracting (rejecting absolute paths and any
+                <code>..</code> segment) to prevent zip-slip. A plain <code>.zip</code> upload is
+                rejected.</p>
+            </div>
+            <p>Install and manage modules from <strong>Administrator &rarr; Module Manager</strong>,
+            which has three tabs:</p>
+            <ul>
+                <li><strong>Module Store</strong> &mdash; browse the local catalog
+                (<code>MODULE_STORE_PATH</code>) and install a module by copying its folder into
+                <code>private/modules/</code>.</li>
+                <li><strong>Module Install</strong> &mdash; upload a <code>.dmod</code> archive.</li>
+                <li><strong>Module Setup</strong> &mdash; <em>Activate</em> (runs
+                <code>init.php</code>), <em>Deactivate</em> (runs <code>deinit.php</code>), and
+                <em>Remove</em> (deletes the folder) for each installed module.</li>
+            </ul>
+            <p>Installing only places the folder; the <code>modules</code> row is created by
+            <code>init.php</code> on <em>Activate</em>. Roles that gate these actions are
+            <code>module_install</code>, <code>module_activate</code>,
+            <code>module_deactivate</code>, and <code>module_delete</code>.</p>
+        </main>
+    </div>
+</body>
+</html>

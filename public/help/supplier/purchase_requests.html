@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Purchase Requests</title>
+    <link rel="stylesheet" href="../help_style.css">
+    <link rel="stylesheet" href="../help_mock.css?v=2">
+    <script src="../help_theme.js"></script>
+</head>
+<body>
+    <div class="manual-container">
+        <nav class="side-nav">
+            <h3>On This Page</h3>
+            <ul>
+                <li><a href="#overview">Overview</a></li>
+                <li><a href="#creating">Creating a Request</a></li>
+                <li><a href="#converting">Converting Down the Pipeline</a></li>
+                <li><a href="#actions">Request Actions</a></li>
+            </ul>
+            <p class="nav-link"><a href="index.html">← Supplier Manual Menu</a></p>
+        </nav>
+        <main class="content-area">
+            <img src="images/kwelie.svg" alt="Logo" class="logo-header">
+            <h1>2. Purchase Requests</h1>
+            <h2 id="overview">Overview</h2>
+            <p><strong>Navigation:</strong> <code>Suppliers -> Purchase Requests</code></p>
+            <p>"Purchase Requests" are non-binding documents in the procurement pipeline. They do not create any accounting entries. The system supports three types, each with its own number series:</p>
+            <ul>
+                <li><strong>Request for Quotation (RFQ)</strong> — a document you send to a supplier asking them to quote for goods or services (e.g. <code>RFQ00001</code>).</li>
+                <li><strong>Supplier Quote</strong> — the supplier's priced reply to your RFQ (e.g. <code>SQ00001</code>).</li>
+                <li><strong>Purchase Order (PO)</strong> — an official order issued to a supplier to deliver goods or services (e.g. <code>PO00001</code>).</li>
+            </ul>
+            <p>The list shows <strong>Number</strong>, <strong>Supplier</strong>, <strong>Type</strong>, <strong>Date</strong>, <strong>Total</strong>, and <strong>Status</strong>. Columns are sortable, and the <strong>Toggle Filters</strong> button reveals filters for Request No., Supplier Code, Document Type, Date From/To, and Status. A document's status moves through the pipeline: <strong>Draft</strong>, <strong>Sent</strong>, <strong>Converted to PO</strong>, <strong>Converted to GR</strong>, <strong>Converted to Invoice</strong>, <strong>Cancelled</strong>, or <strong>Revised</strong>.</p>
+            <div class="mock" role="img" aria-label="Purchase Requests list">
+                <div class="mock__bar"><span></span><span></span><span></span><em>kwelie — Purchase Requests</em></div>
+                <div class="mock__body">
+                    <div class="mock__side"><i></i><i></i><i class="on"></i><i></i><i></i></div>
+                    <div class="mock__main">
+                        <div class="mtoolbar">
+                            <span class="mbtn mbtn--primary">+ Add RFQ</span>
+                            <span class="mbtn">Add Supplier Quote</span>
+                            <span class="mbtn">Add Purchase Order</span>
+                            <span class="mbtn">Toggle Filters</span>
+                            <span class="mspace"></span>
+                            <span class="msearch">Filter</span>
+                        </div>
+                        <div class="mtable">
+                            <div class="mtable__head"><span>Number</span><span>Supplier</span><span>Type</span><span>Status</span><span>Actions</span></div>
+                            <div class="mtable__row"><span>RFQ00001</span><span>Acme Steel (SUP001)</span><span>Rfq</span><span><span class="mpill mpill--new">Sent</span></span><span><span class="act"><i class="g"></i><i></i><i class="r"></i></span></span></div>
+                            <div class="mtable__row"><span>SQ00001</span><span>Acme Steel (SUP001)</span><span>Supplier Quote</span><span><span class="mpill mpill--ok">Converted_to_po</span></span><span><span class="act"><i></i><i></i></span></span></div>
+                            <div class="mtable__row"><span>PO00001</span><span>Globex (SUP002)</span><span>Purchase Order</span><span><span class="mpill mpill--ok">Converted_to_gr</span></span><span><span class="act"><i></i><i></i></span></span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <h2 id="creating">Creating a Request</h2>
+            <p>Click one of the "Add" buttons (<strong>Add RFQ</strong>, <strong>Add Supplier Quote</strong>, or <strong>Add Purchase Order</strong>) to open the creation form.</p>
+            <ol>
+                <li>Select a <strong>Supplier</strong>. Their name and phone number are filled into the <strong>Attention (Name)</strong> and <strong>Attention (Number)</strong> fields automatically.</li>
+                <li>Set the <strong>Date</strong>, and optionally a <strong>Valid Until</strong> date and a <strong>Due Date</strong>.</li>
+                <li>Add line items: a <strong>Description</strong>, <strong>Qty</strong>, <strong>Unit Price</strong>, and a <strong>VAT Rate</strong> per line. Use the <strong>Add Item</strong> button for more lines, the ▲/▼ buttons to reorder them, and the cart icon on a line to pick from your predefined supplier items (the <strong>Manage Items</strong> button next to the Description header opens the same catalog, where you can also add or delete items).</li>
+                <li>Watch the running <strong>Subtotal</strong>, <strong>VAT Total</strong>, and <strong>Grand Total</strong> update as you type.</li>
+                <li>Add any <strong>Notes</strong>, then click <strong>Create</strong> to save the document as a <strong>Draft</strong>.</li>
+            </ol>
+            <div class="mock" role="img" aria-label="Add New Purchase Order form">
+                <div class="mock__bar"><span></span><span></span><span></span><em>kwelie — Add New Purchase Order</em></div>
+                <div class="mock__body">
+                    <div class="mock__side"><i></i><i></i><i class="on"></i><i></i><i></i></div>
+                    <div class="mock__main">
+                        <div class="mform">
+                            <div class="mform__title">Add New Purchase Order</div>
+                            <div class="mgrid2">
+                                <div class="mfield"><span class="mlabel">Supplier <b>*</b></span><div class="mselect">Acme Steel (SUP001)</div></div>
+                                <div class="mfield"><span class="mlabel">Date <b>*</b></span><div class="minput">2026-10-01</div></div>
+                            </div>
+                            <div class="mgrid2">
+                                <div class="mfield"><span class="mlabel">Attention (Name)</span><div class="minput">Acme Steel</div></div>
+                                <div class="mfield"><span class="mlabel">Attention (Number)</span><div class="minput">+27 11 000 0000</div></div>
+                            </div>
+                            <div class="mtable">
+                                <div class="mtable__head"><span>Description</span><span>Qty</span><span>Unit Price</span><span>VAT Rate</span><span>Line Total</span></div>
+                                <div class="mtable__row"><span>Steel sheet 2mm</span><span>10</span><span>450.00</span><span>15%</span><span>5,175.00</span></div>
+                                <div class="mtable__row"><span>Welding rods</span><span>25</span><span>38.00</span><span>15%</span><span>1,092.50</span></div>
+                            </div>
+                            <div class="mstat">
+                                <div><small>Subtotal</small><strong>6,250.00</strong></div>
+                                <div><small>VAT Total</small><strong>937.50</strong></div>
+                                <div><small>Grand Total</small><strong>7,187.50</strong></div>
+                            </div>
+                            <div class="mform__actions"><span class="mbtn mbtn--primary">Create Purchase Order</span><span class="mbtn">Cancel</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <h2 id="converting">Converting Down the Pipeline</h2>
+            <p>Click <strong>Convert</strong> on a Draft or Sent document to move it to the next stage. The options depend on the document type:</p>
+            <ul>
+                <li><strong>RFQ</strong> → convert to a <strong>Supplier Quote</strong> or directly to a <strong>Purchase Order</strong>.</li>
+                <li><strong>Supplier Quote</strong> → convert to a <strong>Purchase Order</strong>.</li>
+                <li><strong>Purchase Order</strong> → convert to a <strong>Goods Receipt</strong>.</li>
+            </ul>
+            <p>Conversion opens the next-stage creation form pre-filled with the source document's supplier, details, and line items — review and adjust them, then save. Once the new document is saved, the source document's status is updated automatically (an RFQ becomes <strong>Sent</strong> once quoted, <strong>Converted to PO</strong> once ordered; a PO becomes <strong>Converted to GR</strong> once a goods receipt is created). The new document keeps a link back to its source.</p>
+            <div class="mock" role="img" aria-label="Convert Request dialog">
+                <div class="mock__bar"><span></span><span></span><span></span><em>kwelie — Convert Request</em></div>
+                <div class="mock__body">
+                    <div class="mock__side"><i></i><i></i><i class="on"></i><i></i><i></i></div>
+                    <div class="mock__main">
+                        <div class="mdim">
+                            <div class="mmodal">
+                                <div class="mmodal__head">Convert Request <span class="mmodal__x">×</span></div>
+                                <div class="mmodal__body">
+                                    <div class="mfield"><span class="mlabel">Convert to:</span><div class="mselect">Goods Receipt</div></div>
+                                    <p class="mnote">The new document opens pre-filled from PO00001. The purchase order is marked "Converted to GR" once the goods receipt is saved.</p>
+                                </div>
+                                <div class="mmodal__foot"><span class="mbtn mbtn--primary">Confirm Conversion</span><span class="mbtn">Cancel</span></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <h2 id="actions">Request Actions</h2>
+            <p>From the request list, you can perform several actions on a document:</p>
+            <ul>
+                <li><strong>Edit:</strong> Modify any detail of a <strong>Draft</strong> request (the supplier is locked). Each save bumps the document's revision number, shown as a <code>_revN</code> suffix on its number (e.g. <code>PO00001_rev1</code>).</li>
+                <li><strong>Delete:</strong> Permanently remove a <strong>Draft</strong> request.</li>
+                <li><strong>Convert:</strong> The next step in the workflow — see <a href="#converting">Converting Down the Pipeline</a>.</li>
+                <li><strong>Duplicate:</strong> Create a new draft of the same type, pre-filled with this document's details (no source link).</li>
+                <li><strong>Print:</strong> Generate a PDF of the document using a purchase-order layout.</li>
+                <li><strong>Documents:</strong> View the files attached to this document.</li>
+            </ul>
+        </main>
+    </div>
+</body>
+</html>

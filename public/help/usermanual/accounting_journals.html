@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Journals &amp; Transactions Manual</title>
+    <link rel="stylesheet" href="../help_style.css">
+    <link rel="stylesheet" href="../help_mock.css?v=2">
+    <script src="../help_theme.js"></script>
+</head>
+<body>
+    <div class="manual-container">
+        <nav class="side-nav">
+            <h3>On This Page</h3>
+            <ul>
+                <li><a href="#journal-entries">Journal Entries</a></li>
+                <li><a href="#transactions">Transactions</a></li>
+                <li><a href="#templates">Using Templates</a></li>
+            </ul>
+            <p class="nav-link"><a href="index.html">← Main Menu</a></p>
+        </nav>
+        <main class="content-area">
+            <img src="images/kwelie.svg" alt="Logo" class="logo-header">
+            <h1>Journal Entries &amp; Transactions</h1>
+            <p>The system provides two primary methods for recording financial activity, each suited for different purposes.</p>
+
+            <h2 id="journal-entries">Journal Entries</h2>
+            <p><strong>Navigation:</strong> <code>Accounting → Journal Entries</code></p>
+            <p>A Journal Entry is a container for a set of related transactions that occur on the same date. It is the standard, formal way to record accounting data.</p>
+            <div class="mock" role="img" aria-label="Manage Journal Entries">
+                <div class="mock__bar"><span></span><span></span><span></span><em>kwelie — Manage Journal Entries</em></div>
+                <div class="mock__body">
+                    <div class="mock__side"><i></i><i></i><i class="on"></i><i></i><i></i></div>
+                    <div class="mock__main">
+                        <div class="mtoolbar">
+                            <span class="mbtn mbtn--primary">Add Journal Entry</span>
+                            <span class="mbtn">Toggle Filters</span>
+                            <span class="mspace"></span>
+                        </div>
+                        <div class="mform">
+                            <div class="mgrid2">
+                                <div class="mfield"><span class="mlabel">ID</span><div class="minput ph">e.g. 42</div></div>
+                                <div class="mfield"><span class="mlabel">Description</span><div class="minput ph">Search description…</div></div>
+                                <div class="mfield"><span class="mlabel">Start Date</span><div class="minput ph">2026-07-01</div></div>
+                                <div class="mfield"><span class="mlabel">End Date</span><div class="minput ph">2026-09-30</div></div>
+                                <div class="mfield"><span class="mlabel">Financial Period</span><div class="mselect">Period 1 (Jul–Sep)</div></div>
+                                <div class="mfield"><span class="mlabel">Created By</span><div class="mselect">Any user</div></div>
+                            </div>
+                            <div class="mform__actions"><span class="mbtn mbtn--primary">Filter</span><span class="mbtn">Reset</span></div>
+                        </div>
+                        <div class="mtable">
+                            <div class="mtable__head" style="grid-template-columns:0.6fr 1.6fr 1fr 1.2fr 1fr 0.9fr"><span>ID</span><span>Description</span><span>Date</span><span>Financial Period</span><span>Created By</span><span></span></div>
+                            <div class="mtable__row" style="grid-template-columns:0.6fr 1.6fr 1fr 1.2fr 1fr 0.9fr"><span>42</span><span>Office Rent — Sep</span><span>2026-09-15</span><span>Period 1</span><span>admin</span><span><span class="act"><i class="g"></i><i></i><i class="r"></i></span></span></div>
+                            <div class="mtable__row" style="grid-template-columns:0.6fr 1.6fr 1fr 1.2fr 1fr 0.9fr"><span>41</span><span>Client invoice #12</span><span>2026-09-10</span><span>Period 1</span><span>admin</span><span><span class="act"><i class="g"></i><i></i><i class="r"></i></span></span></div>
+                            <div class="mtable__row" style="grid-template-columns:0.6fr 1.6fr 1fr 1.2fr 1fr 0.9fr"><span>1</span><span>Opening Balances <span class="mpill mpill--new">OPENING</span></span><span>2026-07-01</span><span>Period 1</span><span>system</span><span><span class="act"><i class="g"></i><i></i><i class="r"></i></span></span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <p><strong>When to Use:</strong></p>
+            <ul>
+                <li>For complex transactions involving multiple debits and/or credits (e.g., recording payroll).</li>
+                <li>For making adjustments, such as recording asset depreciation or correcting a previous error.</li>
+                <li>For recording opening balances when first setting up the system.</li>
+            </ul>
+            <p><strong>How to Use:</strong></p>
+            <ol>
+                <li>Click <strong>Add Journal Entry</strong> to open the form.</li>
+                <div class="mock" role="img" aria-label="Add Journal Entry">
+                    <div class="mock__bar"><span></span><span></span><span></span><em>kwelie — Add Journal Entry</em></div>
+                    <div class="mock__body">
+                        <div class="mock__side"><i></i><i></i><i class="on"></i><i></i><i></i></div>
+                        <div class="mock__main">
+                            <div class="mdim">
+                                <div class="mmodal">
+                                    <div class="mmodal__head">Add Journal Entry<span class="mmodal__x">&times;</span></div>
+                                    <div class="mmodal__body">
+                                        <div class="mfield"><span class="mlabel">Description <b>*</b></span><div class="minput ph">e.g. Office Rent — September</div></div>
+                                        <div class="mfield"><span class="mlabel">Date <b>*</b></span><div class="minput ph">2026-09-15</div></div>
+                                        <div class="mfield"><span class="mlabel">Financial Period <b>*</b></span><div class="mselect">Period 1 (Jul–Sep)</div></div>
+                                    </div>
+                                    <div class="mmodal__foot"><span class="mbtn mbtn--primary">Create Journal Entry</span><span class="mbtn">Cancel</span></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <li>Provide a Description, a Date, and the Financial Period, then click <strong>Create Journal Entry</strong>. You will be taken to the Edit Journal Entry screen.</li>
+                <li>From the Edit screen, use the <strong>Add Transaction</strong> or <strong>Add Transaction With VAT</strong> buttons to add individual lines. Use <strong>Back to Journal Entries</strong> to return to the list.</li>
+                <div class="mock" role="img" aria-label="Edit Journal Entry #42">
+                    <div class="mock__bar"><span></span><span></span><span></span><em>kwelie — Edit Journal Entry #42</em></div>
+                    <div class="mock__body">
+                        <div class="mock__side"><i></i><i></i><i class="on"></i><i></i><i></i></div>
+                        <div class="mock__main">
+                            <div class="mtoolbar">
+                                <span class="mbtn mbtn--primary">Add Transaction</span>
+                                <span class="mbtn">Add Transaction With VAT</span>
+                                <span class="mspace"></span>
+                                <span class="mbtn">Back to Journal Entries</span>
+                            </div>
+                            <div class="mreport">
+                                <div class="mreport__title">Journal Entry #42 — Office Rent</div>
+                                <div class="mreport__sub">2026-09-15 · Period 1</div>
+                                <div class="mreport__row"><span>1130  Cash &amp; Bank  (debit)</span><span>5,000.00</span></div>
+                                <div class="mreport__row"><span>5000  Office Rent  (credit)</span><span>5,000.00</span></div>
+                                <div class="mreport__row total"><span>Total</span><span>5,000.00  ✓ balanced</span></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <li>The pop-up modal lets you enter the details for each line of the entry.</li>
+                <div class="mock" role="img" aria-label="Add Transaction">
+                    <div class="mock__bar"><span></span><span></span><span></span><em>kwelie — Add Transaction</em></div>
+                    <div class="mock__body">
+                        <div class="mock__side"><i></i><i></i><i class="on"></i><i></i><i></i></div>
+                        <div class="mock__main">
+                            <div class="mdim">
+                                <div class="mmodal">
+                                    <div class="mmodal__head">Add Transaction<span class="mmodal__x">&times;</span></div>
+                                    <div class="mmodal__body">
+                                        <div class="mfield"><span class="mlabel">Template</span><div class="mselect">Custom Transaction</div></div>
+                                        <div class="mfield"><span class="mlabel">Debit Account <b>*</b></span><div class="mselect">1130 — Cash &amp; Bank</div></div>
+                                        <div class="mfield"><span class="mlabel">Credit Account <b>*</b></span><div class="mselect">5000 — Office Rent</div></div>
+                                        <div class="mfield"><span class="mlabel">Amount <b>*</b></span><div class="minput ph">5,000.00</div></div>
+                                        <div class="mfield"><span class="mlabel">Description</span><div class="minput ph">Optional note…</div></div>
+                                    </div>
+                                    <div class="mmodal__foot"><span class="mbtn mbtn--primary">Add</span><span class="mbtn">Cancel</span></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <li>After adding all necessary lines, the total debits must equal the total of all credits. The system enforces this rule automatically.</li>
+            </ol>
+
+            <h2 id="transactions">Transactions</h2>
+            <p><strong>Navigation:</strong> <code>Accounting → Transactions</code></p>
+            <p>This screen provides a simplified way to record a single transaction with one debit and one credit. A transaction recorded here is <strong>standalone</strong> — it is stored on its own (its journal-entry reference is <code>0</code>) and does <strong>not</strong> create a Journal Entry behind the scenes.</p>
+            <div class="mock" role="img" aria-label="Transactions">
+                <div class="mock__bar"><span></span><span></span><span></span><em>kwelie — Transactions</em></div>
+                <div class="mock__body">
+                    <div class="mock__side"><i></i><i></i><i class="on"></i><i></i><i></i></div>
+                    <div class="mock__main">
+                        <div class="mtoolbar">
+                            <span class="mbtn mbtn--primary">Add Transaction</span>
+                            <span class="mbtn">Add Transaction With VAT</span>
+                            <span class="mbtn">Toggle Filters</span>
+                            <span class="mspace"></span>
+                        </div>
+                        <div class="mtable">
+                            <div class="mtable__head" style="grid-template-columns:0.5fr 1.1fr 1.1fr 0.8fr 1.3fr 0.9fr 0.8fr"><span>ID</span><span>Debit Account</span><span>Credit Account</span><span>Amount</span><span>Description</span><span>Transaction Date</span><span></span></div>
+                            <div class="mtable__row" style="grid-template-columns:0.5fr 1.1fr 1.1fr 0.8fr 1.3fr 0.9fr 0.8fr"><span>108</span><span>Cash &amp; Bank</span><span>Office Rent</span><span>5,000.00</span><span>September rent</span><span>2026-09-15</span><span><span class="act"><i></i><i></i><i class="r"></i></span></span></div>
+                            <div class="mtable__row" style="grid-template-columns:0.5fr 1.1fr 1.1fr 0.8fr 1.3fr 0.9fr 0.8fr"><span>107</span><span>Accts Rec.</span><span>Sales Revenue</span><span>10,000.00</span><span>Invoice #12</span><span>2026-09-10</span><span><span class="act"><i></i><i></i><i class="r"></i></span></span></div>
+                            <div class="mtable__row" style="grid-template-columns:0.5fr 1.1fr 1.1fr 0.8fr 1.3fr 0.9fr 0.8fr"><span>106</span><span>Bank Fees</span><span>Cash &amp; Bank</span><span>120.00</span><span>Monthly fees</span><span>2026-09-02</span><span><span class="act"><i></i><i></i><i class="r"></i></span></span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <p><strong>When to Use:</strong></p>
+            <ul>
+                <li>For simple, day-to-day transactions like paying an electricity bill or recording a cash sale.</li>
+            </ul>
+            <p>The process is identical to adding a transaction from within a Journal Entry, using the same pop-up modals. The available filters are: Journal Entry ID, Debit Account, Credit Account, Transaction Date, Start Date, End Date, Description, and Amount (min/max).</p>
+
+            <h2 id="templates">Using Templates</h2>
+            <p>To speed up data entry for recurring transactions, the system uses templates. These are pre-configured pairings of accounts for common scenarios. Both the <strong>Add Transaction</strong> and <strong>Add Transaction With VAT</strong> modals include a <strong>Template</strong> dropdown.</p>
+            <div class="note">
+                <strong>Note:</strong> Templates are currently defined within the system code and cannot be edited through the user interface.
+            </div>
+            <p>The available templates are:</p>
+            <ul>
+                <li><strong>Custom Transaction</strong> (the default) — a blank template where you choose both accounts yourself.</li>
+                <li><strong>Purchase with Cash</strong> / <strong>Purchase with Credit</strong> — record a purchase paid immediately or on account.</li>
+                <li><strong>Sale with Cash</strong> / <strong>Sale with Credit</strong> — record a sale paid immediately or on account.</li>
+                <li><strong>Purchase Return with Cash</strong> / <strong>Purchase Return with Credit</strong> — return a purchase.</li>
+                <li><strong>Sale Return with Cash</strong> / <strong>Sale Return with Credit</strong> — process a customer return.</li>
+            </ul>
+            <div class="mock" role="img" aria-label="Add Transaction with Template">
+                <div class="mock__bar"><span></span><span></span><span></span><em>kwelie — Add Transaction</em></div>
+                <div class="mock__body">
+                    <div class="mock__side"><i></i><i></i><i class="on"></i><i></i><i></i></div>
+                    <div class="mock__main">
+                        <div class="mdim">
+                            <div class="mmodal">
+                                <div class="mmodal__head">Add Transaction<span class="mmodal__x">&times;</span></div>
+                                <div class="mmodal__body">
+                                    <div class="mfield"><span class="mlabel">Template</span><div class="mselect">Purchase with Cash</div></div>
+                                    <div class="mfield"><span class="mlabel">Debit Account <b>*</b></span><div class="mselect">5000 — Office Rent</div></div>
+                                    <div class="mfield"><span class="mlabel">Credit Account <b>*</b></span><div class="mselect">1130 — Cash &amp; Bank</div></div>
+                                    <div class="mfield"><span class="mlabel">Amount <b>*</b></span><div class="minput ph">5,000.00</div></div>
+                                </div>
+                                <div class="mmodal__foot"><span class="mbtn mbtn--primary">Add</span><span class="mbtn">Cancel</span></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <p>Selecting a template automatically populates the Debit and Credit account fields for you, saving you time. The return templates (Purchase Return and Sale Return) automatically tick the <strong>Reversal</strong> option.</p>
+            <h3>Transaction with VAT Template</h3>
+            <p>The <strong>Add Transaction With VAT</strong> modal also includes a template dropdown. This is particularly powerful for correctly recording VAT.</p>
+            <div class="mock" role="img" aria-label="Add Transaction With VAT">
+                <div class="mock__bar"><span></span><span></span><span></span><em>kwelie — Add Transaction With VAT</em></div>
+                <div class="mock__body">
+                    <div class="mock__side"><i></i><i></i><i class="on"></i><i></i><i></i></div>
+                    <div class="mock__main">
+                        <div class="mdim">
+                            <div class="mmodal">
+                                <div class="mmodal__head">Add Transaction With VAT<span class="mmodal__x">&times;</span></div>
+                                <div class="mmodal__body">
+                                    <div class="mfield"><span class="mlabel">Template</span><div class="mselect">Sale with Credit</div></div>
+                                    <div class="mfield"><span class="mlabel">Transaction Date <b>*</b></span><div class="minput ph">2026-09-10</div></div>
+                                    <div class="mfield"><span class="mlabel">Primary Account <b>*</b></span><div class="mselect">1120 — Accounts Receivable</div></div>
+                                    <div class="mfield"><span class="mlabel">Primary Account Position</span><div class="mselect">Debit</div></div>
+                                    <div class="mfield"><span class="mlabel">Amount (Total) <b>*</b></span><div class="minput ph">10,000.00</div></div>
+                                    <div class="mfield"><span class="mlabel">Secondary Account <b>*</b></span><div class="mselect">4000 — Sales Revenue</div></div>
+                                    <div class="mfield"><span class="mlabel">VAT Rate <b>*</b></span><div class="mselect">15% — Standard</div></div>
+                                    <div class="mfield"><span class="mlabel">Reversal</span><div class="minput">☐&nbsp;&nbsp;This is a reversal</div></div>
+                                    <div class="mnote warn">VAT of <b>1,500.00</b> will post to VAT Payable.</div>
+                                </div>
+                                <div class="mmodal__foot"><span class="mbtn mbtn--primary">Add</span><span class="mbtn">Cancel</span></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <p>When you select a template, the system pre-selects the correct accounts:</p>
+            <ul>
+                <li><strong>Primary Account:</strong> The account the transaction is received into or paid from (e.g., a Bank or Accounts Receivable account).</li>
+                <li><strong>Secondary Account:</strong> The account that categorises the transaction (e.g., a Revenue or Expense account).</li>
+            </ul>
+            <p>The system then uses these selections to automatically handle the complex VAT accounting in the background, ensuring the correct amounts are posted to the VAT Payable or VAT Receivable accounts.</p>
+        </main>
+    </div>
+</body>
+</html>

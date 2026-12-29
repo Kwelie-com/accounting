@@ -1,0 +1,26 @@
+{
+  "title": "Trial Balance Parameters",
+  "fields": [
+    {
+      "type": "select",
+      "name": "financial_period_id",
+      "label": "Financial Period",
+      "optionsEndpoint": "ajax=periods"
+    },
+    {
+      "type": "date",
+      "name": "start_date",
+      "label": "Start Date"
+    },
+    {
+      "type": "date",
+      "name": "end_date",
+      "label": "End Date"
+    }
+  ],
+  "buttons": [
+    { "label": "Cancel", "action": "close" },
+    { "label": "Generate", "action": "submit" }
+  ]
+}
+

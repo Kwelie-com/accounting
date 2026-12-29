@@ -1,0 +1,18 @@
+[
+    { "label": "Supplier Code", "type": "SupplierInvoice_SupplierCode" },
+    { "label": "Supplier Name", "type": "SupplierInvoice_SupplierName" },
+    { "label": "Supplier Email", "type": "SupplierInvoice_SupplierEmail" },
+    { "label": "Supplier Phone", "type": "SupplierInvoice_SupplierPhone" },
+    { "label": "Supplier Info", "type": "SupplierInvoice_SupplierInfo" },
+    { "label": "Invoice No.", "type": "SupplierInvoice_InvoiceNumber" },
+    { "label": "PO No.", "type": "SupplierInvoice_PONumber" },
+    { "label": "Supplier Inv. Ref", "type": "SupplierInvoice_SupplierInvoiceRef" },
+    { "label": "Invoice Date", "type": "SupplierInvoice_Date" },
+    { "label": "Due Date", "type": "SupplierInvoice_DueDate" },
+    { "label": "Attn Name", "type": "SupplierInvoice_AttentionName" },
+    { "label": "Attn No.", "type": "SupplierInvoice_AttentionNumber" },
+    { "label": "Doc Type", "type": "SupplierInvoice_DocType" },
+    { "label": "Items Table", "type": "SupplierInvoice_ItemsTable" },
+    { "label": "Totals Table", "type": "SupplierInvoice_TotalsTable" },
+    { "label": "Note", "type": "SupplierInvoice_Note" }
+]

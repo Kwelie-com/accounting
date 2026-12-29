@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Custom Document Types Manual</title>
+    <link rel="stylesheet" href="../help_style.css">
+</head>
+<body>
+    <div class="manual-container">
+        <nav class="side-nav">
+            <h3>On This Page</h3>
+            <ul>
+                <li><a href="#concept">Concept</a></li>
+                <li><a href="#structure">Directory Structure</a></li>
+                <li><a href="#type-json">type.json</a></li>
+                <li><a href="#toolbar">toolbar.json</a></li>
+                <li><a href="#property">property.json</a></li>
+                <li><a href="#objects-js">objects.js</a></li>
+                <li><a href="#fpdf">fpdf.php</a></li>
+                <li><a href="#dialog">The Parameter Dialog</a></li>
+                <li><a href="#rendering">How It All Fits Together</a></li>
+            </ul>
+            <p class="nav-link"><a href="index.html">&larr; Main Menu</a></p>
+        </nav>
+        <main class="content-area">
+            <img src="images/kwelie.svg" alt="Logo" class="logo-header">
+            <h1>Custom Document Types</h1>
+
+            <h2 id="concept">Concept</h2>
+            <p>The Document Editor is extensible. A "type" is a folder that teaches the editor a
+            new family of data-driven objects &mdash; the field boxes, tables, and labels that make
+            up a particular document (an invoice, a bank statement, a trial balance, and so on).
+            Pick a type in the editor and its toolbar buttons, property panel, canvas preview, and
+            PDF renderer all light up. This lets you build completely custom, data-driven PDF
+            reports without touching the core.</p>
+            <p>Each type is a self-contained folder. The editor discovers types by scanning
+            <code>public/documents/type/</code> for subfolders that contain a
+            <code>type.json</code> (see <code>document_editor.php?action=listTypes</code>), and the
+            PDF renderer loads the type's <code>fpdf.php</code> when generating a document of that
+            type.</p>
+
+            <h2 id="structure">Directory Structure</h2>
+            <p>Each custom document type has its own folder inside
+            <code>public/documents/type/</code>. <strong>The folder name becomes the internal type
+            name</strong> (the value stored in a layout's <code>type</code> field); the
+            <code>name</code> in <code>type.json</code> is only the display label. A real example
+            (trimmed from <code>MODULES/Client/type/client_invoice/</code>, copied to
+            <code>public/documents/type/client_invoice/</code> on install):</p>
+            <pre><code>public/documents/type/
+└── client_invoice/          &lt;-- folder name = internal type name
+    ├── type.json            # manifest: display name + which files to load
+    ├── toolbar.json         # left-hand toolbar buttons
+    ├── property.json        # right-hand property panel per object type
+    ├── objects.js           # JS creators, canvas renderers, property handlers
+    ├── fpdf.php             # PHP render functions (draw onto the PDF)
+    ├── dialog.json          # parameter dialog definition (optional)
+    ├── dialog.php           # parameter dialog backend (optional)
+    └── dialog.css           # parameter dialog styling (optional)</code></pre>
+            <p>Only <code>type.json</code> is strictly required for the type to appear in the
+            editor's type list; the other files are loaded as referenced by <code>type.json</code>.
+            A <code>_shared/</code> folder holds helpers reused across types (e.g.
+            <code>pdf_color.php</code>, <code>base_properties.json</code>).</p>
+
+            <h2 id="type-json">type.json</h2>
+            <p>The manifest names the type and points at each of its files. The editor reads
+            <code>name</code> for the type dropdown and the rest to know what to load. The real
+            file:</p>
+            <pre><code>{
+    "name": "Client Invoice",
+    "toolbar": "toolbar.json",
+    "property": "property.json",
+    "dialog": "dialog.json",
+    "dialogPhp": "dialog.php",
+    "fpdf": "fpdf.php",
+    "objectsJs": "objects.js"
+}</code></pre>
+            <p>When the user selects the type, the editor fetches <code>type.json</code>, sets
+            <code>loadedType</code> to the folder name, loads <code>objectsJs</code> as a script,
+            and fetches <code>toolbar.json</code> to build the toolbar. If <code>dialog</code> is
+            present, a parameter dialog is offered before a PDF is generated.</p>
+
+            <h2 id="toolbar">toolbar.json</h2>
+            <p>An array of buttons. Each button's <code>type</code> is the object type it creates
+            (which must match a key in <code>property.json</code> and a creator in
+            <code>objects.js</code>). Clicking a button calls the matching creator in
+            <code>objects.js</code> and drops a new object on the canvas. A trimmed real example:</p>
+            <pre><code>[
+    { "label": "Client Code",  "type": "ClientInvoice_ClientCode" },
+    { "label": "Client Name",  "type": "ClientInvoice_ClientName" },
+    { "label": "Invoice No.",  "type": "ClientInvoice_InvoiceNumber" },
+    { "label": "Items Table",  "type": "ClientInvoice_ItemsTable" },
+    { "label": "Totals Table", "type": "ClientInvoice_TotalsTable" }
+]</code></pre>
+
+            <h2 id="property">property.json</h2>
+            <p>Defines the right-hand property panel, keyed by object type. Each object type maps to
+            an array of field descriptors; the <code>id</code> of each field is the DOM id the
+            editor's property panel generates and that <code>objects.js</code> reads and writes. A
+            trimmed real example (one object type shown):</p>
+            <pre><code>{
+    "properties": {
+        "ClientInvoice_ClientCode": [
+            { "label": "X:",     "type": "number", "id": "ci-clientcode-x", "step": "0.01" },
+            { "label": "Width:", "type": "number", "id": "ci-clientcode-width", "step": "0.01" },
+            { "label": "Font:",  "type": "select", "id": "ci-clientcode-fontFamily",
+              "options": [
+                { "value": "Courier",    "text": "Courier" },
+                { "value": "Helvetica",  "text": "Helvetica/Arial" },
+                { "value": "Times",      "text": "Times" }
+              ] },
+            { "label": "Color:", "type": "color", "id": "ci-clientcode-textColor" },
+            { "label": "Align:", "type": "select", "id": "ci-clientcode-align",
+              "options": [
+                { "value": "L", "text": "Left" },
+                { "value": "C", "text": "Center" },
+                { "value": "R", "text": "Right" }
+              ] }
+        ]
+    }
+}</code></pre>
+            <p>Supported field <code>type</code> values include <code>number</code>,
+            <code>text</code>, <code>select</code>, <code>color</code>, and
+            <code>checkbox</code>. The field <code>id</code> convention (a per-type prefix such as
+            <code>ci-clientcode-</code> plus the property name) is what
+            <code>objects.js</code> uses to wire the panel to the object.</p>
+
+            <h2 id="objects-js">objects.js</h2>
+            <p>This is the JavaScript side of the type. It registers, on the shared
+            <code>window</code> objects, the functions the editor calls. The four responsibilities
+            (all present in the real <code>client_invoice/objects.js</code>):</p>
+            <ol>
+                <li><strong>Creators</strong> &mdash; one per object type, registered on
+                <code>window.typeObjectCreators[objectType]</code>. Called with the next object id;
+                returns the new element object (its default position, size, and properties).</li>
+                <li><strong>Canvas renderer</strong> &mdash; a dispatcher registered on
+                <code>window.typeObjectCreators['_renderElementPreview']</code> that returns a
+                &lt;div&gt; preview for an element on the canvas.</li>
+                <li><strong>Property handlers</strong> &mdash; on
+                <code>window.typeFunctions['&lt;type&gt;']</code>: <code>updateProperty(el, propId,
+                newValue)</code> (apply a panel change to the element) and
+                <code>populateProperties(el)</code> (fill the panel from the element).</li>
+                <li><strong>Dialog</strong> &mdash; <code>showTypeDialog(dialogObj, dialogCss)</code>
+                builds and submits the parameter dialog (optional).</li>
+            </ol>
+            <p>A creator, trimmed from the real file:</p>
+            <pre><code>window.typeObjectCreators = window.typeObjectCreators || {};
+
+window.typeObjectCreators['ClientInvoice_ClientCode'] = function(nextId) {
+    return {
+        type: 'ClientInvoice_ClientCode', id: nextId,
+        x: 10, y: 10, width: 50, height: 7,
+        value: 'Client Code',
+        fontFamily: 'Helvetica', fontSize: 10, fontStyle: '',
+        textColor: '#000000', bind: 'none', align: 'L',
+        fill: false, fillColor: '#FFFFFF',
+        borderL: false, borderT: false, borderR: false, borderB: false,
+        drawColor: '#000000', lineWidth: 0.2
+    };
+};</code></pre>
+            <p>The renderer dispatches on the loaded type and falls through to the previous
+            renderer for objects it does not own, so multiple types can coexist on one page:</p>
+            <pre><code>window.typeObjectCreators['_renderElementPreview'] = function _clientInvoiceDispatchRender(el, idx) {
+    if (typeof loadedType !== 'undefined' &amp;&amp; loadedType === 'client_invoice'
+        &amp;&amp; window.clientInvoiceObjectTypes &amp;&amp; window.clientInvoiceObjectTypes.includes(el.type)) {
+        return _renderActualClientInvoicePreview(el, idx); // build + return a &lt;div&gt;
+    }
+    // Not ours - hand back to whatever renderer was here before us.
+    if (typeof window.clientInvoiceGlobalOriginalRenderPreview === 'function') {
+        return window.clientInvoiceGlobalOriginalRenderPreview(el, idx);
+    }
+    return document.createElement('div');
+};</code></pre>
+
+            <h2 id="fpdf">fpdf.php</h2>
+            <p>This is the PHP side: it draws the real PDF. For each object type you write a render
+            function named <code>render&lt;Type&gt;_&lt;Object&gt;($pdf, $element, $dialogData)</code>.
+            The renderer receives the FPDF instance, the element (all its properties), and the
+            <code>$dialogData</code> the user entered in the parameter dialog. It reads the live
+            database through <code>global $pdo</code> and uses FPDF commands to draw. A trimmed real
+            example (one field + the totals table from
+            <code>client_invoice/fpdf.php</code>):</p>
+            <pre><code>&lt;?php
+require_once(MODULES_PATH . 'Client/core_clients.php');
+
+// One render function per object type.
+function renderClientInvoice_ClientCode($pdf, $element, $dialogData) {
+    global $pdo;
+    $invoiceId = $dialogData['invoice_id'] ?? null;
+    if (!$invoiceId) return;
+    $invoice = getClientInvoice($pdo, (int)$invoiceId);
+    if (!$invoice) return;
+    $pdf-&gt;SetXY($element['x'], $element['y']);
+    $pdf-&gt;SetFont($element['fontFamily'] ?? 'Helvetica', $element['fontStyle'] ?? '', $element['fontSize'] ?? 10);
+    $pdf-&gt;Cell($element['width'], $element['height'],
+        $invoice['client_account_code'] ?? 'CODE-XXX', 0, 0, $element['align'] ?? 'L');
+}
+
+function renderClientInvoice_TotalsTable($pdf, $element, $dialogData) {
+    global $pdo;
+    $invoiceId = $dialogData['invoice_id'] ?? null;
+    if (!$invoiceId) return;
+    $invoice = getClientInvoice($pdo, (int)$invoiceId);
+    if (!$invoice) return;
+    $lineH = $element['lineHeight'] ?? 7;
+    $pdf-&gt;SetXY($element['x'], $element['y']);
+    $pdf-&gt;SetFont($element['fontFamily'] ?? 'Helvetica', $element['fontStyle'] ?? '', $element['fontSize'] ?? 10);
+    $pdf-&gt;Cell($element['width'] * 0.65, $lineH, $element['labelSubtotal'] ?? 'Subtotal:', 0, 0, 'R');
+    $pdf-&gt;Cell($element['width'] * 0.35, $lineH, number_format($invoice['sub_total'], 2), 0, 1, 'R');
+    // ... VAT total + grand total rows ...
+}</code></pre>
+            <div class="note">
+                <p>Shared helpers live in <code>documents/type/_shared/</code> (e.g.
+                <code>pdf_color.php</code> for hex&rarr;RGB). Reuse them rather than re-implementing
+                per type.</p>
+            </div>
+
+            <h2 id="dialog">The Parameter Dialog</h2>
+            <p>The optional <code>dialog.json</code> + <code>dialog.php</code> pair creates the
+            parameter pop-up that appears before a PDF is generated (e.g. "which invoice?").
+            <code>dialog.json</code> declares the fields and buttons; <code>dialog.php</code> serves
+            the field options (GET) and processes the submission (POST), returning JSON. The real
+            <code>client_invoice/dialog.json</code>:</p>
+            <pre><code>{
+    "title": "Client Invoice Parameters",
+    "fields": [
+        {
+            "type": "select",
+            "name": "invoice_id",
+            "label": "Select Invoice",
+            "optionsEndpoint": "ajax=list_client_invoices"
+        }
+    ],
+    "buttons": [
+        { "label": "Cancel", "action": "close" },
+        { "label": "Generate PDF", "action": "submit" }
+    ]
+}</code></pre>
+            <p>And the matching <code>dialog.php</code> (trimmed) &mdash; GET returns the
+            <code>&lt;select&gt;</code> options as JSON, POST validates and returns the collected
+            <code>data</code> that becomes <code>$dialogData</code>:</p>
+            <pre><code>&lt;?php
+require_once(__DIR__ . '/../../../components/auth.php');
+require_once(CORE_PATH . 'core_clients.php');
+
+if ($_SERVER['REQUEST_METHOD'] === 'GET' &amp;&amp; isset($_GET['ajax'])) {
+    header('Content-Type: application/json');
+    if ($_GET['ajax'] === 'list_client_invoices') {
+        $rows = listClientInvoices($pdo, ['is_deleted' =&gt; 0], 1, 1000);
+        $out = [];
+        foreach ($rows['data'] as $inv) {
+            $out[] = ['id' =&gt; (string)$inv['id'],
+                      'name' =&gt; $inv['invoice_number'] . ' - ' . $inv['client_name']];
+        }
+        echo json_encode($out);
+        exit;
+    }
+}
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    header('Content-Type: application/json');
+    echo json_encode(['success' =&gt; true, 'data' =&gt; ['invoice_id' =&gt; $_POST['invoice_id'] ?? '']]);
+    exit;
+}
+echo json_encode(['success' =&gt; false, 'message' =&gt; 'Invalid request method.']);</code></pre>
+
+            <h2 id="rendering">How It All Fits Together</h2>
+            <p>When a user generates a PDF, <code>public/render_pdf.php</code> does the following
+            (trimmed):</p>
+            <pre><code>$type       = $layoutData['type'] ?? '';          // the folder name, e.g. 'client_invoice'
+$dialogData = $layoutData['dialogData'] ?? [];     // what the parameter dialog collected
+
+$GLOBALS['pdo']        = $pdo;                      // renderers read `global $pdo`
+$GLOBALS['dialogData'] = $dialogData;               // renderers receive it as $dialogData
+
+if ($type) {
+    $typeFpdfFile = __DIR__ . "/documents/type/$type/fpdf.php";
+    if (file_exists($typeFpdfFile)) {
+        require_once $typeFpdfFile;                 // loads the render&lt;Type&gt;_&lt;Object&gt;() functions
+    }
+}</code></pre>
+            <p>It then walks the layout's elements (grouped by their <code>bind</code> value into
+            header / footer / watermark / main) and calls the matching
+            <code>render&lt;Type&gt;_&lt;Object&gt;()</code> for each, passing the FPDF instance, the
+            element, and <code>$dialogData</code>. The result is the final PDF.</p>
+            <p>In short: <strong>toolbar.json</strong> says what you can place,
+            <strong>objects.js</strong> draws it on the canvas and edits its properties,
+            <strong>property.json</strong> defines those properties, <strong>dialog.json/php</strong>
+            collect the data the document needs, and <strong>fpdf.php</strong> turns the saved
+            layout + data into the PDF.</p>
+        </main>
+    </div>
+</body>
+</html>

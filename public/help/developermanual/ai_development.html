@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>AI Development Manual</title>
+    <link rel="stylesheet" href="../help_style.css">
+</head>
+<body>
+    <div class="manual-container">
+        <nav class="side-nav">
+            <h3>On This Page</h3>
+            <ul>
+                <li><a href="#how-it-works">How the AI Assistant Works</a></li>
+                <li><a href="#declaring">Declaring Your Actions</a></li>
+                <li><a href="#definition">The Action Definition</a></li>
+                <li><a href="#handler">Writing a Handler</a></li>
+                <li><a href="#safety">Role Gating &amp; Safety</a></li>
+                <li><a href="#example">A Real Example</a></li>
+                <li><a href="#llm-partner">Using an LLM as a Dev Partner</a></li>
+            </ul>
+            <p class="nav-link"><a href="index.html">&larr; Main Menu</a></p>
+        </nav>
+        <main class="content-area">
+            <img src="images/kwelie.svg" alt="Logo" class="logo-header">
+            <h1>Developing with AI</h1>
+
+            <h2 id="how-it-works">How the AI Assistant Works</h2>
+            <p>The AI Chat module is a conversational assistant that can read the books and, with
+            writes enabled, post entries and manage accounts, VAT, periods, users, the dashboard,
+            and the Bank / Client / Supplier modules. It does this through a single, generic
+            mechanism: a <strong>described-capability catalog</strong>. Every module &mdash; including
+            AIChat itself &mdash; pushes its own actions onto a shared list through the
+            <code>REGISTER_MODULE_ACTIONS</code> gather hook. The assistant builds its tool list from
+            those descriptions; the REST API is another consumer of the same catalog. A module
+            declares its capabilities <em>without knowing who consumes them</em> &mdash; one
+            declaration, many consumers.</p>
+            <p>The catalog is gathered in <code>MODULES/AIChat/ai_core.php</code>
+            (<code>ai_gather_actions()</code>), trimmed:</p>
+            <pre><code>function ai_gather_actions(PDO $pdo): array {
+    $hs = AppServices::get('hooks');
+    if (!$hs instanceof HookService) {
+        $active = $pdo-&gt;query("SELECT path FROM modules WHERE is_active = 1")
+            -&gt;fetchAll(PDO::FETCH_COLUMN);
+        $hs = new HookService($active);
+        AppServices::set('hooks', $hs);
+    }
+    $ctx = $hs-&gt;dispatch_gather('REGISTER_MODULE_ACTIONS', ['actions' =&gt; []]);
+    $keyed = [];
+    foreach ($ctx['actions'] ?? [] as $a) {
+        if (!empty($a['name'])) $keyed[$a['name']] = $a;
+    }
+    // ... conditional exposure (writes, read-only, web search) ...
+    return $keyed;
+}</code></pre>
+
+            <h2 id="declaring">Declaring Your Actions</h2>
+            <p>To expose your module to the assistant (and the REST API), register a
+            <code>REGISTER_MODULE_ACTIONS</code> hook in <code>module.json</code> and write a thin
+            shim that appends your action definitions to <code>$context['actions']</code>. The real
+            Bank shim (<code>MODULES/Bank/hooks/module_actions.php</code>):</p>
+            <pre><code>&lt;?php
+// dispatch_gather include's this file (NOT include_once), so it must NOT define
+// functions - it only require_once's the actions file (idempotent) and appends.
+require_once dirname(__DIR__) . '/actions/bank_actions.php';
+
+foreach (bank_action_definitions() as $def) {
+    $context['actions'][] = $def;
+}</code></pre>
+            <p><code>bank_action_definitions()</code> (in <code>actions/bank_actions.php</code>)
+            returns an array of action-definition arrays. The same pattern is used by AIChat
+            (<code>hooks/ai_actions.php</code>), Client, and Supplier. Because the hook file is
+            <code>include</code>d on every gather, keep it a shim: the definitions and handlers live
+            in a separate file that is <code>require_once</code>d.</p>
+
+            <h2 id="definition">The Action Definition</h2>
+            <p>Each action is an associative array. The keys the dispatcher and the assistant rely
+            on (from the real Bank definitions):</p>
+            <pre><code>$f = __DIR__ . '/bank_actions.php';           // handler.file (absolute, folder-rename-safe)
+$read  = ['category' =&gt; 'read',  'destructive' =&gt; false];
+$write = ['category' =&gt; 'write', 'destructive' =&gt; true];
+
+$defs[] = [
+    'name'          =&gt; 'list_bank_accounts',
+    'label'         =&gt; 'List bank accounts',
+    'description'   =&gt; "List the Bank module's bank accounts - every account in the
+        chart-of-accounts subtree under the configured bank-account parent (default 1130) -
+        with each account's code, name, type, parent code, and current balance. Read-only.
+        Takes no arguments.",
+    'inputSchema'   =&gt; ['type' =&gt; 'object', 'properties' =&gt; [], 'required' =&gt; [],
+                        'additionalProperties' =&gt; false],
+    'handler'       =&gt; ['file' =&gt; $f, 'function' =&gt; 'bank_action_list_bank_accounts'],
+    'requiredRole'  =&gt; ['bank_accounts'],
+] + $read;</code></pre>
+            <ul>
+                <li><code>name</code> &mdash; unique action name; the model calls it by this name and
+                the catalog is keyed by it.</li>
+                <li><code>label</code> &mdash; short human label.</li>
+                <li><code>description</code> &mdash; the most important field. The model reads it to
+                decide <em>when</em> and <em>how</em> to call the action, so describe the inputs,
+                the outputs, and any constraints precisely.</li>
+                <li><code>inputSchema</code> &mdash; a JSON Schema for the arguments. The dispatcher
+                validates and types the model's arguments against it before calling the handler.</li>
+                <li><code>handler</code> &mdash; <code>file</code> (where the function lives) and
+                <code>function</code> (its name).</li>
+                <li><code>requiredRole</code> &mdash; a role (string) or list of roles the calling
+                user must have; the action is refused otherwise.</li>
+                <li><code>category</code> / <code>destructive</code> &mdash; <code>read</code> or
+                <code>write</code>, and whether the action mutates data. These drive the safety
+                gates below.</li>
+            </ul>
+
+            <h2 id="handler">Writing a Handler</h2>
+            <p>A handler is a plain function with the signature
+            <code>(PDO $pdo, array $args, int $userId): array</code>. It receives only the
+            validated, typed <code>$args</code> &mdash; never <code>$_POST</code> or
+            <code>$_SESSION</code> &mdash; and returns
+            <code>['ok' =&gt; bool, 'result' =&gt; ..., 'message' =&gt; ...]</code>. The real read
+            handler from <code>MODULES/Bank/actions/bank_actions.php</code>:</p>
+            <pre><code>function bank_action_list_bank_accounts(PDO $pdo, array $args, int $userId): array {
+    $cfg      = bank_action_config();                       // module's own config.php
+    $parent   = $cfg['bank_account_parent'] ?? '1130';
+    $accounts = bank_action_descendants($pdo, $parent);     // module helper: subtree under $parent
+    $out = [];
+    foreach ($accounts as $a) {
+        $out[] = [
+            'code'         =&gt; $a['code'],
+            'name'         =&gt; $a['name'],
+            'account_type' =&gt; $a['account_type'],
+            'parent'       =&gt; $a['parent'],
+            'balance'      =&gt; calculateAccountBalance($pdo, (string)$a['code']),
+        ];
+    }
+    return ['ok' =&gt; true, 'result' =&gt; $out, 'message' =&gt; count($out) . ' bank account(s)'];
+}</code></pre>
+            <p>A module may call its own helpers (<code>bank_action_config()</code>,
+            <code>bank_action_descendants()</code>) as well as core functions
+            (<code>calculateAccountBalance()</code>). Keep handlers self-contained:
+            <code>require_once</code> the core files they depend on at the top of the actions file
+            so they work whether loaded from a page or the test harness.</p>
+            <p>For write actions, replicate the matching page's flow exactly (the same core calls,
+            the same validations) so the AI path and the manual path stay in lockstep. Each write is
+            presented to the user as a role-checked confirmation card before it runs.</p>
+
+            <h2 id="safety">Role Gating &amp; Safety</h2>
+            <p>The catalog is filtered so the model only ever sees actions the current user is
+            allowed to use. From <code>ai_gather_actions()</code>:</p>
+            <ul>
+                <li><strong>Writes are opt-in.</strong> Write action definitions are only added when
+                the <code>ai_writes_enabled</code> setting is on; otherwise the model never sees
+                them and cannot waste a turn calling them.</li>
+                <li><strong>Read-only mode.</strong> A per-session read-only toggle drops every
+                action flagged <code>destructive</code>, so the model cannot mutate data.</li>
+                <li><strong>Role check.</strong> Before a handler runs, the dispatcher verifies the
+                calling user has the action's <code>requiredRole</code>; a mismatch is refused.</li>
+                <li><strong>Module specialization wins.</strong> If a module registers an action with
+                the same name as a core one, the module's definition is kept and the core's is not
+                added on top of it.</li>
+            </ul>
+            <div class="note">
+                <p>Because the catalog is generic, the same action definitions power both the AI
+                assistant and the REST API. Name your handlers after the module
+                (<code>bank_action_*</code>, <code>client_action_*</code>) rather than with an
+                <code>ai_</code> prefix &mdash; they are your module's actions, not "AI actions", and
+                your module should not need to know AIChat exists.</p>
+            </div>
+
+            <h2 id="example">A Real Example</h2>
+            <p>Putting it together, here is the full shape of a write action from the Bank module
+            (trimmed). Note the <code>$write</code> base (so it is hidden unless writes are enabled
+            and dropped in read-only mode) and the precise <code>description</code> that tells the
+            model the VAT constraint:</p>
+            <pre><code>$defs[] = [
+    'name'          =&gt; 'reconcile_transaction',
+    'label'         =&gt; 'Reconcile an unreconciled transaction',
+    'description'   =&gt; "Reconcile one unreconciled bank transaction by moving it out of the
+        unallocated account into a real account. If is_vat_applicable is true you MUST pass
+        vat_rate_id, and new_account must be an EXPENSE or REVENUE account. Reversible via the
+        Un-reconcile Transactions page.",
+    'inputSchema'   =&gt; ['type' =&gt; 'object', 'properties' =&gt; [
+        'transaction_id'    =&gt; ['type' =&gt; 'integer'],
+        'new_account'       =&gt; ['type' =&gt; 'string'],
+        'is_vat_applicable' =&gt; ['type' =&gt; 'boolean'],
+        'vat_rate_id'       =&gt; ['type' =&gt; 'integer'],
+    ], 'required' =&gt; ['transaction_id', 'new_account'], 'additionalProperties' =&gt; false],
+    'handler'       =&gt; ['file' =&gt; $f, 'function' =&gt; 'bank_action_reconcile_transaction'],
+    'requiredRole'  =&gt; ['bank_accounts_reconcile'],
+] + $write;</code></pre>
+            <p>Register the hook in <code>module.json</code>, and the assistant can now reconcile a
+            bank line on the user's behalf &mdash; behind a confirmation card, gated on the
+            <code>bank_accounts_reconcile</code> role.</p>
+
+            <h2 id="llm-partner">Using an LLM as a Dev Partner</h2>
+            <p>Separate from the in-app assistant, you can use a large language model to accelerate
+            writing new modules and document types. The most reliable results come from giving the
+            model the real source so it follows the existing patterns (the hook system, the
+            <code>module.json</code> shape, the <code>render&lt;Type&gt;_&lt;Object&gt;()</code>
+            convention, the handler signature) rather than inventing its own.</p>
+            <ol>
+                <li><strong>Gather the source.</strong> A concatenated text file of the application
+                source is available to developers from
+                <a href="https://kwelie.com/developer" target="_blank" rel="noopener">kwelie.com/developer</a>.</li>
+                <li><strong>Use an LLM that accepts file uploads</strong> (for example Google AI
+                Studio) and upload that file.</li>
+                <li><strong>Prompt with the real conventions.</strong> Point the model at the
+                specific patterns above &mdash; e.g. "add a <code>REGISTER_MODULE_ACTIONS</code> hook
+                and a <code>bank_action_*</code>-style handler following
+                <code>MODULES/Bank/actions/bank_actions.php</code>" or "create a document type
+                following <code>MODULES/Client/type/client_invoice/</code>".</li>
+                <li><strong>Verify against the codebase.</strong> Treat the model's output as a
+                draft: check the hook point names, the <code>module.json</code> keys, the handler
+                signature, and the render-function naming against the real files before shipping.</li>
+            </ol>
+            <p>The in-app assistant and the dev-partner workflow are complementary: the first is a
+            runtime feature your users get; the second is a tool you, the developer, use to build
+            the modules that power it.</p>
+        </main>
+    </div>
+</body>
+</html>

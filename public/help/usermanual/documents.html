@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Documents Manual</title>
+    <link rel="stylesheet" href="../help_style.css">
+    <link rel="stylesheet" href="../help_mock.css?v=2">
+    <script src="../help_theme.js"></script>
+</head>
+<body>
+    <div class="manual-container">
+        <nav class="side-nav">
+            <h3>On This Page</h3>
+            <ul>
+                <li><a href="#overview">Overview</a></li>
+                <li><a href="#inbox">Document Inbox</a></li>
+                <li><a href="#uploading">Uploading Documents</a></li>
+                <li><a href="#assigning">Assigning Documents</a></li>
+                <li><a href="#entity-picker">The Entity Picker</a></li>
+            </ul>
+            <p class="nav-link"><a href="index.html">← Main Menu</a></p>
+        </nav>
+        <main class="content-area">
+            <img src="images/kwelie.svg" alt="Logo" class="logo-header">
+            <h1>Documents</h1>
+            <p>The Documents feature lets you attach files — receipts, invoices, tax clearance certificates, proof of payment, and more — to your accounting records.</p>
+
+            <h2 id="overview">Overview</h2>
+            <p>Each document is linked to a single parent record — a <strong>Transaction</strong>, a <strong>Journal Entry</strong>, or an <strong>Account</strong>. A document that has not yet been linked to anything sits in the <strong>Document Inbox</strong>, where you can assign it later. One record can have many documents attached to it.</p>
+            <div class="note">
+                <strong>Supported files:</strong> PDF, JPEG, and PNG only. The maximum file size is set by the administrator under <code>Administrator → Settings → Documents</code> (default 10 MB). Files are stored securely outside the web root and can only be viewed through the system.
+            </div>
+
+            <h2 id="inbox">Document Inbox</h2>
+            <p><strong>Navigation:</strong> <code>Accounting → Documents</code></p>
+            <p>The Document Inbox lists every document that has not yet been assigned to a record. From here you can view, assign, or delete files. When you open Documents from a specific record (for example, from a transaction), the same screen shows only the documents attached to that record, with a <strong>← Back to …</strong> button to return.</p>
+            <div class="mock" role="img" aria-label="Document Inbox">
+                <div class="mock__bar"><span></span><span></span><span></span><em>kwelie — Document Inbox</em></div>
+                <div class="mock__body">
+                    <div class="mock__side"><i></i><i></i><i></i><i></i><i class="on"></i></div>
+                    <div class="mock__main">
+                        <div class="mtoolbar">
+                            <span class="mbtn mbtn--primary">Upload Document</span>
+                            <span class="mbtn">Toggle Filters</span>
+                            <span class="mspace"></span>
+                        </div>
+                        <div class="mform">
+                            <div class="mgrid2">
+                                <div class="mfield"><span class="mlabel">File name</span><div class="minput ph">Search by name…</div></div>
+                                <div class="mfield"><span class="mlabel">From</span><div class="minput ph">2026-07-01</div></div>
+                            </div>
+                            <div class="mgrid2">
+                                <div class="mfield"><span class="mlabel">To</span><div class="minput ph">2026-09-30</div></div>
+                                <div class="mform__actions"><span class="mbtn mbtn--primary">Filter</span><span class="mbtn">Reset</span></div>
+                            </div>
+                        </div>
+                        <div class="mtable">
+                            <div class="mtable__head" style="grid-template-columns:2fr 1fr 1fr 1.6fr"><span>File</span><span>Size</span><span>Uploaded</span><span></span></div>
+                            <div class="mtable__row" style="grid-template-columns:2fr 1fr 1fr 1.6fr"><span>receipt-0042.pdf <small>· office rent</small></span><span>240 KB</span><span>2026-09-15</span><span><span class="act"><i class="g" title="View"></i><i title="Assign"></i><i class="r" title="Delete"></i></span></span></div>
+                            <div class="mtable__row" style="grid-template-columns:2fr 1fr 1fr 1.6fr"><span>invoice-1201.pdf</span><span>1.2 MB</span><span>2026-09-10</span><span><span class="act"><i class="g" title="View"></i><i title="Assign"></i><i class="r" title="Delete"></i></span></span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <p>The available actions are:</p>
+            <ul>
+                <li><strong>View:</strong> Open the file in your browser (served securely through the system).</li>
+                <li><strong>Assign:</strong> Link the document to a record (available in the Inbox).</li>
+                <li><strong>Unassign:</strong> Send the document back to the Inbox (available when viewing a record's documents).</li>
+                <li><strong>Delete:</strong> Permanently remove the document.</li>
+            </ul>
+
+            <h2 id="uploading">Uploading Documents</h2>
+            <p>Click <strong>Upload Document</strong> to add a new file. You can attach it to a record immediately, or leave it unassigned and file it away later from the Inbox.</p>
+            <div class="mock" role="img" aria-label="Upload Document">
+                <div class="mock__bar"><span></span><span></span><span></span><em>kwelie — Upload Document</em></div>
+                <div class="mock__body">
+                    <div class="mock__side"><i></i><i></i><i></i><i></i><i class="on"></i></div>
+                    <div class="mock__main">
+                        <div class="mform">
+                            <div class="mform__title">Upload Document</div>
+                            <div class="mfile"><b>Choose file</b>PDF, JPEG or PNG — max 10 MB</div>
+                            <div class="mfield"><span class="mlabel">Attach to</span><div class="mselect">— None —</div></div>
+                            <div class="mfield"><span class="mlabel">Notes</span><div class="mtextarea">Optional description…</div></div>
+                            <div class="mform__actions"><span class="mbtn mbtn--primary">Upload</span><span class="mbtn">Cancel</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="note">
+                <strong>Note:</strong> When you reach the upload page from a specific record (for example, by clicking <strong>Documents</strong> on a transaction), the <strong>Attach to</strong> field is locked to that record so the file is filed in the right place automatically.
+            </div>
+
+            <h2 id="assigning">Assigning Documents</h2>
+            <p>To link an unassigned document to a record, click <strong>Assign</strong> on the document in the Inbox. This opens the <strong>Assign Document</strong> screen, where you use the entity picker to choose the record, then click <strong>Assign</strong>.</p>
+            <div class="mock" role="img" aria-label="Assign Document">
+                <div class="mock__bar"><span></span><span></span><span></span><em>kwelie — Assign Document</em></div>
+                <div class="mock__body">
+                    <div class="mock__side"><i></i><i></i><i></i><i></i><i class="on"></i></div>
+                    <div class="mock__main">
+                        <div class="mform">
+                            <div class="mform__title">Assign Document — receipt-0042.pdf</div>
+                            <div class="mfield"><span class="mlabel">Entity type</span><div class="mselect">Transaction</div></div>
+                            <div class="mfield"><span class="mlabel">Search</span><div class="minput ph">Search by name or #…</div></div>
+                            <div class="mtable">
+                                <div class="mtable__head" style="grid-template-columns:1fr 2fr 1fr"><span>#</span><span>Description</span><span>Date</span></div>
+                                <div class="mtable__row" style="grid-template-columns:1fr 2fr 1fr"><span>108</span><span>September rent</span><span>2026-09-15</span></div>
+                                <div class="mtable__row" style="grid-template-columns:1fr 2fr 1fr"><span>107</span><span>Invoice #12</span><span>2026-09-10</span></div>
+                            </div>
+                            <div class="mform__actions"><span class="mbtn mbtn--primary">Assign</span><span class="mbtn">Cancel</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <h2 id="entity-picker">The Entity Picker</h2>
+            <p>Both the upload and assign screens use a searchable <strong>entity picker</strong> so you never have to type an ID. Choose the <strong>Entity type</strong> (<strong>Transaction</strong>, <strong>Journal Entry</strong>, or <strong>Account</strong>), optionally narrow the list with a search term and a date range, then click a row to select it. The picker defaults to <strong>— None —</strong>, which leaves the document unassigned.</p>
+            <div class="mock" role="img" aria-label="Entity picker">
+                <div class="mock__bar"><span></span><span></span><span></span><em>kwelie — Entity picker</em></div>
+                <div class="mock__body">
+                    <div class="mock__side"><i></i><i></i><i></i><i></i><i class="on"></i></div>
+                    <div class="mock__main">
+                        <div class="mform">
+                            <div class="mfield"><span class="mlabel">Entity type</span><div class="mselect">— None —</div></div>
+                            <div class="mgrid2">
+                                <div class="mfield"><span class="mlabel">Search</span><div class="minput ph">Search by name or #…</div></div>
+                                <div class="mfield"><span class="mlabel">From</span><div class="minput ph">2026-07-01</div></div>
+                            </div>
+                            <div class="mgrid2">
+                                <div class="mfield"><span class="mlabel">To</span><div class="minput ph">2026-09-30</div></div>
+                                <div class="mform__actions"><span class="mbtn mbtn--primary">Search</span></div>
+                            </div>
+                            <div class="mempty">Select an entity type to load matching records.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+</body>
+</html>

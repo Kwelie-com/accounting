@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Predefined Items</title>
+    <link rel="stylesheet" href="../help_style.css">
+    <link rel="stylesheet" href="../help_mock.css?v=2">
+    <script src="../help_theme.js"></script>
+</head>
+<body>
+    <div class="manual-container">
+        <nav class="side-nav">
+            <h3>On This Page</h3>
+            <ul>
+                <li><a href="#overview">Overview</a></li>
+                <li><a href="#managing">Managing Items</a></li>
+            </ul>
+            <p class="nav-link"><a href="index.html">← Supplier Manual Menu</a></p>
+        </nav>
+        <main class="content-area">
+            <img src="images/kwelie.svg" alt="Logo" class="logo-header">
+            <h1>7. Predefined Items</h1>
+            <h2 id="overview">Overview</h2>
+            <p><strong>Navigation:</strong> <code>Suppliers -> Predefined Items</code></p>
+            <p>Predefined Items are your supplier-side catalog of common purchases. They speed up creating Purchase Requests and Supplier Invoices: on any item line, the cart icon opens the catalog, and picking an item fills in the description and unit (cost) price with one click.</p>
+            <div class="note"><strong>Default Expense Account:</strong> Each predefined item can carry a <strong>default expense/asset account</strong>. When you pick the item on a supplier invoice line, that account is pre-filled — making per-line expense posting (the Supplier module's key feature) quick and consistent.</div>
+            <div class="mock" role="img" aria-label="Manage Supplier Predefined Items">
+                <div class="mock__bar"><span></span><span></span><span></span><em>kwelie — Manage Supplier Predefined Items</em></div>
+                <div class="mock__body">
+                    <div class="mock__side"><i></i><i></i><i class="on"></i><i></i><i></i></div>
+                    <div class="mock__main">
+                        <div class="mform">
+                            <div class="mform__title">Add New Predefined Item</div>
+                            <div class="mfield"><span class="mlabel">Description</span><div class="minput ph">e.g. Steel sheet 2mm</div></div>
+                            <div class="mgrid2">
+                                <div class="mfield"><span class="mlabel">Unit Price (Cost)</span><div class="minput ph">450.00</div></div>
+                                <div class="mfield"><span class="mlabel">Default Expense/Asset Account</span><div class="mselect">5000 - Expenses</div></div>
+                            </div>
+                            <div class="mform__actions"><span class="mbtn mbtn--primary">Add Item</span></div>
+                        </div>
+                        <div class="mtable">
+                            <div class="mtable__head"><span>Description</span><span>Unit Price</span><span>Default Expense/Asset Account</span><span>Action</span><span></span></div>
+                            <div class="mtable__row"><span>Steel sheet 2mm</span><span>450.00</span><span>5000 - Expenses</span><span><span class="act"><i class="r"></i></span></span><span></span></div>
+                            <div class="mtable__row"><span>Welding rods</span><span>38.00</span><span>5000 - Expenses</span><span><span class="act"><i class="r"></i></span></span><span></span></div>
+                            <div class="mtable__row"><span>Delivery (per trip)</span><span>120.00</span><span>5120 - Freight</span><span><span class="act"><i class="r"></i></span></span><span></span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <h2 id="managing">Managing Items</h2>
+            <ul>
+                <li><strong>Add:</strong> Enter a <strong>Description</strong>, a <strong>Unit Price (Cost)</strong>, and optionally a <strong>Default Expense/Asset Account</strong>, then click <strong>Add Item</strong>. Descriptions must be unique.</li>
+                <li><strong>Delete:</strong> Remove an item you no longer buy from the <strong>Existing Predefined Items</strong> list.</li>
+            </ul>
+            <p>You can also maintain the catalog inline: the <strong>Manage Items</strong> button on the Add Purchase Request and Add Supplier Invoice forms opens the same catalog, where you can add or delete items without leaving the document you are building.</p>
+            <p>Predefined items are separate from the Client module's sales catalog — purchase cost prices differ from sales prices, and only the supplier catalog carries the default expense account.</p>
+        </main>
+    </div>
+</body>
+</html>

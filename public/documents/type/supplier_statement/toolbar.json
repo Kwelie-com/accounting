@@ -1,0 +1,10 @@
+[
+    { "label": "Transactions Table", "type": "SupplierStatement_TransactionsTable" },
+    { "label": "Aging Table", "type": "SupplierStatement_AgingTable" },
+    { "label": "Supplier Name", "type": "SupplierStatement_SupplierName" },
+    { "label": "Supplier Code", "type": "SupplierStatement_SupplierCode" },
+    { "label": "Supplier Email", "type": "SupplierStatement_SupplierEmail" },
+    { "label": "Supplier Phone", "type": "SupplierStatement_SupplierPhone" },
+    { "label": "Supplier Info", "type": "SupplierStatement_SupplierInfo" },
+    { "label": "Statement Date", "type": "SupplierStatement_StatementDate" }
+]

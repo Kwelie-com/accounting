@@ -1,0 +1,27 @@
+# --- Runtime data (never commit) ---
+# SQLite database (+ journal/wal/shm sidecars)
+private/data/*.sqlite
+private/data/*.sqlite-journal
+private/data/*.sqlite-wal
+private/data/*.sqlite-shm
+
+# Document-attachment uploads, logs, and generated backups
+private/data/uploads/
+private/logs/
+private/backups/
+
+# --- Installed modules (runtime copies) ---
+# Module *source* lives in MODULES/ (tracked); installed modules are copied
+# into private/modules/ at runtime by the Module Manager.
+private/modules/*
+!private/modules/config.php
+
+# --- Temp / caches / dependencies ---
+public/temp/
+node_modules/
+
+# --- OS & editor artifacts ---
+.DS_Store
+Thumbs.db
+*.swp
+*~

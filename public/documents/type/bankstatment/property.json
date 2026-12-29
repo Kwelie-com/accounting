@@ -1,0 +1,148 @@
+{
+    "properties": {
+        "BSRTable": [
+            {
+                "label": "X:",
+                "type": "number",
+                "id": "bsrtable-x",
+                "step": "0.01"
+            },
+            {
+                "label": "Y:",
+                "type": "number",
+                "id": "bsrtable-y",
+                "step": "0.01"
+            },
+            {
+                "label": "W:",
+                "type": "number",
+                "id": "bsrtable-w",
+                "step": "0.01"
+            },
+            {
+                "label": "H:",
+                "type": "number",
+                "id": "bsrtable-h",
+                "step": "0.01"
+            },
+            {
+                "label": "Table Border Show",
+                "type": "checkbox",
+                "id": "bsrtable-bordershow"
+            },
+            {
+                "label": "Table Border Color",
+                "type": "color",
+                "id": "bsrtable-bordercolor"
+            },
+            {
+                "label": "Table Border Width",
+                "type": "number",
+                "id": "bsrtable-borderwidth",
+                "step": "0.01"
+            },
+            {
+                "label": "Header Font Family",
+                "type": "select",
+                "id": "bsrtable-headerfontfam",
+                "options": [
+                    { "value": "Courier",     "text": "Courier" },
+                    { "value": "Helvetica",   "text": "Helvetica / Arial" },
+                    { "value": "Times",       "text": "Times" }
+                ]
+            },
+            {
+                "label": "Header Bold",
+                "type": "checkbox",
+                "id": "bsrtable-headerBold"
+            },
+            {
+                "label": "Header Italic",
+                "type": "checkbox",
+                "id": "bsrtable-headerItalic"
+            },
+            {
+                "label": "Header Underline",
+                "type": "checkbox",
+                "id": "bsrtable-headerUnderline"
+            },
+            {
+                "label": "Header Font Size",
+                "type": "number",
+                "id": "bsrtable-headerfontsize",
+                "step": "0.5"
+            },
+            {
+                "label": "Header Font Color",
+                "type": "color",
+                "id": "bsrtable-headerfontcolor"
+            },
+            {
+                "label": "Header Fill",
+                "type": "checkbox",
+                "id": "bsrtable-headerfill"
+            },
+            {
+                "label": "Header Fill Color",
+                "type": "color",
+                "id": "bsrtable-headerfillcolor"
+            },
+            {
+                "label": "Data Font Family",
+                "type": "select",
+                "id": "bsrtable-datafontfam",
+                "options": [
+                    { "value": "Courier",     "text": "Courier" },
+                    { "value": "Helvetica",   "text": "Helvetica / Arial" },
+                    { "value": "Times",       "text": "Times" }
+                ]
+            },
+            {
+                "label": "Data Bold",
+                "type": "checkbox",
+                "id": "bsrtable-dataBold"
+            },
+            {
+                "label": "Data Italic",
+                "type": "checkbox",
+                "id": "bsrtable-dataItalic"
+            },
+            {
+                "label": "Data Underline",
+                "type": "checkbox",
+                "id": "bsrtable-dataUnderline"
+            },
+            {
+                "label": "Data Font Size",
+                "type": "number",
+                "id": "bsrtable-datafontsize",
+                "step": "0.5"
+            },
+            {
+                "label": "Data Font Color",
+                "type": "color",
+                "id": "bsrtable-datafontcolor"
+            },
+            {
+                "label": "Data Fill Mode",
+                "type": "select",
+                "id": "bsrtable-datafill",
+                "options": [
+                    { "value": "none",   "text": "None" },
+                    { "value": "solid",  "text": "Fill" },
+                    { "value": "stripe", "text": "Even/Odd" }
+                ]
+            },
+            {
+                "label": "Data Fill Color",
+                "type": "color",
+                "id": "bsrtable-datafillcolor"
+            },
+            {
+                "label": "Data Secondary Fill",
+                "type": "color",
+                "id": "bsrtable-datafillcolor2"
+            }
+        ]
+    }
+}

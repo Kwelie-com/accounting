@@ -1,0 +1,15 @@
+[
+    { "label": "Client Code", "type": "ClientRequest_ClientCode" },
+    { "label": "Client Name", "type": "ClientRequest_ClientName" },
+    { "label": "Client Email", "type": "ClientRequest_ClientEmail" },
+    { "label": "Client Phone", "type": "ClientRequest_ClientPhone" },
+    { "label": "Client Info", "type": "ClientRequest_ClientInfo" },
+    { "label": "Request No.", "type": "ClientRequest_RequestNumber" },
+    { "label": "Attn Name", "type": "ClientRequest_AttentionName" },
+    { "label": "Attn No.", "type": "ClientRequest_AttentionNumber" },
+    { "label": "Request Date", "type": "ClientRequest_Date" },
+    { "label": "Doc Type", "type": "ClientRequest_DocType" },
+    { "label": "Items Table", "type": "ClientRequest_ItemsTable" },
+    { "label": "Totals Table", "type": "ClientRequest_TotalsTable" },
+    { "label": "Note", "type": "ClientRequest_Note" }
+]

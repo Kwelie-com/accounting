@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Supplier Payments</title>
+    <link rel="stylesheet" href="../help_style.css">
+    <link rel="stylesheet" href="../help_mock.css?v=2">
+    <script src="../help_theme.js"></script>
+</head>
+<body>
+    <div class="manual-container">
+        <nav class="side-nav">
+            <h3>On This Page</h3>
+            <ul>
+                <li><a href="#overview">Overview</a></li>
+                <li><a href="#recording">Recording a Payment</a></li>
+            </ul>
+            <p class="nav-link"><a href="index.html">← Supplier Manual Menu</a></p>
+        </nav>
+        <main class="content-area">
+            <img src="images/kwelie.svg" alt="Logo" class="logo-header">
+            <h1>5. Supplier Payments</h1>
+            <h2 id="overview">Overview</h2>
+            <p><strong>Navigation:</strong> <code>Suppliers -> Supplier Payments</code></p>
+            <p>The Supplier module includes an internal "Record Supplier Payment" flow so you can pay a supplier invoice directly from within the module. (You can also settle supplier invoices externally via Bank reconciliation.) This screen is a read-only log of every payment recorded: <strong>Payment Number</strong> (e.g. <code>PAY00001</code>), <strong>Supplier</strong>, <strong>Invoice</strong>, <strong>Date</strong>, <strong>Amount</strong>, <strong>Paid From</strong> (the cash/bank account), and <strong>Notes</strong>. Use <strong>Back to Supplier Invoices</strong> to return to the invoices list, where payments are recorded.</p>
+            <div class="mock" role="img" aria-label="Supplier Payments list">
+                <div class="mock__bar"><span></span><span></span><span></span><em>kwelie — Supplier Payments</em></div>
+                <div class="mock__body">
+                    <div class="mock__side"><i></i><i></i><i class="on"></i><i></i><i></i></div>
+                    <div class="mock__main">
+                        <div class="mtoolbar">
+                            <span class="mbtn">Back to Supplier Invoices</span>
+                            <span class="mbtn">Toggle Filters</span>
+                            <span class="mspace"></span>
+                            <span class="msearch">Filter</span>
+                        </div>
+                        <div class="mtable">
+                            <div class="mtable__head"><span>Payment Number</span><span>Supplier</span><span>Invoice</span><span>Amount</span><span>Paid From</span></div>
+                            <div class="mtable__row"><span>PAY00001</span><span>Acme Steel (SUP001)</span><span>BILL00001</span><span>3,000.00</span><span>1130 - Cash / Bank</span></div>
+                            <div class="mtable__row"><span>PAY00002</span><span>Globex (SUP002)</span><span>BILL00002</span><span>1,250.00</span><span>1130 - Cash / Bank</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="note"><strong>Accounting Impact:</strong> Recording a payment creates a Journal Entry that <strong>debits the supplier's Accounts Payable account</strong> and <strong>credits the cash or bank account</strong> you choose (default 1130). The invoice's amount-paid is increased and its status moves to "Partially Paid" or "Paid".</div>
+            <h2 id="recording">Recording a Payment</h2>
+            <ol>
+                <li>From the Supplier Invoices screen, choose <strong>Record Payment</strong> on an invoice (available while it is Invoiced, Partially Paid, or Overdue).</li>
+                <li>The form shows the invoice's <strong>Grand Total</strong>, <strong>Already Paid</strong>, and <strong>Balance Due</strong>. The <strong>Payment Amount</strong> defaults to the balance due.</li>
+                <li>Enter the <strong>Payment Date</strong> (it must fall within an open financial period) and select the <strong>Pay From (Cash/Bank Account)</strong> — any asset account, defaulting to 1130.</li>
+                <li>Add optional <strong>Notes</strong> and confirm. The system rejects overpayments — you can only pay up to the outstanding balance.</li>
+            </ol>
+            <p>Each payment is saved as its own record (with a payment number and its own journal entry), so a full payment history is kept even for invoices paid in several instalments.</p>
+            <div class="mock" role="img" aria-label="Record Supplier Payment form">
+                <div class="mock__bar"><span></span><span></span><span></span><em>kwelie — Record Supplier Payment</em></div>
+                <div class="mock__body">
+                    <div class="mock__side"><i></i><i></i><i class="on"></i><i></i><i></i></div>
+                    <div class="mock__main">
+                        <div class="mform">
+                            <div class="mform__title">Record Supplier Payment for Invoice #BILL00001</div>
+                            <div class="mstat">
+                                <div><small>Grand Total</small><strong>5,313.00</strong></div>
+                                <div><small>Already Paid</small><strong>3,000.00</strong></div>
+                                <div><small>Balance Due</small><strong>2,313.00</strong></div>
+                            </div>
+                            <div class="mgrid2">
+                                <div class="mfield"><span class="mlabel">Payment Amount <b>*</b></span><div class="minput">2,313.00</div></div>
+                                <div class="mfield"><span class="mlabel">Payment Date <b>*</b></span><div class="minput">2026-10-01</div></div>
+                            </div>
+                            <div class="mfield"><span class="mlabel">Pay From (Cash/Bank Account) <b>*</b></span><div class="mselect">1130 - Cash / Bank</div></div>
+                            <div class="mfield"><span class="mlabel">Notes</span><div class="mtextarea ph">e.g. EFT reference</div></div>
+                            <div class="mform__actions"><span class="mbtn mbtn--primary">Record Payment</span><span class="mbtn">Cancel</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+</body>
+</html>

@@ -1,0 +1,469 @@
+
+option[data-account-type="asset"]     { color: var(--color-account-asset); }
+option[data-account-type="liability"]{ color: var(--color-account-liability); }
+option[data-account-type="equity"]   { color: var(--color-account-equity); }
+option[data-account-type="revenue"]  { color: var(--color-account-revenue); }
+option[data-account-type="expense"]  { color: var(--color-account-expense); }
+option[data-account-type="income"]   { color: var(--color-account-revenue); }
+option[data-account-type="expense"]  { color: var(--color-account-expense); }
+
+input, select, textarea {
+    font-size: 16px;
+}
+
+code {
+    overflow-wrap: anywhere;
+}
+
+.modal {
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+nav ul li:focus-within > ul.dropdown {
+    display: block;
+}
+
+nav ul li.open > ul.dropdown {
+    display: block;
+}
+
+@media (max-width: 768px) {
+    body:not(.document-editor) button, body:not(.document-editor) .button,
+    body:not(.document-editor) .button-pdf, body:not(.document-editor) .button-pdf.ok,
+    body:not(.document-editor) nav ul li a, body:not(.document-editor) nav ul li ul.dropdown li a,
+    body:not(.document-editor) .pagination a, body:not(.document-editor) .pagination span {
+        min-height: 44px;
+    }
+    body:not(.document-editor) .form-container input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+    body:not(.document-editor) .form-container select, body:not(.document-editor) .form-container textarea,
+    body:not(.document-editor) .filter-form input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+    body:not(.document-editor) .filter-form select {
+        min-height: 44px;
+    }
+    body:not(.document-editor) input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+    body:not(.document-editor) select,
+    body:not(.document-editor) textarea {
+        min-height: 44px;
+    }
+    body:not(.document-editor) .account-option,
+    body:not(.document-editor) .chip {
+        min-height: 44px;
+    }
+    body:not(.document-editor) button,
+    body:not(.document-editor) .button,
+    body:not(.document-editor) .button-pdf,
+    body:not(.document-editor) nav ul li a,
+    body:not(.document-editor) .pagination a,
+    body:not(.document-editor) th a {
+        touch-action: manipulation;
+    }
+    body:not(.document-editor) th a {
+        min-height: 44px;
+        display: flex;
+        align-items: center;
+    }
+    body:not(.document-editor) th.sort-asc::after,
+    body:not(.document-editor) th.sort-desc::after {
+        top: 50%;
+        transform: translateY(-50%);
+    }
+}
+
+.table-scroll {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+input[type="file"] {
+    min-height: 44px;
+    padding: 6px 8px;
+    box-sizing: border-box;
+}
+
+@media (max-width: 768px) {
+    body:not(.document-editor) [id$="-modal-content"],
+    body:not(.document-editor) .transaction-modal-content,
+    body:not(.document-editor) .predefined-modal-content,
+    body:not(.document-editor) .split-modal-content,
+    body:not(.document-editor) .widget-modal-content {
+        max-height: 90vh;
+        overflow-y: auto;
+    }
+}
+
+.badge {
+    display: inline-block;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-size: 0.75em;
+    color: var(--color-surface);
+    background: var(--color-success);
+}
+.badge.badge-closing { background: var(--color-status-closed); }
+.badge.badge-opening { background: var(--color-info); }
+
+.button-pdf {
+    background-color: var(--color-accent);
+    color: var(--color-surface);
+    border: none;
+    padding: 8px 12px;
+    cursor: pointer;
+}
+.button-pdf:hover {
+    background-color: var(--color-accent);
+}
+.button-pdf.ok {
+    padding: 5px 12px;
+}
+
+.modal-error {
+    color: var(--color-error);
+    font-weight: bold;
+}
+
+.update-notification-dot {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    background-color: var(--color-warning);
+    border-radius: 50%;
+    margin-left: 5px;
+    box-shadow: 0 0 5px var(--color-warning);
+}
+
+.entity-picker {
+    margin-top: 10px;
+}
+.picker-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: flex-end;
+    margin-bottom: 10px;
+}
+.picker-field {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+.picker-field label {
+    font-size: 0.85em;
+    font-weight: bold;
+}
+.picker-field input,
+.picker-field select {
+    padding: 6px 8px;
+    border: 1px solid var(--color-border);
+    border-radius: 4px;
+    font: inherit;
+    background: var(--color-surface);
+    color: inherit;
+}
+.picker-search-btn {
+    justify-content: flex-end;
+}
+.entity-list-wrap {
+    max-height: 260px;
+    overflow-y: auto;
+    border: 1px solid var(--color-border);
+    border-radius: 4px;
+    background: var(--color-surface);
+}
+.entity-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+.entity-option {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 10px;
+    padding: 8px 10px;
+    cursor: pointer;
+    border-bottom: 1px solid var(--color-border);
+}
+.entity-option:last-child {
+    border-bottom: none;
+}
+.entity-option:hover {
+    background-color: var(--color-row-hover);
+}
+.entity-option.selected {
+    background-color: var(--color-primary);
+    color: var(--color-surface);
+}
+.entity-option.selected .entity-option-meta {
+    color: var(--color-surface);
+    opacity: 0.8;
+}
+.entity-option-label {
+    font-weight: 500;
+}
+.entity-option-meta {
+    font-size: 0.85em;
+    color: var(--color-muted);
+    white-space: nowrap;
+}
+.entity-list-empty {
+    padding: 12px;
+    text-align: center;
+    color: var(--color-muted);
+}
+
+.account-picker {
+    margin-top: 4px;
+}
+.account-picker-controls {
+    margin-bottom: 6px;
+}
+.account-picker-search {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 6px 8px;
+    border: 1px solid var(--color-border);
+    border-radius: 4px;
+    font: inherit;
+    background: var(--color-surface);
+    color: inherit;
+}
+.account-options-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    max-height: 240px;
+    overflow-y: auto;
+    border: 1px solid var(--color-border);
+    border-radius: 4px;
+    background: var(--color-surface);
+}
+.account-option {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 10px;
+    padding: 8px 10px;
+    cursor: pointer;
+    border-bottom: 1px solid var(--color-border);
+}
+.account-option:last-child {
+    border-bottom: none;
+}
+.account-option:hover {
+    background-color: var(--color-row-hover);
+}
+.account-option.selected {
+    background-color: var(--color-primary);
+    color: var(--color-surface);
+}
+.account-option.selected .account-option-type,
+.account-option.selected .account-option-code,
+.account-option.selected .account-option-module {
+    color: var(--color-surface);
+    opacity: 0.85;
+}
+.account-option-label {
+    font-weight: 500;
+}
+.account-option-code {
+    font-size: 0.85em;
+    color: var(--color-muted);
+}
+.account-option-module {
+    font-size: 0.8em;
+    color: var(--color-muted);
+}
+.account-option-type {
+    font-size: 0.8em;
+    text-transform: capitalize;
+    color: var(--color-muted);
+    white-space: nowrap;
+}
+.account-list-empty {
+    padding: 12px;
+    text-align: center;
+    color: var(--color-muted);
+}
+
+.smart-account-picker .account-option { align-items: flex-start; border-left: 3px solid transparent; }
+.smart-account-picker .account-option-main { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.smart-account-picker .account-option-desc {
+    font-size: 0.8em; color: var(--color-muted);
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.smart-account-picker .account-option-badge {
+    display: inline-block; margin-left: 6px; padding: 1px 6px; border-radius: 8px;
+    font-size: 0.7em; font-weight: 600; text-transform: uppercase; letter-spacing: 0.03em;
+    background: var(--color-primary); color: var(--color-surface);
+}
+.smart-account-picker .account-option.selected .account-option-badge { background: var(--color-surface); color: var(--color-primary); }
+.smart-account-picker .account-picker-section {
+    position: sticky; top: 0; z-index: 1;
+    padding: 6px 10px; font-size: 0.72em; font-weight: 600;
+    text-transform: uppercase; letter-spacing: 0.05em; color: var(--color-muted);
+    background: var(--color-surface); border-bottom: 1px solid var(--color-border);
+}
+.smart-account-picker .account-options-list { max-height: min(380px, 60vh); }
+.smart-account-picker .account-options-list.closed { display: none; }
+.smart-account-picker .account-picker-status {
+    min-height: 1.1em; margin-top: 4px; font-size: 0.78em; color: var(--color-muted);
+}
+.smart-account-picker .account-option-branch { color: var(--color-muted); margin-right: 2px; }
+.smart-account-picker .account-option[data-depth="0"] { font-weight: 600; }
+
+.smart-account-picker .account-option[data-type="asset"]     { border-left-color: var(--color-account-asset); }
+.smart-account-picker .account-option[data-type="liability"] { border-left-color: var(--color-account-liability); }
+.smart-account-picker .account-option[data-type="equity"]    { border-left-color: var(--color-account-equity); }
+.smart-account-picker .account-option[data-type="revenue"]   { border-left-color: var(--color-account-revenue); }
+.smart-account-picker .account-option[data-type="income"]    { border-left-color: var(--color-account-revenue); }
+.smart-account-picker .account-option[data-type="expense"]   { border-left-color: var(--color-account-expense); }
+.smart-account-picker .account-option:not(.selected)[data-type="asset"] .account-option-type     { color: var(--color-account-asset); font-weight: 600; }
+.smart-account-picker .account-option:not(.selected)[data-type="liability"] .account-option-type { color: var(--color-account-liability); font-weight: 600; }
+.smart-account-picker .account-option:not(.selected)[data-type="equity"] .account-option-type    { color: var(--color-account-equity); font-weight: 600; }
+.smart-account-picker .account-option:not(.selected)[data-type="revenue"] .account-option-type   { color: var(--color-account-revenue); font-weight: 600; }
+.smart-account-picker .account-option:not(.selected)[data-type="income"] .account-option-type    { color: var(--color-account-revenue); font-weight: 600; }
+.smart-account-picker .account-option:not(.selected)[data-type="expense"] .account-option-type   { color: var(--color-account-expense); font-weight: 600; }
+
+.smart-account-picker .account-picker-controls {
+    display: flex; align-items: center; gap: 6px;
+}
+.smart-account-picker .account-picker-search {
+    flex: 1 1 auto; min-width: 0; width: auto;
+}
+.smart-account-picker .account-picker-search[readonly] {
+    background: var(--color-row-hover); font-weight: 600;
+}
+.smart-account-picker .account-picker-change {
+    flex: 0 0 auto; white-space: nowrap; cursor: pointer;
+    padding: 6px 12px; border: 1px solid var(--color-border); border-radius: 4px;
+    font: inherit; font-size: 0.85em; font-weight: 600;
+    background: var(--color-surface); color: var(--color-text);
+    transition: background 0.12s, color 0.12s, border-color 0.12s;
+}
+.smart-account-picker .account-picker-change:hover {
+    background: var(--color-primary); color: var(--color-surface); border-color: var(--color-primary);
+}
+
+.smart-account-picker .account-picker-cats {
+    display: flex; flex-wrap: wrap; gap: 5px; margin: 6px 0 2px 0;
+}
+.smart-account-picker .account-picker-cat {
+    padding: 3px 10px; border: 1px solid var(--color-border); border-radius: 12px;
+    font-size: 0.78em; font-weight: 500; cursor: pointer;
+    background: var(--color-surface); color: var(--color-text);
+    transition: background 0.12s, color 0.12s, border-color 0.12s;
+}
+.smart-account-picker .account-picker-cat:hover { background: var(--color-row-hover); }
+.smart-account-picker .account-picker-cat.active {
+    background: var(--color-primary); color: var(--color-surface); border-color: var(--color-primary);
+}
+
+.saas-readonly-banner {
+    margin: 15px;
+    padding: 14px 18px;
+    border: 1px solid #f0c36d;
+    border-left: 5px solid #e0a33e;
+    border-radius: 6px;
+    background: #fdf6e3;
+    color: #6a4f00;
+    font-size: 0.98em;
+    line-height: 1.5;
+}
+.saas-readonly-banner a {
+    color: #0f5c46;
+    font-weight: 600;
+    text-decoration: underline;
+    margin-left: 6px;
+}
+@keyframes saas-billing-flicker {
+    0%, 100% {
+        border-color: #e0a33e;
+        box-shadow: 0 0 0 0 rgba(224, 163, 62, 0);
+    }
+    50% {
+        border-color: #b9791a;
+        box-shadow: 0 0 12px 2px rgba(224, 163, 62, 0.55);
+    }
+}
+@keyframes saas-billing-flicker-error {
+    0%, 100% {
+        border-color: #e74c3c;
+        box-shadow: 0 0 0 0 rgba(231, 76, 60, 0);
+    }
+    50% {
+        border-color: #b02a1c;
+        box-shadow: 0 0 12px 2px rgba(231, 76, 60, 0.55);
+    }
+}
+.saas-billing-banner {
+    margin: 15px;
+    padding: 12px 18px;
+    border: 2px solid #e0a33e;
+    border-left: 6px solid #e0a33e;
+    border-radius: 6px;
+    background: #fff4d6;
+    color: #6b4a0a;
+    font-size: 0.98em;
+    line-height: 1.5;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    animation: saas-billing-flicker 1.4s ease-in-out infinite;
+}
+.saas-billing-banner a {
+    color: #8a5a00;
+    font-weight: 700;
+    text-decoration: underline;
+    margin-left: 6px;
+}
+.saas-billing-banner--past-due {
+    border-color: #e74c3c;
+    border-left-color: #e74c3c;
+    background: #fdecea;
+    color: #7a1a12;
+    animation-name: saas-billing-flicker-error;
+}
+.saas-billing-banner--past-due a {
+    color: #a01810;
+}
+.saas-billing-dismiss-form {
+    margin: 0;
+    flex-shrink: 0;
+}
+.saas-billing-dismiss {
+    background: none;
+    border: none;
+    color: #6b4a0a;
+    font-size: 1.4em;
+    line-height: 1;
+    cursor: pointer;
+    padding: 0 4px;
+    opacity: 0.6;
+}
+.saas-billing-banner--past-due .saas-billing-dismiss {
+    color: #7a1a12;
+}
+.saas-billing-dismiss:hover {
+    opacity: 1;
+}
+@media (prefers-reduced-motion: reduce) {
+    .saas-billing-banner {
+        animation: none;
+    }
+}
+body.saas-readonly .edit-button,
+body.saas-readonly .delete-button {
+    display: none !important;
+}
+body.saas-readonly button[hx-get^="add_"],
+body.saas-readonly button[hx-get^="edit_"],
+body.saas-readonly a[hx-get^="add_"],
+body.saas-readonly a[hx-get^="edit_"] {
+    display: none !important;
+}
+body.saas-readonly button[id^="add-"],
+body.saas-readonly button[name^="add_"] {
+    display: none !important;
+}

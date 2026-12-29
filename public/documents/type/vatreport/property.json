@@ -1,0 +1,185 @@
+{
+  "properties": {
+    "VRTable": [
+      {
+        "label": "H1 Font Family",
+        "type": "select",
+        "id": "vrtable-h1fontfam",
+        "options": [
+          { "value": "Courier",     "text": "Courier" },
+          { "value": "Helvetica",   "text": "Helvetica / Arial" },
+          { "value": "Times",       "text": "Times" }
+        ]
+      },
+      {
+        "label": "H1 Bold",
+        "type": "checkbox",
+        "id": "vrtable-h1Bold"
+      },
+      {
+        "label": "H1 Italic",
+        "type": "checkbox",
+        "id": "vrtable-h1Italic"
+      },
+      {
+        "label": "H1 Underline",
+        "type": "checkbox",
+        "id": "vrtable-h1Underline"
+      },
+      {
+        "label": "H1 Font Size",
+        "type": "number",
+        "id": "vrtable-h1fontsize",
+        "step": "0.5"
+      },
+      {
+        "label": "H1 Font Color",
+        "type": "color",
+        "id": "vrtable-h1fontcolor"
+      },
+      {
+        "label": "H1 Fill",
+        "type": "checkbox",
+        "id": "vrtable-h1fill"
+      },
+      {
+        "label": "H1 Fill Color",
+        "type": "color",
+        "id": "vrtable-h1fillcolor"
+      },
+
+      {
+        "label": "Table Border Show",
+        "type": "checkbox",
+        "id": "vrtable-bordershow"
+      },
+      {
+        "label": "Table Border Color",
+        "type": "color",
+        "id": "vrtable-bordercolor"
+      },
+      {
+        "label": "Table Border Width",
+        "type": "number",
+        "id": "vrtable-borderwidth",
+        "step": "0.01"
+      },
+
+      {
+        "label": "Table Header Font Family",
+        "type": "select",
+        "id": "vrtable-headerfontfam",
+        "options": [
+          { "value": "Courier",     "text": "Courier" },
+          { "value": "Helvetica",   "text": "Helvetica / Arial" },
+          { "value": "Times",       "text": "Times" }
+        ]
+      },
+      {
+        "label": "Table Header Bold",
+        "type": "checkbox",
+        "id": "vrtable-headerBold"
+      },
+      {
+        "label": "Table Header Italic",
+        "type": "checkbox",
+        "id": "vrtable-headerItalic"
+      },
+      {
+        "label": "Table Header Underline",
+        "type": "checkbox",
+        "id": "vrtable-headerUnderline"
+      },
+      {
+        "label": "Table Header Font Size",
+        "type": "number",
+        "id": "vrtable-headerfontsize",
+        "step": "0.5"
+      },
+      {
+        "label": "Table Header Font Color",
+        "type": "color",
+        "id": "vrtable-headerfontcolor"
+      },
+      {
+        "label": "Table Header Fill",
+        "type": "checkbox",
+        "id": "vrtable-headerfill"
+      },
+      {
+        "label": "Table Header Fill Color",
+        "type": "color",
+        "id": "vrtable-headerfillcolor"
+      },
+
+      {
+        "label": "Table Data Font Family",
+        "type": "select",
+        "id": "vrtable-datafontfam",
+        "options": [
+          { "value": "Courier",     "text": "Courier" },
+          { "value": "Helvetica",   "text": "Helvetica / Arial" },
+          { "value": "Times",       "text": "Times" }
+        ]
+      },
+      {
+        "label": "Table Data Bold",
+        "type": "checkbox",
+        "id": "vrtable-dataBold"
+      },
+      {
+        "label": "Table Data Italic",
+        "type": "checkbox",
+        "id": "vrtable-dataItalic"
+      },
+      {
+        "label": "Table Data Underline",
+        "type": "checkbox",
+        "id": "vrtable-dataUnderline"
+      },
+      {
+        "label": "Table Data Font Size",
+        "type": "number",
+        "id": "vrtable-datafontsize",
+        "step": "0.5"
+      },
+      {
+        "label": "Table Data Font Color",
+        "type": "color",
+        "id": "vrtable-datafontcolor"
+      },
+
+      {
+        "label": "Table Data Fill",
+        "type": "select",
+        "id": "vrtable-datafill",
+        "options": [
+          { "value": "none",   "text": "None" },
+          { "value": "solid",  "text": "Fill" },
+          { "value": "stripe", "text": "Even/Odd" }
+        ]
+      },
+      {
+        "label": "Table Data Fill color",
+        "type": "color",
+        "id": "vrtable-datafillcolor"
+      },
+      {
+        "label": "Table Data Secondary Fill color",
+        "type": "color",
+        "id": "vrtable-datafillcolor2"
+      },
+
+      {
+        "label": "Summary only",
+        "type": "checkbox",
+        "id": "vrtable-summaryonly"
+      },
+      {
+        "label": "Columns",
+        "type": "columns",
+        "id": "vrtable-columns-editor"
+      }
+    ]
+  }
+}

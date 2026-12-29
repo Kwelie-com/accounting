@@ -1,0 +1,15 @@
+{
+"title": "Client Invoice Parameters",
+"fields": [
+{
+"type": "select",
+"name": "invoice_id",
+"label": "Select Invoice",
+"optionsEndpoint": "ajax=list_client_invoices"
+}
+],
+"buttons": [
+{ "label": "Cancel", "action": "close" },
+{ "label": "Generate PDF", "action": "submit" }
+]
+}

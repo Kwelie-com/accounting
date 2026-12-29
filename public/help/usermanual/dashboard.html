@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard Manual</title>
+    <link rel="stylesheet" href="../help_style.css">
+    <link rel="stylesheet" href="../help_mock.css?v=2">
+    <script src="../help_theme.js"></script>
+</head>
+<body>
+    <div class="manual-container">
+        <nav class="side-nav">
+            <h3>On This Page</h3>
+            <ul>
+                <li><a href="#overview">Overview</a></li>
+                <li><a href="#kpi-strip">Key Metrics</a></li>
+                <li><a href="#widgets">Available Widgets</a></li>
+                <li><a href="#customizing">Customizing Your Dashboard</a></li>
+                <li><a href="#shortcuts">Quick Actions</a></li>
+            </ul>
+            <p class="nav-link"><a href="index.html">← Main Menu</a></p>
+        </nav>
+        <main class="content-area">
+            <img src="images/kwelie.svg" alt="Logo" class="logo-header">
+            <h1>The Dashboard</h1>
+
+            <h2 id="overview">Overview</h2>
+            <p>The Dashboard is your financial command center, providing an at-a-glance overview of your business. It is composed of a <strong>key-metrics strip</strong> at the top and a grid of informational panels called <strong>widgets</strong> that display data such as your period status, recent activity, and financial summaries.</p>
+            <div class="mock" role="img" aria-label="Dashboard">
+                <div class="mock__bar"><span></span><span></span><span></span><em>kwelie — dashboard</em></div>
+                <div class="mock__body">
+                    <div class="mock__side"><i class="on"></i><i></i><i></i><i></i><i></i></div>
+                    <div class="mock__main">
+                        <div class="mstat">
+                            <div><small>Cash Position</small><strong>182,450.00</strong></div>
+                            <div><small>Income (YTD)</small><strong>96,200.00</strong></div>
+                            <div><small>Expenses (YTD)</small><strong>41,300.00</strong></div>
+                            <div><small>Net Income (YTD)</small><strong>54,900.00</strong></div>
+                        </div>
+                        <div class="mchart"><b>Income vs. Expense</b><div class="bars"><i style="--h:42%"></i><i class="alt" style="--h:58%"></i><i style="--h:51%"></i><i class="alt" style="--h:74%"></i><i style="--h:66%"></i><i class="alt" style="--h:88%"></i><i style="--h:79%"></i><i class="alt" style="--h:95%"></i></div></div>
+                        <div class="mwidget"><b>Financial Period Status</b><span class="mpill mpill--ok">Period 1 (Jul–Sep) — Open</span></div>
+                        <div class="mwidget"><b>Recent Transactions</b><div class="mlines"><i class="g" style="width:80%"></i><i style="width:60%"></i><i class="o" style="width:70%"></i><i style="width:45%"></i></div></div>
+                    </div>
+                </div>
+            </div>
+
+            <h2 id="kpi-strip">Key Metrics</h2>
+            <p>A strip of four metric cards sits at the top of the dashboard, summarising your position for the year to date:</p>
+            <ul>
+                <li><strong>Cash Position</strong> — your current cash and bank balance.</li>
+                <li><strong>Income (YTD)</strong> — total revenue recorded year to date.</li>
+                <li><strong>Expenses (YTD)</strong> — total expenses recorded year to date.</li>
+                <li><strong>Net Income (YTD)</strong> — income minus expenses for the year.</li>
+            </ul>
+            <div class="mock" role="img" aria-label="Key metrics strip">
+                <div class="mock__bar"><span></span><span></span><span></span><em>kwelie — dashboard</em></div>
+                <div class="mock__body">
+                    <div class="mock__side"><i class="on"></i><i></i><i></i><i></i><i></i></div>
+                    <div class="mock__main">
+                        <div class="mstat">
+                            <div><small>Cash Position</small><strong>182,450.00</strong></div>
+                            <div><small>Income (YTD)</small><strong>96,200.00</strong></div>
+                            <div><small>Expenses (YTD)</small><strong>41,300.00</strong></div>
+                            <div><small>Net Income (YTD)</small><strong>54,900.00</strong></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <h2 id="widgets">Available Widgets</h2>
+            <p>Ten widgets are available. Any of them can be added to, resized on, or removed from your dashboard. Each widget is independent and can be placed anywhere in the grid.</p>
+            <ul>
+                <li><strong>Account Watchlist</strong> — monitor the balances of specific accounts you choose to track.</li>
+                <li><strong>Balance by Account Type</strong> — totals grouped by account type (Asset, Liability, Equity, Revenue, Expense).</li>
+                <li><strong>Cash Flow</strong> — cash coming in and going out over time.</li>
+                <li><strong>Financial Period Status</strong> — shows the current financial period and whether it is open or closed.</li>
+                <li><strong>Income vs. Expense</strong> — a chart comparing income and expense over a period.</li>
+                <li><strong>Net Worth Trend</strong> — the trend of your net worth over time.</li>
+                <li><strong>Recent Journal Entries</strong> — your most recently created journal entries.</li>
+                <li><strong>Recent Transactions</strong> — your most recently recorded transactions.</li>
+                <li><strong>System Status</strong> — a quick health check of the system.</li>
+                <li><strong>Top Accounts by Balance</strong> — the accounts holding the largest balances.</li>
+            </ul>
+            <div class="mock" role="img" aria-label="Widget grid">
+                <div class="mock__bar"><span></span><span></span><span></span><em>kwelie — dashboard</em></div>
+                <div class="mock__body">
+                    <div class="mock__side"><i class="on"></i><i></i><i></i><i></i><i></i></div>
+                    <div class="mock__main">
+                        <div class="mgrid">
+                            <div class="mgrid__item">Cash Flow</div>
+                            <div class="mgrid__item">Recent Journals</div>
+                            <div class="mgrid__item">Income vs. Expense</div>
+                            <div class="mgrid__item">Period Status</div>
+                            <div class="mgrid__item">Account Watchlist</div>
+                            <div class="mgrid__item">Balance by Type</div>
+                            <div class="mgrid__item">Net Worth Trend</div>
+                            <div class="mgrid__item">Top Accounts</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <h2 id="customizing">Customizing Your Dashboard</h2>
+            <p>You have full control over the layout of your dashboard to prioritise the information that matters most to you. Use the layout menu (the gear icon) to make changes.</p>
+            <div class="mock" role="img" aria-label="Dashboard layout menu">
+                <div class="mock__bar"><span></span><span></span><span></span><em>kwelie — dashboard</em></div>
+                <div class="mock__body">
+                    <div class="mock__side"><i class="on"></i><i></i><i></i><i></i><i></i></div>
+                    <div class="mock__main">
+                        <div class="mtoolbar"><span class="mbtn mbtn--sm">⚙ Layout</span><span class="mspace"></span></div>
+                        <div class="mwidget">
+                            <b>Layout menu</b>
+                            <div style="display:flex;flex-direction:column;gap:6px">
+                                <span class="mbtn mbtn--sm">Add Widget</span>
+                                <span class="mbtn mbtn--sm">Edit Layout</span>
+                                <span class="mbtn mbtn--sm">Reset Layout</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <ol>
+                <li><strong>Add Widget:</strong> opens a list of all available widgets. Select one to add it to your dashboard.</li>
+                <li><strong>Edit Layout:</strong> enters edit mode, where widget headers become draggable. Click and drag any widget to a new position, and use the widget controls to change its size (small, medium, large) or remove it.</li>
+                <li><strong>Reset Layout:</strong> returns the dashboard to the default set of widgets and their original layout, removing all of your customisations.</li>
+            </ol>
+            <div class="note">
+                <strong>Note:</strong> The default layout is: <code>Cash Flow</code> (large), <code>Recent Journal Entries</code> (medium), <code>Income vs. Expense</code> (medium), <code>Financial Period Status</code> (small), <code>Account Watchlist</code> (small), <code>System Status</code> (small), and <code>Net Worth Trend</code> (large).
+            </div>
+
+            <h2 id="shortcuts">Quick Actions</h2>
+            <p>A row of shortcut buttons gives you one-click access to the most common tasks, so you can start recording data without navigating the menus.</p>
+            <ul>
+                <li><strong>New Journal Entry</strong> — create a new journal entry.</li>
+                <li><strong>New Invoice</strong> — create a new client invoice (when the Client module is active).</li>
+                <li><strong>New Supplier Invoice</strong> — record a new supplier invoice (when the Supplier module is active).</li>
+                <li><strong>Reconcile</strong> — open bank reconciliation (when the Bank module is active).</li>
+            </ul>
+            <div class="mock" role="img" aria-label="Quick action shortcuts">
+                <div class="mock__bar"><span></span><span></span><span></span><em>kwelie — dashboard</em></div>
+                <div class="mock__body">
+                    <div class="mock__side"><i class="on"></i><i></i><i></i><i></i><i></i></div>
+                    <div class="mock__main">
+                        <div class="mtoolbar">
+                            <span class="mbtn mbtn--primary">New Journal Entry</span>
+                            <span class="mbtn">New Invoice</span>
+                            <span class="mbtn">New Supplier Invoice</span>
+                            <span class="mbtn">Reconcile</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+</body>
+</html>

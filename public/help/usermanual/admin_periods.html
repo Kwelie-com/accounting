@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Financial Periods Manual</title>
+    <link rel="stylesheet" href="../help_style.css">
+    <link rel="stylesheet" href="../help_mock.css?v=2">
+    <script src="../help_theme.js"></script>
+</head>
+<body>
+    <div class="manual-container">
+        <nav class="side-nav">
+            <h3>On This Page</h3>
+            <ul>
+                <li><a href="#overview">Overview</a></li>
+                <li><a href="#managing">Managing Periods</a></li>
+                <li><a href="#closing">The Closing Process</a></li>
+                <li><a href="#year-end">Year-End Close</a></li>
+                <li><a href="#reopening">Reopening a Period</a></li>
+            </ul>
+            <p class="nav-link"><a href="index.html">← Main Menu</a></p>
+        </nav>
+        <main class="content-area">
+            <img src="images/kwelie.svg" alt="Logo" class="logo-header">
+            <h1>Financial Periods</h1>
+            <p>Managing your financial periods is a critical year-end accounting task.</p>
+            <p><strong>Navigation:</strong> <code>Accounting → Financial Periods</code></p>
+
+            <h2 id="overview">Overview</h2>
+            <p>A financial period defines the start and end dates of a section of your accounting year. All transactions must fall within an open financial period. You can create multiple periods, but they cannot overlap.</p>
+            <div class="mock" role="img" aria-label="Manage Financial Periods">
+                <div class="mock__bar"><span></span><span></span><span></span><em>kwelie — Manage Financial Periods</em></div>
+                <div class="mock__body">
+                    <div class="mock__side"><i></i><i></i><i></i><i></i><i class="on"></i></div>
+                    <div class="mock__main">
+                        <div class="mtoolbar"><span class="mbtn mbtn--primary">Add Financial Period</span></div>
+                        <div class="mtable">
+                            <div class="mtable__head" style="grid-template-columns:1.2fr 1fr 1fr 1fr 1fr 1.4fr"><span>Name</span><span>Start Date</span><span>End Date</span><span>Status</span><span>Closed At</span><span></span></div>
+                            <div class="mtable__row" style="grid-template-columns:1.2fr 1fr 1fr 1fr 1fr 1.4fr"><span>2026 Financial Year</span><span>2026-07-01</span><span>2026-09-30</span><span><span class="mpill mpill--ok">Open</span></span><span>—</span><span><span class="act"><i class="g"></i><i title="Close"></i><i class="r"></i></span></span></div>
+                            <div class="mtable__row" style="grid-template-columns:1.2fr 1fr 1fr 1fr 1fr 1.4fr"><span>2025 Financial Year</span><span>2025-07-01</span><span>2026-06-30</span><span><span class="mpill mpill--off">Closed</span></span><span>2026-07-01</span><span><span class="act"><i class="g"></i><i title="Reopen"></i><i class="r"></i></span></span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <h2 id="managing">Managing Periods</h2>
+            <p>Click <strong>Add Financial Period</strong> to create a new period. All three fields are required.</p>
+            <div class="mock" role="img" aria-label="Add Financial Period">
+                <div class="mock__bar"><span></span><span></span><span></span><em>kwelie — Add Financial Period</em></div>
+                <div class="mock__body">
+                    <div class="mock__side"><i></i><i></i><i></i><i></i><i class="on"></i></div>
+                    <div class="mock__main">
+                        <div class="mdim">
+                            <div class="mmodal">
+                                <div class="mmodal__head">Add Financial Period<span class="mmodal__x">&times;</span></div>
+                                <div class="mmodal__body">
+                                    <div class="mfield"><span class="mlabel">Name <b>*</b></span><div class="minput ph">e.g. 2026 Financial Year</div></div>
+                                    <div class="mfield"><span class="mlabel">Start Date <b>*</b></span><div class="minput ph">2026-10-01</div></div>
+                                    <div class="mfield"><span class="mlabel">End Date <b>*</b></span><div class="minput ph">2026-12-31</div></div>
+                                </div>
+                                <div class="mmodal__foot"><span class="mbtn mbtn--primary">Add Financial Period</span><span class="mbtn">Cancel</span></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <ul>
+                <li><strong>Edit:</strong> Update a period's name or dates (via <strong>Update Financial Period</strong>). A period must be open to be edited.</li>
+                <li><strong>Delete:</strong> Remove a period. This is only allowed if the period has no transactions recorded against it.</li>
+            </ul>
+
+            <h2 id="closing">The Closing Process</h2>
+            <p>At the end of a financial period, you must close it. This action is final for that period and performs several important functions:</p>
+            <ol>
+                <li>It runs <strong>pre-close checks</strong>: the <strong>M13 Unallocated</strong> account must be at zero, and any overlapping VAT periods must already be closed.</li>
+                <li>It prevents any further transactions from being posted to that period, locking down your books.</li>
+                <li>It calculates the Net Income (or Loss) for the period by summing up all Revenue and Expense accounts.</li>
+                <li>It automatically creates a <strong>Closing Journal Entry</strong> that zeroes out all Revenue and Expense accounts.</li>
+                <li>It transfers the calculated Net Income into the <strong>Retained Earnings</strong> account in the Equity section of your Balance Sheet.</li>
+                <li>It opens the next period and creates an <strong>Opening Journal Entry</strong> that carries forward all Asset, Liability, and Equity balances into it.</li>
+            </ol>
+            <div class="warning">
+                <strong>Warning:</strong> Before closing a period, ensure all transactions are entered and correct. Also, ensure any overlapping VAT periods have been closed first and that the M13 Unallocated account is at zero.
+            </div>
+
+            <h2 id="year-end">Year-End Close</h2>
+            <p>The <strong>Year-End Close Wizard</strong> provides a guided, step-by-step way to close your financial year. After you select the period, the wizard shows a preview with the <strong>Pre-Close Checks</strong> (M13 Unallocated at zero, VAT periods closed) and an <strong>Income Statement Preview</strong> of the year's result. Review the figures, then click <strong>Confirm Close Period</strong> to proceed, or <strong>Back</strong> to make changes.</p>
+            <div class="mock" role="img" aria-label="Year-End Close Wizard">
+                <div class="mock__bar"><span></span><span></span><span></span><em>kwelie — Year-End Close Wizard</em></div>
+                <div class="mock__body">
+                    <div class="mock__side"><i></i><i></i><i></i><i></i><i class="on"></i></div>
+                    <div class="mock__main">
+                        <div class="mform">
+                            <div class="mform__title">Year-End Close Wizard</div>
+                            <div class="mfield"><span class="mlabel">Financial Period</span><div class="mselect">2025 Financial Year</div></div>
+                            <div class="mnote">Pre-Close Checks: <b>M13 Unallocated</b> = 0.00 ✓ · <b>VAT periods</b> closed ✓</div>
+                            <div class="mreport">
+                                <div class="mreport__title">Income Statement Preview</div>
+                                <div class="mreport__row"><span>Total Revenue</span><span>310,000.00</span></div>
+                                <div class="mreport__row"><span>Total Expenses</span><span>255,100.00</span></div>
+                                <div class="mreport__row total"><span>Net Income</span><span>54,900.00</span></div>
+                            </div>
+                            <div class="mform__actions"><span class="mbtn mbtn--primary">Confirm Close Period</span><span class="mbtn">Back</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="warning">
+                <strong>Warning:</strong> Closing a period is irreversible from the wizard. Once confirmed, the period is locked and the closing and opening journal entries are created. If you need to make corrections afterwards, you must reopen the period (see below).
+            </div>
+
+            <h2 id="reopening">Reopening a Period</h2>
+            <p>If you discover an error after closing a period, you can reopen it to make corrections. Reopening will:</p>
+            <ul>
+                <li>Delete the period's <strong>Closing Journal Entry</strong> and its transactions.</li>
+                <li>Cancel the next period's <strong>Opening Journal Entry</strong>.</li>
+                <li>Mark the period as <strong>Open</strong> again so you can post corrections.</li>
+            </ul>
+            <div class="note">
+                <strong>Note:</strong> After making your adjustments, you must re-close the period to restore the locked state and regenerate the closing and opening entries.
+            </div>
+        </main>
+    </div>
+</body>
+</html>

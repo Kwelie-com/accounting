@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Goods Receipts</title>
+    <link rel="stylesheet" href="../help_style.css">
+    <link rel="stylesheet" href="../help_mock.css?v=2">
+    <script src="../help_theme.js"></script>
+</head>
+<body>
+    <div class="manual-container">
+        <nav class="side-nav">
+            <h3>On This Page</h3>
+            <ul>
+                <li><a href="#overview">Overview</a></li>
+                <li><a href="#creating">Creating a Goods Receipt</a></li>
+                <li><a href="#actions">Receipt Actions</a></li>
+            </ul>
+            <p class="nav-link"><a href="index.html">← Supplier Manual Menu</a></p>
+        </nav>
+        <main class="content-area">
+            <img src="images/kwelie.svg" alt="Logo" class="logo-header">
+            <h1>3. Goods Receipts</h1>
+            <h2 id="overview">Overview</h2>
+            <p><strong>Navigation:</strong> <code>Suppliers -> Goods Receipts</code></p>
+            <p>Goods Receipts record the physical arrival of goods from a supplier — the signed/delivered step. They do not create accounting entries. The system supports two types, each with its own number series:</p>
+            <ul>
+                <li><strong>Goods Receipt</strong> — confirms goods were received and inspected (e.g. <code>GR00001</code>).</li>
+                <li><strong>Supplier Delivery Note</strong> — a supplier-issued delivery document recorded on receipt (e.g. <code>SDN00001</code>).</li>
+            </ul>
+            <p>The list shows <strong>Number</strong>, <strong>Supplier</strong>, <strong>Type</strong>, <strong>Date</strong>, <strong>Received By</strong>, and <strong>Status</strong>. The <strong>Toggle Filters</strong> button reveals filters for GR No., Supplier Code, Document Type, Date From/To, and Status. A receipt's status moves through <strong>Draft</strong>, <strong>Active</strong>, <strong>Converted to Invoice</strong>, <strong>Completed</strong>, or <strong>Cancelled</strong>.</p>
+            <div class="mock" role="img" aria-label="Goods Receipts list">
+                <div class="mock__bar"><span></span><span></span><span></span><em>kwelie — Goods Receipts</em></div>
+                <div class="mock__body">
+                    <div class="mock__side"><i></i><i></i><i class="on"></i><i></i><i></i></div>
+                    <div class="mock__main">
+                        <div class="mtoolbar">
+                            <span class="mbtn mbtn--primary">+ Add Goods Receipt</span>
+                            <span class="mbtn">Add Supplier Delivery Note</span>
+                            <span class="mbtn">Toggle Filters</span>
+                            <span class="mspace"></span>
+                            <span class="msearch">Filter</span>
+                        </div>
+                        <div class="mtable">
+                            <div class="mtable__head"><span>Number</span><span>Supplier</span><span>Type</span><span>Received By</span><span>Status</span></div>
+                            <div class="mtable__row"><span>GR00001</span><span>Acme Steel (SUP001)</span><span>Goods Receipt</span><span>M. Dlamini</span><span><span class="mpill mpill--ok">Active</span></span></div>
+                            <div class="mtable__row"><span>SDN00001</span><span>Globex (SUP002)</span><span>Supplier Delivery Note</span><span>M. Dlamini</span><span><span class="mpill mpill--warn">Converted_to_invoice</span></span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <h2 id="creating">Creating a Goods Receipt</h2>
+            <p>A Goods Receipt is usually created by converting a Purchase Order — use the <strong>Convert</strong> action on the PO (see <a href="purchase_requests.html#converting">Converting Down the Pipeline</a>). You can also create one manually with <strong>Add Goods Receipt</strong> or <strong>Add Supplier Delivery Note</strong>.</p>
+            <p>The form asks for the <strong>Supplier</strong>, the <strong>Date</strong>, and who <strong>Received By (Signed)</strong> — the person who signed for the goods — plus optional <strong>Notes</strong>.</p>
+            <ul>
+                <li><strong>From a Purchase Order:</strong> the supplier is locked and the PO's line items are shown under "Items Received". A <strong>full receipt</strong> is recorded on creation (received quantity = ordered quantity); the PO is marked <strong>Converted to GR</strong> once the receipt is saved.</li>
+                <li><strong>Standalone:</strong> a receipt not linked to a purchase order records no line items — it simply documents that goods arrived.</li>
+            </ul>
+            <div class="mock" role="img" aria-label="Add New Goods Receipt form">
+                <div class="mock__bar"><span></span><span></span><span></span><em>kwelie — Add New Goods Receipt</em></div>
+                <div class="mock__body">
+                    <div class="mock__side"><i></i><i></i><i class="on"></i><i></i><i></i></div>
+                    <div class="mock__main">
+                        <div class="mform">
+                            <div class="mform__title">Add New Goods Receipt</div>
+                            <div class="mgrid2">
+                                <div class="mfield"><span class="mlabel">Supplier <b>*</b></span><div class="mselect">Acme Steel (SUP001)</div></div>
+                                <div class="mfield"><span class="mlabel">Date <b>*</b></span><div class="minput">2026-10-01</div></div>
+                            </div>
+                            <div class="mfield"><span class="mlabel">Received By (Signed)</span><div class="minput ph">M. Dlamini</div></div>
+                            <div class="mtable">
+                                <div class="mtable__head"><span>Description</span><span>Ordered Qty</span><span>Unit Price</span><span>Line Total</span><span></span></div>
+                                <div class="mtable__row"><span>Steel sheet 2mm</span><span>10</span><span>450.00</span><span>4,500.00</span><span></span></div>
+                                <div class="mtable__row"><span>Welding rods</span><span>25</span><span>38.00</span><span>950.00</span><span></span></div>
+                            </div>
+                            <p class="mnote">A full receipt is recorded (received quantity = ordered quantity). Linked from PO: PO00001.</p>
+                            <div class="mform__actions"><span class="mbtn mbtn--primary">Create Goods Receipt</span><span class="mbtn">Cancel</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="note"><strong>Next step:</strong> Once goods are received and the supplier's invoice arrives, read the bill in as a <strong>Supplier Invoice</strong> — the document that posts to the ledger (see <a href="supplier_invoices.html">Supplier Invoices &amp; Debit Notes</a>).</div>
+            <h2 id="actions">Receipt Actions</h2>
+            <p>From the goods receipts list, you can perform several actions on a receipt:</p>
+            <ul>
+                <li><strong>Delete:</strong> Remove a receipt. This is not available once the receipt is <strong>Converted to Invoice</strong> or <strong>Completed</strong>; deleting a receipt linked to a purchase order reverts that PO to <strong>Draft</strong>.</li>
+                <li><strong>Print:</strong> Generate a PDF of the receipt using a goods-receipt layout.</li>
+                <li><strong>Documents:</strong> View the files attached to this receipt (e.g. a scan of the signed delivery note).</li>
+            </ul>
+        </main>
+    </div>
+</body>
+</html>

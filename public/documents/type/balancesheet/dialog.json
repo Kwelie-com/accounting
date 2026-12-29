@@ -1,0 +1,20 @@
+{
+  "title": "Balance Sheet Parameters",
+  "fields": [
+    {
+      "type": "select",
+      "name": "financial_period_id",
+      "label": "Financial Period",
+      "optionsEndpoint": "ajax=periods"
+    },
+    {
+      "type": "date",
+      "name": "as_of_date",
+      "label": "As of Date"
+    }
+  ],
+  "buttons": [
+    { "label": "Cancel", "action": "close" },
+    { "label": "Generate", "action": "submit" }
+  ]
+}

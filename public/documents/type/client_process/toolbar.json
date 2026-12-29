@@ -1,0 +1,15 @@
+[
+{ "label": "Client Code", "type": "ClientProcess_ClientCode" },
+{ "label": "Client Name", "type": "ClientProcess_ClientName" },
+{ "label": "Client Email", "type": "ClientProcess_ClientEmail" },
+{ "label": "Client Phone", "type": "ClientProcess_ClientPhone" },
+{ "label": "Client Info", "type": "ClientProcess_ClientInfo" },
+{ "label": "Process No.", "type": "ClientProcess_ProcessNumber" },
+{ "label": "Order No.", "type": "ClientProcess_OrderNumber" },
+{ "label": "Supplier No.", "type": "ClientProcess_SupplierNumber" },
+{ "label": "Attn Name", "type": "ClientProcess_AttentionName" },
+{ "label": "Attn No.", "type": "ClientProcess_AttentionNumber" },
+{ "label": "Process Date", "type": "ClientProcess_Date" },
+{ "label": "Doc Type", "type": "ClientProcess_DocType" },
+{ "label": "Note", "type": "ClientProcess_Note" }
+]

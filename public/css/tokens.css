@@ -1,0 +1,79 @@
+@font-face {
+    font-family: 'Quicksand';
+    src: url('../fonts/Quicksand.woff2') format('woff2');
+    font-weight: 300 700;
+    font-style: normal;
+    font-display: swap;
+}
+@font-face {
+    font-family: 'Inter';
+    src: url('../fonts/InterVariable.woff2') format('woff2');
+    font-weight: 100 900;
+    font-style: normal;
+    font-display: swap;
+}
+
+:root {
+    --color-bg:            #FAF7F0;
+    --color-text:          #1C2321;
+    --color-surface:       #fff;
+    --color-border:        #ccc;
+    --color-table-border:  #ddd;
+    --color-muted:         #555;
+
+    --color-primary:        #0F5C46;
+    --color-primary-hover:  #0B4636;
+    --color-primary-dark:   #0B4636;
+    --color-primary-darker: #083A2C;
+    --color-footer-bg:      #0F5C46;
+    --color-footer-text:    #FAF7F0;
+
+    --color-success:       #1E7E34;
+    --color-success-hover: #237A47;
+    --color-success-bg:    #E6F4EA;
+    --color-success-text: #1E5B3C;
+    --color-danger:        #c0392b;
+    --color-danger-hover:  #a93226;
+    --color-alert-bg:      #f8d7da;
+    --color-alert-text:    #721c24;
+    --color-warning:       #ffc107;
+
+    --color-accent:        #8A5A00;
+    --color-error:         #C00000;
+    --color-status-closed: #dc3545;
+    --color-status-open:   #0F7A5C;
+    --color-info:          #0B5ED7;
+    --color-info-hover:    #094CB0;
+    --color-grey:          #595959;
+    --color-orange:        #FFA500;
+    --color-orange-hover:  #E69500;
+
+    --color-row-hover:    #f1f1f1;
+    --color-th-tint:      #f2f2f2;
+    --color-form-tint:    #fafafa;
+    --color-filter-chip:  #e2e3e5;
+
+    --color-account-asset:    #1E7E34;
+    --color-account-liability:#0A58CA;
+    --color-account-equity:   #B02A67;
+    --color-account-revenue:  #0F7A5C;
+    --color-account-expense:  #dc3545;
+    --color-account-default:  #000000;
+
+    --font-family-base: 'Inter', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
+    --font-family-display: 'Quicksand', 'Inter', sans-serif;
+
+    --space-1: 5px;
+    --space-2: 8px;
+    --space-3: 10px;
+    --space-4: 12px;
+    --space-5: 15px;
+    --space-6: 20px;
+
+    --radius-sm: 4px;
+    --radius-md: 5px;
+
+    --shadow-sm:    0 2px 5px rgba(0,0,0,0.1);
+    --shadow-md:     0 4px 8px rgba(0,0,0,0.2);
+    --shadow-modal: 0 4px 8px 0 rgba(0,0,0,0.2), 0 6px 20px 0 rgba(0,0,0,0.19);
+}

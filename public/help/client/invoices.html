@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Client Invoices</title>
+<link rel="stylesheet" href="../help_style.css">
+<link rel="stylesheet" href="../help_mock.css?v=2">
+    <script src="../help_theme.js"></script>
+</head>
+<body>
+<div class="manual-container">
+<nav class="side-nav">
+<h3>On This Page</h3>
+<ul>
+<li><a href="#invoices">Overview</a></li>
+<li><a href="#creating">Creating an Invoice</a></li>
+<li><a href="#credit-notes">Credit Notes</a></li>
+<li><a href="#actions">Invoice Actions</a></li>
+</ul>
+<p class="nav-link"><a href="index.html">← Client Manual Menu</a></p>
+</nav>
+<main class="content-area">
+<img src="images/kwelie.svg" alt="Logo" class="logo-header">
+<h1>4. Client Invoices</h1>
+
+<h2 id="invoices">Overview</h2>
+<p><strong>Navigation:</strong> <code>Clients -> Client Invoices</code></p>
+<p>Invoices are the official billing documents for your clients. Each invoice is numbered <code>INV…</code> (prefix plus five digits) and, once created, immediately posts the accounting entries: a debit to the client's accounts-receivable account and a credit to your sales account (plus VAT payable for any VAT lines). The invoice status is <strong>Invoiced</strong>.</p>
+<div class="mock" role="img" aria-label="Client Invoices list">
+<div class="mock__bar"><span></span><span></span><span></span><em>kwelie — Client Invoices</em></div>
+<div class="mock__body">
+<div class="mock__side"><i></i><i></i><i class="on"></i><i></i><i></i></div>
+<div class="mock__main">
+<div class="mtoolbar">
+<span class="mbtn mbtn--primary">Add Invoice</span>
+<span class="mspace"></span>
+<span class="mbtn">Toggle Filters</span>
+</div>
+<div class="mtable">
+<div class="mtable__head"><span>Invoice Number</span><span>Client</span><span>Date</span><span>Total</span><span>Status</span></div>
+<div class="mtable__row"><span>INV00001</span><span>Acme Corp (ACME)</span><span>2026-09-20</span><span>21,850.00</span><span><span class="mpill mpill--ok">Invoiced</span></span></div>
+<div class="mtable__row"><span>INV00002</span><span>Globex (GLOBEX)</span><span>2026-09-25</span><span>6,900.00</span><span><span class="mpill mpill--warn">Credited</span></span></div>
+<div class="mtable__row"><span>INV00003</span><span>Initech (INITECH)</span><span>2026-10-01</span><span>12,000.00</span><span><span class="mpill mpill--new">Draft</span></span></div>
+</div>
+</div>
+</div>
+</div>
+<p>The list shows the <strong>Invoice Number</strong>, <strong>Client</strong>, <strong>Date</strong>, <strong>Total</strong>, and <strong>Status</strong>. The column headers are clickable and sort the list.</p>
+
+<h2 id="creating">Creating an Invoice</h2>
+<p>Click <strong>Add Invoice</strong> to open the creation form. You can also reach a pre-filled form by converting a <a href="processes.html">process</a> that came from an estimate or was created manually.</p>
+<ul>
+<li><strong>Client</strong> (required) — selecting a client automatically fills in the Attention fields.</li>
+<li><strong>Attention (Name)</strong> and <strong>Attention (Number)</strong></li>
+<li><strong>Date</strong> (required) — must fall within an open financial period; if the invoice carries VAT, today must also fall within an open VAT period.</li>
+<li><strong>Order Number</strong> and <strong>Supplier Number</strong></li>
+<li><strong>Due Date</strong> (defaults to +30 days)</li>
+</ul>
+<p>Add line items with a <strong>Description</strong>, <strong>Qty</strong>, <strong>Unit Price</strong>, and <strong>VAT Rate</strong> (No VAT, or one of your configured rates). Use the 🛒 icon next to a description to pick a <a href="items.html">predefined item</a>, the ▲/▼ buttons to reorder lines, and <strong>Add Item</strong> to add more lines. The <strong>Subtotal</strong>, <strong>VAT Total</strong>, and <strong>Grand Total</strong> update as you type. Add any <strong>Notes</strong>, then click <strong>Create Invoice</strong>.</p>
+<div class="mock" role="img" aria-label="Add New Invoice form">
+<div class="mock__bar"><span></span><span></span><span></span><em>kwelie — Add New Invoice</em></div>
+<div class="mock__body">
+<div class="mock__side"><i></i><i></i><i class="on"></i><i></i><i></i></div>
+<div class="mock__main">
+<div class="mform">
+<div class="mform__title">Add New Invoice</div>
+<div class="mfield"><span class="mlabel">Client <b>*</b></span><div class="mselect">Acme Corp (ACME)</div></div>
+<div class="mgrid2">
+<div class="mfield"><span class="mlabel">Attention (Name)</span><div class="minput ph">Acme Corp</div></div>
+<div class="mfield"><span class="mlabel">Attention (Number)</span><div class="minput ph">+27 11 000 0000</div></div>
+</div>
+<div class="mgrid2">
+<div class="mfield"><span class="mlabel">Date <b>*</b></span><div class="minput ph">2026-10-01</div></div>
+<div class="mfield"><span class="mlabel">Due Date</span><div class="minput ph">2026-10-31</div></div>
+</div>
+<div class="mgrid2">
+<div class="mfield"><span class="mlabel">Order Number</span><div class="minput ph">PO-1042</div></div>
+<div class="mfield"><span class="mlabel">Supplier Number</span><div class="minput ph"></div></div>
+</div>
+<div class="mtable">
+<div class="mtable__head"><span>Description</span><span>Qty</span><span>Unit Price</span><span>VAT Rate</span><span>Line Total</span></div>
+<div class="mtable__row"><span>Website design</span><span>1</span><span>15,000.00</span><span>15%</span><span>17,250.00</span></div>
+<div class="mtable__row"><span>Monthly support</span><span>3</span><span>2,000.00</span><span>15%</span><span>6,900.00</span></div>
+</div>
+<div class="mstat">
+<div><small>Subtotal</small><strong>19,000.00</strong></div>
+<div><small>VAT Total</small><strong>2,850.00</strong></div>
+<div><small>Grand Total</small><strong>21,850.00</strong></div>
+</div>
+<div class="mfield"><span class="mlabel">Notes</span><div class="mtextarea">Optional notes…</div></div>
+<div class="mform__actions"><span class="mbtn mbtn--primary">Create Invoice</span><span class="mbtn">Cancel</span></div>
+</div>
+</div>
+</div>
+</div>
+
+<h2 id="credit-notes">Credit Notes</h2>
+<p>If you need to reverse an invoice (for example, for a returned service or a billing error), use the <strong>Credit Note</strong> action on the invoice row. This is available for invoices that are not Draft, Cancelled, or already Credited.</p>
+<p>The <em>Create Credit Note</em> dialog shows the original invoice's details (client, date, total, and line items) and asks for a required <strong>Reason for Credit Note</strong>. Clicking <strong>Create Credit Note</strong> (after a confirmation — <em>"This will reverse the accounting entries and cannot be undone."</em>) does the following:</p>
+<ul>
+<li>Creates a credit note dated today, numbered <code>CN…</code>, for the full amount of the original invoice.</li>
+<li>Posts the reversing journal entries (credit to sales / debit to the client's accounts receivable, and the VAT reversal where applicable).</li>
+<li>Marks the original invoice as <strong>Credited</strong>.</li>
+</ul>
+<p>Today must fall within an open financial period (and an open VAT period if the invoice carried VAT).</p>
+<div class="mock" role="img" aria-label="Create Credit Note dialog">
+<div class="mock__bar"><span></span><span></span><span></span><em>kwelie — Create Credit Note</em></div>
+<div class="mock__body">
+<div class="mock__side"><i></i><i></i><i class="on"></i><i></i><i></i></div>
+<div class="mock__main">
+<div class="mdim">
+<div class="mmodal">
+<div class="mmodal__head">Create Credit Note for Invoice #INV00002 <span class="mmodal__x">×</span></div>
+<div class="mmodal__body">
+<div class="mnote">Original invoice: Globex (GLOBEX) — 2026-09-25 — Total 6,900.00</div>
+<div class="mfield"><span class="mlabel">Reason for Credit Note <b>*</b></span><div class="mtextarea">Service not delivered as agreed…</div></div>
+</div>
+<div class="mmodal__foot"><span class="mbtn mbtn--sm">Cancel</span><span class="mbtn mbtn--danger mbtn--sm">Create Credit Note</span></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="warning">
+<p><strong>Warning:</strong> a credit note reverses the full amount of the original invoice and cannot be undone. The original invoice is then shown with <strong>View Original</strong> and <strong>View Credit Note</strong> actions instead of the normal ones.</p>
+</div>
+
+<h2 id="actions">Invoice Actions</h2>
+<p>From the invoice list, each row offers the following actions:</p>
+<ul>
+<li><strong>Edit:</strong> available for Draft invoices only.</li>
+<li><strong>Delete:</strong> available for Draft invoices only — also removes the journal entry, after a confirmation.</li>
+<li><strong>Credit Note:</strong> reverse the invoice (see above).</li>
+<li><strong>Print:</strong> Generate a PDF of the invoice using an invoice layout (if more than one layout is configured, you choose which one). Not available for credited invoices. The PDF opens in a new tab.</li>
+<li><strong>Documents:</strong> Attach and view supporting files for this invoice.</li>
+<li><strong>View Original / View Credit Note:</strong> for credited invoices, open the original invoice or its credit note.</li>
+</ul>
+</main>
+</div>
+</body>
+</html>

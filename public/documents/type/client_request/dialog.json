@@ -1,0 +1,15 @@
+{
+    "title": "Client Request Parameters",
+    "fields": [
+        {
+            "type": "select",
+            "name": "request_id",
+            "label": "Select Request (Quote/Estimate/Pro-forma)",
+            "optionsEndpoint": "ajax=list_client_requests_all_types"
+        }
+    ],
+    "buttons": [
+        { "label": "Cancel", "action": "close" },
+        { "label": "Generate PDF", "action": "submit" }
+    ]
+}

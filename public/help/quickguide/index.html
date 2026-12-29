@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Quick Start Guide</title>
+    <link rel="stylesheet" href="../help_style.css">
+    <link rel="stylesheet" href="../help_mock.css?v=2">
+    <script src="../help_theme.js"></script>
+</head>
+<body>
+    <div class="manual-container">
+        <nav class="side-nav">
+            <h3>On This Page</h3>
+            <ul>
+                <li><a href="#step-1">Step 1: Create Your Financial Period</a></li>
+                <li><a href="#step-2">Step 2: Record Your First Transaction</a></li>
+                <li><a href="#step-3">Step 3: Generate a Trial Balance</a></li>
+                <li><a href="#whats-next">What's Next?</a></li>
+            </ul>
+            <p class="nav-link"><a href="../index.html">← Main Menu</a></p>
+        </nav>
+        <main class="content-area">
+            <img src="images/kwelie.svg" alt="Logo" class="logo-header">
+
+            <h1>Welcome to KWELIE!</h1>
+            <p>
+                This guide will walk you through the three essential steps to get your books started: setting up a financial period, recording your first transaction, and seeing it on a report.
+            </p>
+
+            <h2 id="step-1">Step 1: Create Your Financial Period</h2>
+            <p>
+                <strong>Why:</strong> You cannot record a transaction outside an open financial period — every transaction date must fall inside one. Creating a period tells the system which year your transactions belong to.
+            </p>
+            <ol>
+                <li>
+                    Navigate to the menu: <code>Accounting -> Financial Periods</code>.
+                    <div class="mock" role="img" aria-label="Financial Periods">
+                        <div class="mock__bar"><span></span><span></span><span></span><em>kwelie — Financial Periods</em></div>
+                        <div class="mock__body">
+                            <div class="mock__side"><i></i><i></i><i></i><i></i><i class="on"></i></div>
+                            <div class="mock__main">
+                                <div class="mtoolbar"><span class="mbtn mbtn--primary">Add Financial Period</span></div>
+                                <div class="mempty">No financial periods available.</div>
+                            </div>
+                        </div>
+                    </div>
+                </li>
+                <li>
+                    Click the <strong>Add Financial Period</strong> button. The form opens in a pop-up modal.
+                    <div class="mock" role="img" aria-label="Add Financial Period">
+                        <div class="mock__bar"><span></span><span></span><span></span><em>kwelie — Add Financial Period</em></div>
+                        <div class="mock__body">
+                            <div class="mock__side"><i></i><i></i><i></i><i></i><i class="on"></i></div>
+                            <div class="mock__main">
+                                <div class="mdim">
+                                    <div class="mmodal">
+                                        <div class="mmodal__head">Add Financial Period<span class="mmodal__x">&times;</span></div>
+                                        <div class="mmodal__body">
+                                            <div class="mfield"><span class="mlabel">Name <b>*</b></span><div class="minput ph">Fin 26_27</div></div>
+                                            <div class="mfield"><span class="mlabel">Start Date <b>*</b></span><div class="minput ph">2026-04-01</div></div>
+                                            <div class="mfield"><span class="mlabel">End Date <b>*</b></span><div class="minput ph">2027-03-31</div></div>
+                                        </div>
+                                        <div class="mmodal__foot"><span class="mbtn mbtn--primary">Add Financial Period</span><span class="mbtn">Cancel</span></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </li>
+                <li>
+                    Fill out the form:
+                    <ul>
+                        <li><strong>Name:</strong> A descriptive name for the period, like <code>Fin 26_27</code>.</li>
+                        <li><strong>Start Date:</strong> The first day of the period, like <code>2026-04-01</code>.</li>
+                        <li><strong>End Date:</strong> The last day of the period, like <code>2027-03-31</code>.</li>
+                    </ul>
+                    The Start Date cannot be after the End Date, and a new period cannot overlap an existing one.
+                </li>
+                <li>Click the <strong>Add Financial Period</strong> button to save.</li>
+            </ol>
+            <p>
+                <strong>Result:</strong> The modal closes and your new period appears in the list with the status <strong>Open</strong>.
+            </p>
+            <div class="mock" role="img" aria-label="Financial Periods">
+                <div class="mock__bar"><span></span><span></span><span></span><em>kwelie — Financial Periods</em></div>
+                <div class="mock__body">
+                    <div class="mock__side"><i></i><i></i><i></i><i></i><i class="on"></i></div>
+                    <div class="mock__main">
+                        <div class="mtoolbar"><span class="mbtn mbtn--primary">Add Financial Period</span></div>
+                        <div class="mtable">
+                            <div class="mtable__head"><span>Name</span><span>Start Date</span><span>End Date</span><span>Status</span><span></span></div>
+                            <div class="mtable__row">
+                                <span>Fin 26_27</span>
+                                <span>2026-04-01</span>
+                                <span>2027-03-31</span>
+                                <span><span class="mpill mpill--ok">Open</span></span>
+                                <span><span class="mbtn mbtn--sm">Close</span></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <h2 id="step-2">Step 2: Record Your First Transaction</h2>
+            <p>
+                <strong>Why:</strong> Let's record a simple, common transaction to see how the double-entry system works: every transaction has one debit account and one credit account, and the two sides always balance.
+            </p>
+            <ol>
+                <li>
+                    Navigate to the menu: <code>Accounting -> Transactions</code>.
+                    <div class="mock" role="img" aria-label="Transactions">
+                        <div class="mock__bar"><span></span><span></span><span></span><em>kwelie — Transactions</em></div>
+                        <div class="mock__body">
+                            <div class="mock__side"><i></i><i></i><i class="on"></i><i></i><i></i></div>
+                            <div class="mock__main">
+                                <div class="mtoolbar">
+                                    <span class="mbtn mbtn--primary">Add Transaction</span>
+                                    <span class="mbtn">Add Transaction With VAT</span>
+                                    <span class="mbtn">Toggle Filters</span>
+                                </div>
+                                <div class="mempty">No transactions found.</div>
+                            </div>
+                        </div>
+                    </div>
+                </li>
+                <li>Click the <strong>Add Transaction</strong> button to open the pop-up modal.</li>
+                <li>
+                    To speed things up, select a <strong>Template</strong> like <code>Purchase with Cash</code>. The template pre-fills the Debit and Credit accounts for you.
+                    <div class="mock" role="img" aria-label="Add Transaction">
+                        <div class="mock__bar"><span></span><span></span><span></span><em>kwelie — Add Transaction</em></div>
+                        <div class="mock__body">
+                            <div class="mock__side"><i></i><i></i><i class="on"></i><i></i><i></i></div>
+                            <div class="mock__main">
+                                <div class="mdim">
+                                    <div class="mmodal">
+                                        <div class="mmodal__head">Add Transaction<span class="mmodal__x">&times;</span></div>
+                                        <div class="mmodal__body">
+                                            <div class="mfield"><span class="mlabel">Template</span><div class="mselect">Purchase with Cash</div></div>
+                                            <div class="mfield"><span class="mlabel">Transaction Date <b>*</b></span><div class="minput ph">2026-10-05</div></div>
+                                            <div class="mfield"><span class="mlabel">Debit Account <b>*</b></span><div class="mselect">Expenses (5000)</div></div>
+                                            <div class="mfield"><span class="mlabel">Credit Account <b>*</b></span><div class="mselect">Cash/Bank Account (1130)</div></div>
+                                            <div class="mfield"><span class="mlabel">Amount <b>*</b></span><div class="minput ph">50.00</div></div>
+                                            <div class="mfield"><span class="mlabel">Description</span><div class="mtextarea">Office Supplies</div></div>
+                                        </div>
+                                        <div class="mmodal__foot"><span class="mbtn mbtn--primary">Add Transaction</span><span class="mbtn">Cancel</span></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </li>
+                <li>
+                    The template sets the debit to the parent <code>Expenses (5000)</code> account. To keep your chart of accounts tidy, click the <strong>Debit Account</strong> dropdown and select a specific expense account, like <code>General Expenses (5200)</code>.
+                </li>
+                <li>
+                    Fill out the rest of the form:
+                    <ul>
+                        <li><strong>Transaction Date:</strong> Choose any date inside your open financial period, like <code>2026-10-05</code>. A date outside an open period is rejected.</li>
+                        <li><strong>Credit Account:</strong> Already set by the template (<code>Cash/Bank Account (1130)</code>).</li>
+                        <li><strong>Amount:</strong> <code>50.00</code></li>
+                        <li><strong>Description:</strong> <code>Office Supplies</code></li>
+                    </ul>
+                </li>
+                <li>Click the <strong>Add Transaction</strong> button inside the modal.</li>
+            </ol>
+            <p>
+                <strong>Result:</strong> The modal closes and you are returned to the Transactions list with a success message. Your new transaction appears at the top of the list — it debits <code>General Expenses (5200)</code> and credits <code>Cash/Bank Account (1130)</code>.
+            </p>
+            <div class="mock" role="img" aria-label="Transactions">
+                <div class="mock__bar"><span></span><span></span><span></span><em>kwelie — Transactions</em></div>
+                <div class="mock__body">
+                    <div class="mock__side"><i></i><i></i><i class="on"></i><i></i><i></i></div>
+                    <div class="mock__main">
+                        <div class="mtoolbar">
+                            <span class="mbtn mbtn--primary">Add Transaction</span>
+                            <span class="mbtn">Add Transaction With VAT</span>
+                            <span class="mbtn">Toggle Filters</span>
+                        </div>
+                        <div class="mtable">
+                            <div class="mtable__head"><span>Debit Account</span><span>Credit Account</span><span>Amount</span><span>Description</span><span>Transaction Date</span></div>
+                            <div class="mtable__row">
+                                <span>General Expenses</span>
+                                <span>Cash/Bank Account</span>
+                                <span>50.00</span>
+                                <span>Office Supplies</span>
+                                <span>2026-10-05</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <h2 id="step-3">Step 3: Generate a Trial Balance</h2>
+            <p>
+                <strong>Why:</strong> The whole point of accounting is to see where your money is going. The Trial Balance lists every account with its debit and credit totals — a quick check that your books balance.
+            </p>
+            <ol>
+                <li>
+                    Navigate to the menu: <code>Reports -> Trial Balance</code>.
+                    <div class="mock" role="img" aria-label="Trial Balance">
+                        <div class="mock__bar"><span></span><span></span><span></span><em>kwelie — Trial Balance</em></div>
+                        <div class="mock__body">
+                            <div class="mock__side"><i></i><i></i><i></i><i class="on"></i><i></i></div>
+                            <div class="mock__main">
+                                <div class="mform">
+                                    <div class="mform__title">Select Financial Period or Date Range</div>
+                                    <div class="mfield"><span class="mlabel">Financial Period</span><div class="mselect">Fin 26_27 (2026-04-01 to 2027-03-31)</div></div>
+                                    <div class="mgrid2">
+                                        <div class="mfield"><span class="mlabel">Start Date</span><div class="minput ph">2026-04-01</div></div>
+                                        <div class="mfield"><span class="mlabel">End Date</span><div class="minput ph">2027-03-31</div></div>
+                                    </div>
+                                    <div class="mform__actions">
+                                        <span class="mbtn mbtn--primary">Generate Trial Balance</span>
+                                        <span class="mbtn mbtn--gold">Generate Trial Balance PDF</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </li>
+                <li>Select the financial period you created (or enter a custom date range) and click the <strong>Generate Trial Balance</strong> button.</li>
+            </ol>
+            <p>
+                <strong>Result:</strong> The report lists every account in your chart of accounts, including zero-balance ones. Notice that <code>General Expenses</code> has a debit of 50.00 and <code>Cash/Bank Account</code> has a credit of 50.00 — the totals at the bottom are perfectly balanced. You can also switch to the <strong>Advanced view</strong> to see brought-forward, movement, and closing balances. You have successfully recorded your first transaction!
+            </p>
+            <div class="mock" role="img" aria-label="Trial Balance Report">
+                <div class="mock__bar"><span></span><span></span><span></span><em>kwelie — Trial Balance</em></div>
+                <div class="mock__body">
+                    <div class="mock__side"><i></i><i></i><i></i><i class="on"></i><i></i></div>
+                    <div class="mock__main">
+                        <div class="mreport">
+                            <div class="mreport__title">Trial Balance Report from 2026-04-01 to 2027-03-31</div>
+                            <div class="mreport__sub">Account Type · Code · Name · Debit / Credit</div>
+                            <div class="mreport__row"><span>Asset · 1120 · Accounts Receivable</span><span>0.00 / 0.00</span></div>
+                            <div class="mreport__row"><span>Asset · 1130 · Cash/Bank Account</span><span>0.00 / 50.00</span></div>
+                            <div class="mreport__row"><span>Expense · 5200 · General Expenses</span><span>50.00 / 0.00</span></div>
+                            <div class="mreport__row total"><span>Total</span><span>50.00 / 50.00</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="note">
+                <strong>Printing Reports:</strong> You can click the orange <strong>Generate Trial Balance PDF</strong> button to create a professional, printable version of this report using the system's Document Editor layouts. If more than one layout exists, you will be asked to choose one.
+            </div>
+
+            <h2 id="whats-next">What's Next?</h2>
+            <p>Congratulations! Your books are officially set up. You are now ready to explore the system further.</p>
+            <div class="note">
+                For detailed information on all features, please consult the full <strong><a href="../usermanual/index.html">User Manual</a></strong>.
+            </div>
+        </main>
+    </div>
+</body>
+</html>

@@ -1,0 +1,20 @@
+{
+    "title": "Client Statement Parameters",
+    "fields": [
+        {
+            "type": "select",
+            "name": "client_id",
+            "label": "Select Client",
+            "optionsEndpoint": "ajax=list_clients"
+        },
+        {
+            "type": "date",
+            "name": "as_of_date",
+            "label": "Statement as of Date"
+        }
+    ],
+    "buttons": [
+        { "label": "Cancel", "action": "close" },
+        { "label": "Generate PDF", "action": "submit" }
+    ]
+}

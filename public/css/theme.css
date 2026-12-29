@@ -1,0 +1,168 @@
+body {
+    font-family: var(--font-family-base);
+    background-color: var(--color-bg);
+    color: var(--color-text);
+}
+h1, h2, h3 {
+    font-family: var(--font-family-display);
+}
+footer {
+    background-color: var(--color-footer-bg);
+    color: var(--color-footer-text);
+}
+button, .button {
+    background-color: var(--color-primary);
+    color: var(--color-surface);
+}
+body:not(.document-editor) button, body:not(.document-editor) .button {
+    font: inherit;
+}
+button:hover, .button:hover {
+    background-color: var(--color-primary-hover);
+}
+.edit-button {
+    background-color: var(--color-success);
+}
+.edit-button:hover {
+    background-color: var(--color-success-hover);
+}
+.delete-button {
+    background-color: var(--color-danger);
+}
+.delete-button:hover {
+    background-color: var(--color-danger-hover);
+}
+.view-button {
+    background-color: var(--color-info);
+}
+.view-button:hover {
+    background-color: var(--color-info-hover);
+}
+.button-orange {
+    background-color: var(--color-orange);
+}
+.button-orange:hover {
+    background-color: var(--color-orange-hover);
+}
+.button-sm {
+    font-size: 0.9em;
+}
+.form-container {
+    background-color: var(--color-surface);
+    box-shadow: var(--shadow-sm);
+}
+.form-container label {
+    font-weight: bold;
+}
+.form-container input, .form-container select, .form-container textarea {
+    border: 1px solid var(--color-border);
+}
+.alert {
+    background-color: var(--color-alert-bg);
+    color: var(--color-alert-text);
+}
+.success {
+    background-color: var(--color-success-bg);
+    color: var(--color-success-text);
+}
+.account-asset {
+    color: var(--color-account-asset);
+}
+.account-liability {
+    color: var(--color-account-liability);
+}
+.account-equity {
+    color: var(--color-account-equity);
+}
+.account-revenue {
+    color: var(--color-account-revenue);
+}
+.account-expense {
+    color: var(--color-account-expense);
+}
+.account-asset,
+.account-liability,
+.account-equity,
+.account-revenue,
+.account-expense {
+    font-weight: bold;
+}
+.button:hover {
+    background-color: var(--color-primary-hover);
+}
+
+.help-modal {
+    background-color: rgba(0,0,0,0.6);
+}
+
+.help-modal-content {
+    background-color: var(--color-surface);
+    border: 1px solid #888;
+    box-shadow: var(--shadow-modal);
+}
+
+.help-modal-header {
+    background-color: var(--color-primary);
+    color: var(--color-surface);
+}
+
+.help-modal-header h2 {
+    font-size: 1.5em;
+}
+
+.help-modal-close {
+    color: var(--color-surface);
+    font-size: 28px;
+    font-weight: bold;
+}
+
+.help-modal-close:hover,
+.help-modal-close:focus {
+    color: #ddd;
+}
+
+#closeLicenseModalBtn:disabled,
+#closeLicenseModalBtn[disabled]{
+    border: 1px solid #999999;
+    background-color: #cccccc;
+    color: #666666;
+}
+
+.dont-show-again-label {
+    font-size: 0.8em;
+    font-weight: normal;
+    color: #ccc;
+}
+
+nav {
+    background-color: var(--color-footer-bg);
+}
+
+nav ul li a {
+    color: var(--color-footer-text);
+}
+
+nav ul li:hover > a {
+    background-color: var(--color-primary-dark);
+}
+
+nav ul li ul.dropdown {
+    background-color: var(--color-primary-dark);
+    box-shadow: var(--shadow-md);
+}
+
+nav ul li ul.dropdown li a {
+    color: var(--color-footer-text);
+}
+
+nav ul li ul.dropdown li a:hover {
+    background-color: var(--color-primary-darker);
+}
+
+nav ul li ul.dropdown li.nav-section-header > span {
+    font-weight: bold;
+    color: var(--color-footer-text);
+}
+nav ul li ul.dropdown li.nav-section-header:not(:first-child) > span {
+    border-top: 1px solid var(--color-primary-darker);
+}

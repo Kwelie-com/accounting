@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>AI Chat Manual</title>
+    <link rel="stylesheet" href="../help_style.css">
+    <link rel="stylesheet" href="../help_mock.css?v=2">
+    <script src="../help_theme.js"></script>
+</head>
+<body>
+    <div class="manual-container">
+        <nav class="side-nav">
+            <h3>On This Page</h3>
+            <ul>
+                <li><a href="#overview">Overview</a></li>
+                <li><a href="#what-it-can-do">What It Can Do</a></li>
+                <li><a href="#confirm-before-write">Confirm-Before-Write</a></li>
+                <li><a href="#multi-step-tasks">Multi-Step Tasks</a></li>
+                <li><a href="#image-and-file-input">Image &amp; File Input</a></li>
+                <li><a href="#read-only-mode">Read-Only Mode</a></li>
+                <li><a href="#conversations">Conversations &amp; Chat Window</a></li>
+                <li><a href="#settings">Settings</a></li>
+                <li><a href="#how-it-knows-your-books">How It Knows Your Books</a></li>
+            </ul>
+        </nav>
+        <main class="content-area">
+            <h1>AI Chat</h1>
+
+            <h2 id="overview">Overview</h2>
+            <p>The AI Chat module puts a conversational assistant inside KWELIE. It can read your books, run the financial reports, and &mdash; when you allow it &mdash; post transactions, close periods, and drive the Bank, Client and Supplier modules, all from a chat box.</p>
+            <p>You reach it three ways:</p>
+            <ul>
+                <li>A floating <strong>AI</strong> button in the bottom-right corner of every page opens a chat <strong>drawer</strong>.</li>
+                <li>The <strong>expand &nearr;</strong> link in the drawer header opens the <strong>full chat page</strong> for long conversations and browsing multiple conversations.</li>
+                <li>The <strong>AI Assistant</strong> card on the dashboard also opens the drawer.</li>
+            </ul>
+            <p>Chat is available to users with the <code>ai_chat</code> role (admin bypasses); changing the settings requires the <code>ai_admin</code> role. The assistant needs a configured model backend (<code>Settings &rarr; AI Chat</code>) &mdash; without one, the drawer still opens and reports that no model is connected yet.</p>
+            <p>Replies stream in live, token by token. When the model &ldquo;thinks&rdquo; before answering, its chain-of-thought shows in a collapsed <strong>Reasoning</strong> section above the answer.</p>
+            <div class="note">
+                The assistant can only do what your KWELIE role already allows. Every action it takes is re-checked against your role on every call &mdash; the AI cannot escalate your permissions.
+            </div>
+
+            <h2 id="what-it-can-do">What It Can Do</h2>
+            <p>The assistant works by calling <em>actions</em>. Each action is re-checked against your KWELIE role on every call, so the AI can never act outside your permissions.</p>
+
+            <h3>Read your books (always available)</h3>
+            <ul>
+                <li>List the chart of accounts (optionally filtered by type); show the currently open financial period and list all periods; get the server&rsquo;s current date and time.</li>
+                <li>Run the <strong>Trial Balance</strong> (all-time or for a date range), <strong>Income Statement</strong>, <strong>Balance Sheet</strong>, <strong>Cash Flow Statement</strong> and <strong>VAT Report</strong> &mdash; each renders a real table with computed totals inside the chat.</li>
+                <li>Generate a <strong>downloadable PDF</strong> of any of those reports &mdash; a link valid for 2 hours that uses the same document-editor layout the manual report pages use, with your per-report role re-checked on download.</li>
+                <li>List VAT rates and VAT periods; list journal entries and get one with its lines; list and get transactions (with filters and pagination).</li>
+                <li><strong>Web search</strong> (when a provider is enabled in Settings): look up current tax law, rates and regulations the books alone can&rsquo;t answer; it summarizes the results and cites the source URL.</li>
+                <li><strong>Document store:</strong> list the documents attached to an entity (or the Document Inbox), get one document, and list the entity types a document can attach to.</li>
+                <li><strong>Read a receipt image</strong> (needs image input ON + a vision model): read a receipt photo &mdash; or an image already in the Document Inbox &mdash; into a structured spec (vendor, amount, currency, date, description, line items, and a confidence rating) for matching to a bank line.</li>
+                <li><strong>Document layouts:</strong> list the document-editor layouts, read a layout&rsquo;s elements and ids, list the available fonts and images, and get an element type&rsquo;s schema.</li>
+            </ul>
+
+            <h3>Write (only when writes are enabled in Settings &mdash; each behind a confirmation card)</h3>
+            <ul>
+                <li>Post a transaction; post a journal entry (one or more lines &mdash; including opening balances into the module-owned control accounts, which is the only way to post into them); close a financial period (it creates the closing/opening entries, transfers net income to retained earnings, and opens the next period).</li>
+                <li>Create, edit and delete accounts; create, edit and delete VAT rates and set the default rate; create, edit, close, reopen and delete VAT periods; create, edit, reopen and delete financial periods; edit and delete journal entries; delete transactions.</li>
+                <li>Manage your dashboard: list your widgets, add a widget, resize one (small/medium/large), move (reorder) a widget, remove a widget, or reset the layout back to defaults.</li>
+                <li>Manage the core administrator screens: list, view, create, edit and delete users (refusing to delete your own account or the last administrator, and refusing to de-authorize or strip the admin role from the last administrator), reset a user&rsquo;s password, replace a user&rsquo;s roles, create and delete roles, and manage the menu builder (add, edit and delete menu items &mdash; system items are protected, and deleting a parent moves its children to the top level). It can view audit logs and error logs (read-only &mdash; the audit trail is never altered), and it can view the active theme, list themes, set the default theme, and create or edit themes (it cannot delete themes).</li>
+                <li><strong>Document store writes:</strong> attach a document to an entity, send a document back to the Document Inbox, and delete a document.</li>
+                <li><strong>Document layout assistant:</strong> create a blank layout for any of the eleven document types, then build it element by element &mdash; move, resize, set a property, add, delete, and copy elements between layouts. Each write re-validates the layout, saves the <code>.layout</code> file, and returns a 2-hour preview link. The AI never hand-writes <code>.layout</code> JSON: every property it sets must exist on the element&rsquo;s type or the tool refuses, and it checks the element type&rsquo;s schema and the available fonts/images before setting or adding. Shipped <code>Default_*.layout</code> files are protected &mdash; copy them to a new name first.</li>
+                <li><strong>From an image</strong> (image input ON): extract a layout spec from a screenshot or photo of a document (a small spec &mdash; detected doc type, orientation, page size, and regions &mdash; that informs the build; it does not produce a finished layout in one step).</li>
+            </ul>
+
+            <h3>Receipt &rarr; bank reconciliation flow</h3>
+            <p>With image input ON, a vision model, writes enabled, and the Bank module installed, you can hand the assistant a receipt photo (or point it at an image in the Document Inbox). It reads the receipt (vendor, amount, date, line items), finds the matching unreconciled bank line by amount (and date/vendor where visible), reconciles that line to the right account, and attaches the receipt to the journal entry the reconciliation creates &mdash; each write behind its own confirmation card. If no bank line matches the receipt amount, it says so and asks rather than guessing.</p>
+
+            <h3>Modules (available when the module is installed; each write behind a confirmation card that re-checks the module&rsquo;s role)</h3>
+            <ul>
+                <li><strong>Bank:</strong> list bank accounts; count and list unreconciled transactions; reconcile a bank transaction against a real account (with or without VAT); split a transaction into two; un-reconcile a journal entry (returning the amount to the unallocated bucket); delete an unreconciled transaction; add or delete a bank account; and generate a bank statement for a date range or financial period (the on-screen statement with an inline preview table &mdash; the downloadable PDF stays a manual step on the Bank Report page). It can also <strong>import a bank statement</strong> &mdash; an AI-only capability the manual pages don&rsquo;t have: the assistant reads a statement from any source (a PDF/CSV/OFX via document input, a screenshot via vision, or typed lines) and imports the lines into the unreconciled queue, ready to reconcile.</li>
+                <li><strong>Client:</strong> list clients and get one (with its balance); create, edit or delete a client; create quotes / estimates / pro-forma requests (and edit or delete a draft one); create job cards and delivery notes (and delete one); create invoices and issue credit notes against them; manage your predefined line-item templates; and convert a quote into an invoice or a job card / delivery note, or a process document into an invoice.</li>
+                <li><strong>Supplier:</strong> list suppliers and get one (with its balance); create, edit or delete a supplier; create purchase requests (and edit or delete one); create goods receipts (and delete one); create supplier invoices and debit notes; record supplier payments; manage your predefined line-item templates; and convert a purchase request into a purchase order, a purchase order into a goods receipt or an invoice, or a goods receipt into an invoice.</li>
+            </ul>
+
+            <h2 id="confirm-before-write">Confirm-Before-Write</h2>
+            <p>Every write shows a <strong>confirmation card</strong> that summarizes exactly what will happen (built from the frozen arguments) with <strong>Confirm</strong> and <strong>Cancel</strong> buttons. Nothing is posted until you approve.</p>
+            <ul>
+                <li>The arguments are <strong>frozen</strong> when the card is created &mdash; they cannot change between the proposal and your confirmation. For image-based actions, the exact image the model read is frozen to the action too, so a later message can&rsquo;t swap a different photo in before you confirm.</li>
+                <li>Before a destructive delete, the assistant first checks the target row still exists and shows the full snapshot of what will be removed on the card (date, amount, description, accounts). If the row was already deleted by the time you click Confirm, the action is refused with a clear message instead of silently doing nothing.</li>
+                <li>Write actions inherit the same core role the equivalent manual operation already requires (posting a journal entry needs the <code>journal_entries_add</code> role; posting a transaction needs <code>transactions_add</code>; closing a period needs <code>admin</code> or <code>financial_period_close</code>; module writes need the module&rsquo;s own role). The role is re-checked against the frozen arguments at confirm time.</li>
+                <li>After you confirm, the result is recorded in the conversation as a &#10003; (or &#10007;) message, and the assistant automatically continues with the next step of a multi-step request &mdash; you don&rsquo;t re-ask.</li>
+                <li>A pending card survives page navigation: if you navigate away with a card waiting, it is restored when you come back.</li>
+            </ul>
+            <p><strong>Batch confirm</strong> (optional, off by default &mdash; turn it on in Settings): the assistant can propose several related writes together on one confirmation card that lists every step. Once you approve it, the steps run in order with no further prompts &mdash; each step&rsquo;s arguments are frozen, a step that fails halts the plan so you can review what happened, and if any step&rsquo;s target was already removed the whole plan is refused before it starts.</p>
+            <div class="mdim">
+                <div class="mmodal">
+                    <div class="mmodal__head">Proposed plan &mdash; 3 steps<span class="mmodal__x">&times;</span></div>
+                    <div class="mmodal__body">
+                        <div class="mnote">The AI proposes these writes. Approve them all on this one card (batch confirm), or cancel:</div>
+                        <div class="mlist">
+                            <div class="mitem">
+                                <div class="mitem__ico">1</div>
+                                <div class="mitem__body"><b>Create account</b><small>5200 Rent &mdash; Expense</small></div>
+                                <div class="mitem__meta"><span class="mpill mpill--warn">write</span></div>
+                            </div>
+                            <div class="mitem">
+                                <div class="mitem__ico">2</div>
+                                <div class="mitem__body"><b>Post a transaction</b><small>Debit 5200 Rent &middot; Credit 1130 Cash/Bank &middot; R1,250.00 &middot; 2026-07-01</small></div>
+                                <div class="mitem__meta"><span class="mpill mpill--warn">write</span></div>
+                            </div>
+                            <div class="mitem">
+                                <div class="mitem__ico">3</div>
+                                <div class="mitem__body"><b>Post a transaction</b><small>Debit 5200 Rent &middot; Credit 1130 Cash/Bank &middot; R1,250.00 &middot; 2026-08-01</small></div>
+                                <div class="mitem__meta"><span class="mpill mpill--warn">write</span></div>
+                            </div>
+                        </div>
+                        <div class="mnote warn">Each step runs in order after you approve. A failing step halts the plan; a target that was already removed refuses the whole plan upfront.</div>
+                    </div>
+                    <div class="mmodal__foot"><span class="mbtn">Cancel</span><span class="mbtn mbtn--primary">Confirm all</span></div>
+                </div>
+            </div>
+
+            <h2 id="multi-step-tasks">Multi-Step Tasks</h2>
+            <p>For a request with several steps the assistant first writes out a todo list for the conversation (using the <code>update_plan</code> tool) and then works through it one tool call at a time. It re-reads that list into its own context every turn, so it resumes a half-finished task instead of stopping halfway &mdash; and after each confirmed write the completed step is ticked off automatically.</p>
+            <p>The assistant is told never to announce a next step in prose (&ldquo;Now I&rsquo;ll add&hellip;&rdquo;) and then stop: if a step remains, it calls the tool for it.</p>
+            <p>An optional <strong>completion gate</strong> (off by default &mdash; turn it on in Settings) is a safety net: if the assistant does try to stop before every step is done, it is nudged to continue (up to three times). It is recommended to leave it on once writes are enabled &mdash; it is the fix for the assistant stopping halfway through a task such as &ldquo;create an account and add several transactions&rdquo;.</p>
+
+            <h2 id="image-and-file-input">Image &amp; File Input</h2>
+            <p>The paperclip button in the composer (shown when image input or document input is on) attaches files to a message. Each attachment shows as a chip in the composer and, once sent, as a thumbnail (images) or a file chip (documents) under the message, linking to an auth-gated preview/download.</p>
+            <ul>
+                <li><strong>Image input</strong> (an admin toggle in Settings, off by default): attach up to 4 images per message (jpg/png/gif/webp, &le;10 MB each). The images are downscaled to a vision-friendly size, deduplicated, and stored securely outside the web root (served through an auth-gated, per-conversation ownership-checked URL), and a vision-capable model sees them inline so it can read the text or numbers in an image, describe what it shows, or act on it. A text-only model ignores images.</li>
+                <li><strong>Document input</strong> (on by default): the same paperclip also accepts documents (pdf/txt/md/csv/tsv/json/xml/log, &le;10 MB each, up to 4 per message). PDFs with a text layer are read via <code>pdftotext</code>; scanned PDFs are rendered to page images for a vision model; text files are injected verbatim. Documents need no vision model (the text path) &mdash; only scanned-PDF rendering does.</li>
+            </ul>
+            <p>This is what powers the receipt-reading, bank-statement-import, and layout-from-image flows above.</p>
+            <div class="note">
+                A cloud provider sends any attached images/files to that provider&rsquo;s servers, so enable one only when that data egress is acceptable.
+            </div>
+
+            <h2 id="read-only-mode">Read-Only Mode</h2>
+            <p>The drawer header has a <strong>Read-only</strong> button (between <em>expand &nearr;</em> and <em>Clear</em>); the full-page sidebar has a <strong>Read-only: OFF/ON</strong> toggle.</p>
+            <p>Click it to toggle read-only mode for the current browser session. When read-only is on, the assistant can only <em>read</em> your books and <em>explain</em> them &mdash; the write/post/close tools are hidden from it entirely, so it cannot post or change anything even if you ask. Reads (the chart of accounts, periods, and the financial reports) keep working.</p>
+            <p>The mode is per-session: it resets when you log out. A write that was already paused on a confirmation card stays paused while read-only is on &mdash; turn read-only off to confirm it.</p>
+
+            <h2 id="conversations">Conversations &amp; Chat Window</h2>
+            <div class="mock" role="img" aria-label="The AI Chat drawer: a user question, a streamed answer, a tool-step card with a report preview, and the composer">
+                <div class="mock__bar"><span></span><span></span><span></span><em>KWELIE &mdash; AI Chat</em></div>
+                <div class="mock__body">
+                    <div class="mock__side"><i></i><i class="on"></i><i></i><i></i><i></i></div>
+                    <div class="mock__main">
+                        <div class="mcard"><small>You</small><strong>Run the trial balance and send me the PDF.</strong></div>
+                        <div class="mwidget">
+                            <b>Assistant</b>
+                            <div class="mlines"><i class="g"></i><i></i><i class="o"></i></div>
+                        </div>
+                        <div class="mwidget">
+                            <b>&#128295; tool &mdash; generate_report_pdf</b>
+                            <div class="mreport">
+                                <div class="mreport__title">Trial Balance</div>
+                                <div class="mreport__sub">All movements to date</div>
+                                <div class="mreport__row"><span>1130 Cash/Bank Account</span><span>R48,210.55</span></div>
+                                <div class="mreport__row"><span>2120 VAT Control</span><span>R0.00</span></div>
+                                <div class="mreport__row"><span>5000 Expenses</span><span>R12,480.00</span></div>
+                                <div class="mreport__row total"><span>Total</span><span>R48,210.55</span></div>
+                            </div>
+                            <div class="mnote"><a href="#">&#11015; Download PDF</a> (valid for 2 hours)</div>
+                        </div>
+                        <div class="mtoolbar">
+                            <div class="minput ph">Ask about your books&hellip;</div>
+                            <span class="mbtn">&#128206;</span>
+                            <span class="mbtn mbtn--primary">Send</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <ul>
+                <li><strong>Multiple conversations:</strong> the full page has a sidebar listing your conversations (newest first) with a <strong>+ New conversation</strong> button; each row has a rename (&#9998;) and a delete (&times;) button. The drawer has a conversation picker and a rename button. The <strong>Clear</strong> button in the drawer header soft-deletes the current conversation and resets the drawer to the welcome state.</li>
+                <li><strong>Streaming:</strong> replies stream in live, token by token. When the model reasons before answering, its chain-of-thought shows in a collapsed <strong>Reasoning</strong> section above the answer.</li>
+                <li><strong>Tool steps:</strong> each action the assistant takes shows as a tool-step card (e.g. <code>list_accounts</code>, <code>create_journal</code>); consecutive steps collapse into a group you can expand. They are hidden by default so the generated text stays readable &mdash; turn <strong>Show tool steps</strong> on in Settings to see them.</li>
+                <li><strong>Token usage</strong> (optional, off by default): a small readout below the chat box shows the current conversation&rsquo;s estimated tokens over the model&rsquo;s context window (e.g. <code>43576/212992 ctx</code>); on a SaaS plan it also shows your cumulative AI credit used as a percentage of the plan&rsquo;s Rands quota &mdash; the same total shown in your client area.</li>
+            </ul>
+            <p>If you navigate away mid-turn, the server keeps generating and persists the reply &mdash; it reappears when you come back. Unsent drafts are kept per conversation as you move between pages.</p>
+
+            <h2 id="settings">Settings</h2>
+            <p>Open <code>Settings &rarr; AI Chat</code> (role: <code>ai_admin</code>). The old <code>ai_settings.php</code> address redirects to this tab.</p>
+            <h3>Provider, endpoint, model, API key</h3>
+            <ul>
+                <li><strong>Ollama</strong> (local, default) &mdash; no API key needed.</li>
+                <li><strong>TabbyAPI / ExLlamaV3</strong> (local, OpenAI-compatible) &mdash; serves a local Qwen3 model (e.g. <code>Qwen3.8-27B</code>) through an OpenAI-compatible API on <code>http://localhost:5000/v1</code>; no API key, and thinking is disabled automatically (a Qwen3 thinking model otherwise leaks its chain-of-thought into the reply).</li>
+                <li><strong>OpenAI-compatible cloud</strong> (e.g. Kimi K2.6 / Moonshot) &mdash; opt-in; set the endpoint (the Moonshot base by default), your API key (or an env-var name like <code>MOONSHOT_API_KEY</code>), and a model such as <code>kimi-k2.6</code>. A cloud model sends any attached images/files to that provider&rsquo;s servers.</li>
+                <li>(A <strong>Mock</strong> provider backs the test suite; <strong>Anthropic</strong> is listed but not wired.)</li>
+            </ul>
+            <p>The <strong>Test connection</strong> and <strong>Refresh list</strong> buttons check the endpoint and list the available models.</p>
+            <h3>Master switches</h3>
+            <ul>
+                <li><strong>Enable write actions</strong> (off by default).</li>
+                <li><strong>Enable image input</strong> (off by default).</li>
+                <li><strong>Enable document input</strong> (on by default).</li>
+            </ul>
+            <h3>Model &amp; turn controls</h3>
+            <p>Timeout, max turns, rate limit per minute, max concurrent chats, token budget, compact-at %, context window, and a max-output-tokens cap.</p>
+            <h3>Behaviour toggles</h3>
+            <ul>
+                <li><strong>Disable thinking</strong> (for Qwen3-style models via TabbyAPI).</li>
+                <li><strong>Completion gate</strong> (nudges the assistant to finish a multi-step task; see <a href="#multi-step-tasks">Multi-Step Tasks</a>).</li>
+                <li><strong>Batch confirm</strong> (propose several writes on one card; see <a href="#confirm-before-write">Confirm-Before-Write</a>).</li>
+                <li><strong>Web search</strong> (off / DuckDuckGo / SearXNG / Brave, with the matching endpoint or API key).</li>
+                <li><strong>Show token usage</strong> and <strong>Show tool steps</strong>.</li>
+                <li>The <strong>off-topic refusal guardrail</strong> (on by default) confines the assistant to accounting topics and refuses out-of-scope requests with one sentence; turn it off only if it is causing false refusals.</li>
+            </ul>
+            <h3>Custom system instructions</h3>
+            <p>Optional text appended to the AI&rsquo;s built-in system prompt &mdash; it augments (tone, naming, confirmation preferences), it does not replace the built-in grounding.</p>
+            <h3>View system prompt</h3>
+            <p>Shows the exact prompt sent to the model this turn (built-in grounding + your live chart of accounts + every available action + the current plan + your custom instructions) with a rough token estimate &mdash; for debugging why the AI did something.</p>
+            <h3>SaaS plans</h3>
+            <p>On a KWELIE plan the AI provider, model, and token allowance are configured centrally by KWELIE &mdash; the form is read-only and cannot be changed from the app. Usage is metered per model (Rands per 1M input/output tokens) against the plan&rsquo;s Rands quota; when the credit is exhausted the chat is blocked (or routed to a free fallback provider, if the plan allows it).</p>
+
+            <h2 id="how-it-knows-your-books">How It Knows Your Books</h2>
+            <p>The assistant is grounded in your live chart of accounts (code-sorted, with module-owned accounts flagged non-postable), the account-code anchors, the double-entry / period / VAT rules, the current open period id, the allowed posting dates, and today&rsquo;s date (the server clock &mdash; its only source of &ldquo;now&rdquo;), so it can answer questions like &ldquo;what account do I use for VAT payable?&rdquo; directly from the system prompt without a tool call.</p>
+            <p>Installed modules (Bank, Client, Supplier, &hellip;) self-declare their own actions through the <code>REGISTER_MODULE_ACTIONS</code> hook. The assistant reads those descriptions at runtime &mdash; it is not hardcoded to any module. When a module is installed or removed, the assistant&rsquo;s available actions update automatically on the next conversation turn.</p>
+            <p>The built-in prompt also instructs the AI to ask you for any missing information rather than guessing, and to point you at the exact manual page when a request is outside its tools.</p>
+        </main>
+    </div>
+</body>
+</html>

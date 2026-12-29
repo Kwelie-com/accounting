@@ -1,0 +1,15 @@
+{
+    "title": "Purchase Order Parameters",
+    "fields": [
+        {
+            "type": "select",
+            "name": "po_id",
+            "label": "Select Purchase Order",
+            "optionsEndpoint": "ajax=list_purchase_orders"
+        }
+    ],
+    "buttons": [
+        { "label": "Cancel", "action": "close" },
+        { "label": "Generate PDF", "action": "submit" }
+    ]
+}

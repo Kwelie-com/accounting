@@ -1,0 +1,17 @@
+[
+{ "label": "Supplier Code", "type": "GoodsReceipt_SupplierCode" },
+{ "label": "Supplier Name", "type": "GoodsReceipt_SupplierName" },
+{ "label": "Supplier Email", "type": "GoodsReceipt_SupplierEmail" },
+{ "label": "Supplier Phone", "type": "GoodsReceipt_SupplierPhone" },
+{ "label": "Supplier Info", "type": "GoodsReceipt_SupplierInfo" },
+{ "label": "GR No.", "type": "GoodsReceipt_GRNumber" },
+{ "label": "PO No.", "type": "GoodsReceipt_PONumber" },
+{ "label": "Attn Name", "type": "GoodsReceipt_AttentionName" },
+{ "label": "Attn No.", "type": "GoodsReceipt_AttentionNumber" },
+{ "label": "GR Date", "type": "GoodsReceipt_Date" },
+{ "label": "Received By", "type": "GoodsReceipt_ReceivedBy" },
+{ "label": "Doc Type", "type": "GoodsReceipt_DocType" },
+{ "label": "Items Table", "type": "GoodsReceipt_ItemsTable" },
+{ "label": "Totals Table", "type": "GoodsReceipt_TotalsTable" },
+{ "label": "Note", "type": "GoodsReceipt_Note" }
+]

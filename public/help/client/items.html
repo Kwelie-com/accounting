@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Predefined Items</title>
+<link rel="stylesheet" href="../help_style.css">
+<link rel="stylesheet" href="../help_mock.css?v=2">
+    <script src="../help_theme.js"></script>
+</head>
+<body>
+<div class="manual-container">
+<nav class="side-nav">
+<h3>On This Page</h3>
+<ul>
+<li><a href="#overview">Overview</a></li>
+<li><a href="#using">Using Predefined Items</a></li>
+</ul>
+<p class="nav-link"><a href="index.html">← Client Manual Menu</a></p>
+</nav>
+<main class="content-area">
+<img src="images/kwelie.svg" alt="Logo" class="logo-header">
+<h1>6. Predefined Items</h1>
+
+<h2 id="overview">Overview</h2>
+<p><strong>Navigation:</strong> <code>Clients -> Predefined Items</code></p>
+<p>To save time when creating quotes, invoices, and other documents, you can keep a list of commonly used products or services with their unit prices. The <em>Manage Predefined Items</em> page lets you add and delete these items.</p>
+<p>Use the <strong>Add New Predefined Item</strong> form at the top of the page: enter a <strong>Description</strong> and a <strong>Unit Price</strong>, then click <strong>Add Item</strong>. The description must be unique. Existing items are listed below in the <strong>Existing Predefined Items</strong> table, where you can <strong>Delete</strong> any item (after a confirmation).</p>
+<div class="mock" role="img" aria-label="Manage Predefined Items">
+<div class="mock__bar"><span></span><span></span><span></span><em>kwelie — Manage Predefined Items</em></div>
+<div class="mock__body">
+<div class="mock__side"><i></i><i></i><i class="on"></i><i></i><i></i></div>
+<div class="mock__main">
+<div class="mform">
+<div class="mform__title">Add New Predefined Item</div>
+<div class="mgrid2">
+<div class="mfield"><span class="mlabel">Description</span><div class="minput ph">e.g. Monthly support</div></div>
+<div class="mfield"><span class="mlabel">Unit Price</span><div class="minput ph">2,000.00</div></div>
+</div>
+<div class="mform__actions"><span class="mbtn mbtn--primary">Add Item</span></div>
+</div>
+<div class="mtable">
+<div class="mtable__head"><span>Description</span><span>Unit Price</span><span></span><span></span><span>Action</span></div>
+<div class="mtable__row"><span>Website design</span><span>15,000.00</span><span></span><span></span><span><span class="act"><i class="r"></i></span></span></div>
+<div class="mtable__row"><span>Monthly support</span><span>2,000.00</span><span></span><span></span><span><span class="act"><i class="r"></i></span></span></div>
+<div class="mtable__row"><span>One-time setup</span><span>5,000.00</span><span></span><span></span><span><span class="act"><i class="r"></i></span></span></div>
+</div>
+</div>
+</div>
+</div>
+
+<h2 id="using">Using Predefined Items</h2>
+<p>When you are creating a <a href="requests.html">request</a> or an <a href="invoices.html">invoice</a>, there are two ways to use your predefined items:</p>
+<ul>
+<li><strong>🛒 icon:</strong> next to each item's <strong>Description</strong> box in the line-items table. Clicking it opens a list of your predefined items; clicking one fills in that line's description and unit price automatically.</li>
+<li><strong>Manage Items</strong> button: sits in the <strong>Description</strong> column header of the line-items table. It opens the predefined-items dialog, where you can pick an item, add a new one, or delete one — without leaving the document you are creating.</li>
+</ul>
+<p>Only the description and unit price are filled in; you can still adjust the quantity, VAT rate, or price on the line before saving the document.</p>
+</main>
+</div>
+</body>
+</html>

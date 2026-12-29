@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Chart of Accounts Manual</title>
+    <link rel="stylesheet" href="../help_style.css">
+    <link rel="stylesheet" href="../help_mock.css?v=2">
+    <script src="../help_theme.js"></script>
+</head>
+<body>
+    <div class="manual-container">
+        <nav class="side-nav">
+            <h3>On This Page</h3>
+            <ul>
+                <li><a href="#overview">Overview</a></li>
+                <li><a href="#managing">Managing Accounts</a></li>
+                <li><a href="#bulk">Bulk Operations</a></li>
+            </ul>
+            <p class="nav-link"><a href="index.html">← Main Menu</a></p>
+        </nav>
+        <main class="content-area">
+            <img src="images/kwelie.svg" alt="Logo" class="logo-header">
+            <h1>Chart of Accounts</h1>
+
+            <h2 id="overview">Overview</h2>
+            <p>The Chart of Accounts is the foundational list of all categories where your financial data is stored. Every transaction must be assigned to accounts from this list. It is structured to reflect the fundamental accounting equation: Assets = Liabilities + Equity.</p>
+            <p><strong>Navigation:</strong> <code>Accounting → Accounts</code></p>
+            <div class="mock" role="img" aria-label="Chart of Accounts">
+                <div class="mock__bar"><span></span><span></span><span></span><em>kwelie — Manage Accounts</em></div>
+                <div class="mock__body">
+                    <div class="mock__side"><i></i><i class="on"></i><i></i><i></i><i></i></div>
+                    <div class="mock__main">
+                        <div class="mtoolbar">
+                            <span class="mbtn mbtn--primary">Add New Account</span>
+                            <span class="mbtn">Import Accounts</span>
+                            <span class="mbtn">Export Accounts</span>
+                        </div>
+                        <div class="mtable">
+                            <div class="mtable__head" style="grid-template-columns:0.8fr 1.4fr 1.6fr 1fr 1fr 0.9fr"><span>Code</span><span>Name</span><span>Description</span><span>Account Type</span><span>Parent</span><span></span></div>
+                            <div class="mtable__row" style="grid-template-columns:0.8fr 1.4fr 1.6fr 1fr 1fr 0.9fr"><span>1120</span><span>Accounts Receivable</span><span>Money owed by clients</span><span>Asset</span><span>—</span><span><span class="act"><i class="g"></i><i></i><i class="r"></i></span></span></div>
+                            <div class="mtable__row" style="grid-template-columns:0.8fr 1.4fr 1.6fr 1fr 1fr 0.9fr"><span>1130</span><span>Cash &amp; Bank</span><span>Bank &amp; cash on hand</span><span>Asset</span><span>—</span><span><span class="act"><i class="g"></i><i></i><i class="r"></i></span></span></div>
+                            <div class="mtable__row" style="grid-template-columns:0.8fr 1.4fr 1.6fr 1fr 1fr 0.9fr"><span>4000</span><span>Sales Revenue</span><span>Income from sales</span><span>Revenue</span><span>—</span><span><span class="act"><i class="g"></i><i></i><i class="r"></i></span></span></div>
+                            <div class="mtable__row" style="grid-template-columns:0.8fr 1.4fr 1.6fr 1fr 1fr 0.9fr"><span>5000</span><span>Office Rent</span><span>Monthly rent</span><span>Expense</span><span>5000</span><span><span class="act"><i class="g"></i><i></i><i class="r"></i></span></span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="note">
+                <strong>Parent Accounts:</strong> Accounts are organised in a hierarchy. This allows for detailed reporting, where sub-accounts (like "Inventory") roll up into parent accounts (like "Current Assets"). The list is grouped by account type.
+            </div>
+
+            <h2 id="managing">Managing Accounts</h2>
+            <h3>Adding a New Account</h3>
+            <p>Click the <strong>Add New Account</strong> button to open the form.</p>
+            <div class="mock" role="img" aria-label="Add New Account">
+                <div class="mock__bar"><span></span><span></span><span></span><em>kwelie — Add New Account</em></div>
+                <div class="mock__body">
+                    <div class="mock__side"><i></i><i class="on"></i><i></i><i></i><i></i></div>
+                    <div class="mock__main">
+                        <div class="mform">
+                            <div class="mform__title">Add New Account</div>
+                            <div class="mfield"><span class="mlabel">Code <b>*</b></span><div class="minput ph">e.g. 1140</div></div>
+                            <div class="mfield"><span class="mlabel">Name <b>*</b></span><div class="minput ph">e.g. Office Supplies</div></div>
+                            <div class="mfield"><span class="mlabel">Description</span><div class="mtextarea">Optional notes…</div></div>
+                            <div class="mfield"><span class="mlabel">Account Type <b>*</b></span><div class="mselect">Asset</div></div>
+                            <div class="mfield"><span class="mlabel">Parent <b>*</b></span><div class="mselect">1100 — Current Assets</div></div>
+                            <div class="mform__actions"><span class="mbtn mbtn--primary">Add Account</span><span class="mbtn">Cancel</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <ul>
+                <li><strong>Code:</strong> A unique identifier for the account (e.g., 5310).</li>
+                <li><strong>Name:</strong> A descriptive name (e.g., "Office Rent").</li>
+                <li><strong>Description:</strong> Optional notes about the account.</li>
+                <li><strong>Account Type:</strong> The most important classification (Asset, Liability, Equity, Revenue, or Expense).</li>
+                <li><strong>Parent:</strong> The account under which this new account will be grouped in reports. It must be of the same account type.</li>
+            </ul>
+
+            <h3>Editing an Account</h3>
+            <p>Click <strong>Edit</strong> on an account row to open the edit form. To protect data integrity, only the <strong>Description</strong> can be changed after an account is created — the Code, Name, Account Type, and Parent are locked.</p>
+            <div class="mock" role="img" aria-label="Edit Account">
+                <div class="mock__bar"><span></span><span></span><span></span><em>kwelie — Edit Account</em></div>
+                <div class="mock__body">
+                    <div class="mock__side"><i></i><i class="on"></i><i></i><i></i><i></i></div>
+                    <div class="mock__main">
+                        <div class="mform">
+                            <div class="mform__title">Edit Account — 5000 Office Rent</div>
+                            <div class="mfield"><span class="mlabel">Description</span><div class="mtextarea">Monthly rent for the office…</div></div>
+                            <div class="mform__actions"><span class="mbtn mbtn--primary">Save Changes</span><span class="mbtn">Cancel</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <h3>Deleting an Account</h3>
+            <p>You can only delete an account if it is safe to do so. The system blocks deletion when any of the following is true:</p>
+            <ul>
+                <li>The account is a <strong>system account</strong> (created and maintained by the system).</li>
+                <li>The account has <strong>child accounts</strong> underneath it.</li>
+                <li>The account has <strong>transactions</strong> recorded against it.</li>
+            </ul>
+            <div class="warning">
+                <strong>Important:</strong> These restrictions prevent accidental data loss and ensure your books remain balanced. To remove an account that has activity, you must first reassign or reverse its transactions and remove any child accounts.
+            </div>
+
+            <h2 id="bulk">Bulk Operations</h2>
+            <p>For managing many accounts at once, you can use the import and export functions.</p>
+            <ul>
+                <li><strong>Export Accounts:</strong> Click this to download a CSV file of your entire Chart of Accounts, named <code>accounts_export_YYYY-MM-DD.csv</code>. This is useful for backup, analysis in a spreadsheet program, or as a template for importing.</li>
+                <li><strong>Import Accounts:</strong> Click this to upload a CSV file to add new accounts in bulk. The CSV must have the headers <code>code</code>, <code>name</code>, <code>description</code>, <code>account_type</code>, and <code>parent</code>. Accounts whose codes already exist are skipped, so importing will not overwrite existing accounts.</li>
+            </ul>
+            <div class="mock" role="img" aria-label="Import Accounts">
+                <div class="mock__bar"><span></span><span></span><span></span><em>kwelie — Import Accounts</em></div>
+                <div class="mock__body">
+                    <div class="mock__side"><i></i><i class="on"></i><i></i><i></i><i></i></div>
+                    <div class="mock__main">
+                        <div class="mform">
+                            <div class="mform__title">Import Accounts</div>
+                            <div class="mnote">Upload a CSV with headers: <b>code, name, description, account_type, parent</b>.</div>
+                            <div class="mfile"><b>Choose CSV file</b>No file selected — browse…</div>
+                            <div class="mform__actions"><span class="mbtn mbtn--primary">Import Accounts</span><span class="mbtn">Cancel</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+</body>
+</html>

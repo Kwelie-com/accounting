@@ -1,0 +1,90 @@
+{
+  "properties": {
+    "Line": [
+      { "label": "X1:",        "type": "number",  "id": "line-x1",     "step": "0.01", "field": "x1",       "kind": "float", "displayDefault": 0 },
+      { "label": "Y1:",        "type": "number",  "id": "line-y1",     "step": "0.01", "field": "y1",       "kind": "float", "displayDefault": 0 },
+      { "label": "X2:",        "type": "number",  "id": "line-x2",     "step": "0.01", "field": "x2",       "kind": "float", "displayDefault": 0 },
+      { "label": "Y2:",        "type": "number",  "id": "line-y2",     "step": "0.01", "field": "y2",       "kind": "float", "displayDefault": 0 },
+      { "label": "LineWidth:", "type": "number",  "id": "line-width", "step": "0.01", "field": "lineWidth","kind": "float", "displayDefault": 1 },
+      { "label": "Color:",     "type": "color",   "id": "line-color", "field": "color", "displayDefault": "#000000" },
+      { "label": "Bind:",       "type": "select",  "id": "line-bind",  "field": "bind", "displayDefault": "none", "options": [ { "value": "none", "text": "none" }, { "value": "header", "text": "header" }, { "value": "footer", "text": "footer" }, { "value": "watermark", "text": "watermark" } ] }
+    ],
+    "Rect": [
+      { "label": "X:",         "type": "number",  "id": "rect-x",         "step": "0.01", "field": "x",       "kind": "float", "displayDefault": 0 },
+      { "label": "Y:",         "type": "number",  "id": "rect-y",         "step": "0.01", "field": "y",       "kind": "float", "displayDefault": 0 },
+      { "label": "W:",         "type": "number",  "id": "rect-w",         "step": "0.01", "field": "width",   "kind": "float", "displayDefault": 0 },
+      { "label": "H:",         "type": "number",  "id": "rect-h",         "step": "0.01", "field": "height",  "kind": "float", "displayDefault": 0 },
+      { "label": "Style:",      "type": "select",  "id": "rect-style",     "field": "style",    "displayDefault": "D", "options": [ { "value": "D", "text": "D (draw)" }, { "value": "F", "text": "F (fill)" }, { "value": "DF", "text": "DF (draw+fill)" } ] },
+      { "label": "LineWidth:", "type": "number",  "id": "rect-linewidth", "step": "0.01", "field": "lineWidth","kind": "float", "displayDefault": 0.2 },
+      { "label": "DrawColor:", "type": "color",   "id": "rect-drawcolor", "field": "color", "displayDefault": "#000000" },
+      { "label": "FillColor:", "type": "color",   "id": "rect-fillcolor", "field": "fill.color", "displayDefault": "#ffffff" },
+      { "label": "Bind:",       "type": "select",  "id": "rect-bind",      "field": "bind",    "displayDefault": "none", "options": [ { "value": "none", "text": "none" }, { "value": "header", "text": "header" }, { "value": "footer", "text": "footer" }, { "value": "watermark", "text": "watermark" } ] }
+    ],
+    "Cell": [
+      { "label": "X:",           "type": "number",  "id": "cell-x",         "step": "0.01", "field": "x",        "kind": "float", "displayDefault": 0 },
+      { "label": "Y:",           "type": "number",  "id": "cell-y",         "step": "0.01", "field": "y",        "kind": "float", "displayDefault": 0 },
+      { "label": "W:",           "type": "number",  "id": "cell-w",         "step": "0.01", "field": "width",    "kind": "float", "displayDefault": 40 },
+      { "label": "H:",           "type": "number",  "id": "cell-h",         "step": "0.01", "field": "height",   "kind": "float", "displayDefault": 10 },
+      { "label": "Txt:",         "type": "text",    "id": "cell-txt",       "field": "value", "displayDefault": "" },
+      { "label": "Border sides:", "type": "group", "group": "cell-border-sides", "fields": [
+          { "label": "L", "type": "checkbox", "id": "cell-border-l", "field": "border.left" },
+          { "label": "T", "type": "checkbox", "id": "cell-border-t", "field": "border.top" },
+          { "label": "R", "type": "checkbox", "id": "cell-border-r", "field": "border.right" },
+          { "label": "B", "type": "checkbox", "id": "cell-border-b", "field": "border.bottom" }
+      ] },
+      { "label": "ln:",          "type": "select",  "id": "cell-ln",        "field": "ln",      "displayDefault": "0", "options": [ { "value": "0", "text": "0 (Right)" }, { "value": "1", "text": "1 (Next line)" }, { "value": "2", "text": "2 (Below)" } ] },
+      { "label": "Align:",       "type": "select",  "id": "cell-align",     "field": "align",   "displayDefault": "",  "options": [ { "value": "", "text": "L (Left)" }, { "value": "C", "text": "C (Center)" }, { "value": "R", "text": "R (Right)" } ] },
+      { "label": "Fill:",        "type": "checkbox","id": "cell-fill",     "field": "fill.enabled" },
+      { "label": "Font Family:", "type": "select",  "id": "cell-fontfam",   "field": "fontFamily", "displayDefault": "Helvetica", "options": [ { "value": "Courier", "text": "Courier" }, { "value": "Helvetica", "text": "Helvetica / Arial" }, { "value": "Times", "text": "Times" } ] },
+      { "label": "Font Style:",  "type": "select",  "id": "cell-fontsty",   "field": "fontStyle",  "displayDefault": "",  "options": [ { "value": "", "text": "Regular" }, { "value": "B", "text": "Bold" }, { "value": "I", "text": "Italic" }, { "value": "U", "text": "Underline" } ] },
+      { "label": "FontSz:",      "type": "number",  "id": "cell-fontsz",    "step": "0.5",  "field": "fontSize", "kind": "float", "displayDefault": 12 },
+      { "label": "DrawColor:",  "type": "color",   "id": "cell-drawcolor", "field": "border.color", "displayDefault": "#000000" },
+      { "label": "FillColor:",   "type": "color",   "id": "cell-fillcolor", "field": "fill.color", "displayDefault": "#ffffff" },
+      { "label": "TextColor:",   "type": "color",   "id": "cell-textcolor", "field": "textColor", "displayDefault": "#000000" },
+      { "label": "LineWidth:",   "type": "number",  "id": "cell-linewidth", "step": "0.01", "field": "border.width", "kind": "float", "displayDefault": 0.2 },
+      { "label": "Bind:",        "type": "select",  "id": "cell-bind",      "field": "bind",   "displayDefault": "none", "options": [ { "value": "none", "text": "none" }, { "value": "header", "text": "header" }, { "value": "footer", "text": "footer" }, { "value": "watermark", "text": "watermark" } ] }
+    ],
+    "MultiCell": [
+      { "label": "X:",           "type": "number",  "id": "mc-x",         "step": "0.01", "field": "x",        "kind": "float", "displayDefault": 0 },
+      { "label": "Y:",           "type": "number",  "id": "mc-y",         "step": "0.01", "field": "y",        "kind": "float", "displayDefault": 0 },
+      { "label": "W:",           "type": "number",  "id": "mc-w",         "step": "0.01", "field": "width",    "kind": "float", "displayDefault": 0 },
+      { "label": "H:",           "type": "number",  "id": "mc-h",         "step": "0.01", "field": "height",   "kind": "float", "displayDefault": 0 },
+      { "label": "Txt:",         "type": "text",    "id": "mc-txt",       "field": "value", "displayDefault": "" },
+      { "label": "Border sides:", "type": "group", "group": "mc-border-sides", "fields": [
+          { "label": "L", "type": "checkbox", "id": "mc-border-l", "field": "border.left" },
+          { "label": "T", "type": "checkbox", "id": "mc-border-t", "field": "border.top" },
+          { "label": "R", "type": "checkbox", "id": "mc-border-r", "field": "border.right" },
+          { "label": "B", "type": "checkbox", "id": "mc-border-b", "field": "border.bottom" }
+      ] },
+      { "label": "Align:",       "type": "select",  "id": "mc-align",      "field": "align",   "displayDefault": "",  "options": [ { "value": "", "text": "L" }, { "value": "C", "text": "C" }, { "value": "R", "text": "R" } ] },
+      { "label": "Fill:",        "type": "checkbox","id": "mc-fill",      "field": "fill.enabled" },
+      { "label": "Font Family:", "type": "select",  "id": "mc-fontfam",    "field": "fontFamily", "displayDefault": "Helvetica", "options": [ { "value": "Courier", "text": "Courier" }, { "value": "Helvetica", "text": "Helvetica / Arial" }, { "value": "Times", "text": "Times" } ] },
+      { "label": "Font Style:",  "type": "select",  "id": "mc-fontsty",    "field": "fontStyle",  "displayDefault": "",  "options": [ { "value": "", "text": "Regular" }, { "value": "B", "text": "Bold" }, { "value": "I", "text": "Italic" }, { "value": "U", "text": "Underline" } ] },
+      { "label": "FontSz:",      "type": "number",  "id": "mc-fontsz",    "step": "0.5",  "field": "fontSize", "kind": "float", "displayDefault": 12 },
+      { "label": "DrawColor:",  "type": "color",   "id": "mc-drawcolor", "field": "border.color", "displayDefault": "#000000" },
+      { "label": "FillColor:",   "type": "color",   "id": "mc-fillcolor", "field": "fill.color", "displayDefault": "#ffffff" },
+      { "label": "TextColor:",   "type": "color",   "id": "mc-textcolor", "field": "textColor", "displayDefault": "#000000" },
+      { "label": "LineWidth:",   "type": "number",  "id": "mc-linewidth",  "step": "0.01", "field": "border.width", "kind": "float", "displayDefault": 0.2 },
+      { "label": "Bind:",        "type": "select",  "id": "mc-bind",       "field": "bind",   "displayDefault": "none", "options": [ { "value": "none", "text": "none" }, { "value": "header", "text": "header" }, { "value": "footer", "text": "footer" }, { "value": "watermark", "text": "watermark" } ] }
+    ],
+    "Image": [
+      { "label": "File:", "type": "select", "id": "image-file", "field": "image", "dynamic": "imageList", "displayDefault": "" },
+      { "label": "X:",    "type": "number", "id": "image-x", "step": "0.01", "field": "x",     "kind": "float", "displayDefault": 0 },
+      { "label": "Y:",    "type": "number", "id": "image-y", "step": "0.01", "field": "y",     "kind": "float", "displayDefault": 0 },
+      { "label": "W:",    "type": "number", "id": "image-w", "step": "0.01", "field": "width", "kind": "float", "displayDefault": 0 },
+      { "label": "H:",    "type": "number", "id": "image-h", "step": "0.01", "field": "height","kind": "float", "displayDefault": 0 },
+      { "label": "Type:", "type": "select", "id": "image-type", "field": "imgType", "displayDefault": "", "options": [ { "value": "", "text": "Auto" }, { "value": "JPG", "text": "JPG" }, { "value": "PNG", "text": "PNG" }, { "value": "GIF", "text": "GIF" } ] },
+      { "label": "Bind:", "type": "select", "id": "image-bind", "field": "bind", "displayDefault": "none", "options": [ { "value": "none", "text": "none" }, { "value": "header", "text": "header" }, { "value": "footer", "text": "footer" }, { "value": "watermark", "text": "watermark" } ] }
+    ],
+    "Text": [
+      { "label": "X:",          "type": "number", "id": "text-x",      "step": "0.01", "field": "x",        "kind": "float", "displayDefault": 0 },
+      { "label": "Y:",          "type": "number", "id": "text-y",      "step": "0.01", "field": "y",        "kind": "float", "displayDefault": 0 },
+      { "label": "Text:",       "type": "text",   "id": "text-value", "field": "value",   "displayDefault": "" },
+      { "label": "Font Family:","type": "select", "id": "text-fontfam","field": "fontFamily", "displayDefault": "Helvetica", "options": [ { "value": "Courier", "text": "Courier" }, { "value": "Helvetica", "text": "Helvetica / Arial" }, { "value": "Times", "text": "Times" } ] },
+      { "label": "Font Style:", "type": "select", "id": "text-fontsty","field": "fontStyle",  "displayDefault": "",  "options": [ { "value": "", "text": "Regular" }, { "value": "B", "text": "Bold" }, { "value": "I", "text": "Italic" }, { "value": "U", "text": "Underline" } ] },
+      { "label": "FontSz:",     "type": "number", "id": "text-fontsz", "step": "0.5",  "field": "fontSize", "kind": "float", "displayDefault": 12 },
+      { "label": "Color:",      "type": "color",  "id": "text-color",  "field": "color", "displayDefault": "#000000" },
+      { "label": "Bind:",       "type": "select", "id": "text-bind",   "field": "bind", "displayDefault": "none", "options": [ { "value": "none", "text": "none" }, { "value": "header", "text": "header" }, { "value": "footer", "text": "footer" }, { "value": "watermark", "text": "watermark" } ] }
+    ]
+  }
+}

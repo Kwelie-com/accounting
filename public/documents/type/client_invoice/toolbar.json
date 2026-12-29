@@ -1,0 +1,17 @@
+[
+    { "label": "Client Code", "type": "ClientInvoice_ClientCode" },
+    { "label": "Client Name", "type": "ClientInvoice_ClientName" },
+    { "label": "Client Email", "type": "ClientInvoice_ClientEmail" },
+    { "label": "Client Phone", "type": "ClientInvoice_ClientPhone" },
+    { "label": "Client Info", "type": "ClientInvoice_ClientInfo" },
+    { "label": "Invoice No.", "type": "ClientInvoice_InvoiceNumber" },
+    { "label": "Order No.", "type": "ClientInvoice_OrderNumber" },
+    { "label": "Invoice Date", "type": "ClientInvoice_Date" },
+    { "label": "Due Date", "type": "ClientInvoice_DueDate" },
+    { "label": "Attn Name", "type": "ClientInvoice_AttentionName" },
+    { "label": "Attn No.", "type": "ClientInvoice_AttentionNumber" },
+    { "label": "Doc Type", "type": "ClientInvoice_DocType" },
+    { "label": "Items Table", "type": "ClientInvoice_ItemsTable" },
+    { "label": "Totals Table", "type": "ClientInvoice_TotalsTable" },
+    { "label": "Note", "type": "ClientInvoice_Note" }
+]

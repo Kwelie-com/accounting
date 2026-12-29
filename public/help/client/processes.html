@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Client Processes</title>
+<link rel="stylesheet" href="../help_style.css">
+<link rel="stylesheet" href="../help_mock.css?v=2">
+    <script src="../help_theme.js"></script>
+</head>
+<body>
+<div class="manual-container">
+<nav class="side-nav">
+<h3>On This Page</h3>
+<ul>
+<li><a href="#overview">Overview</a></li>
+<li><a href="#creating">Creating a Process</a></li>
+<li><a href="#workflow">The Process Workflow</a></li>
+<li><a href="#actions">Process Actions</a></li>
+</ul>
+<p class="nav-link"><a href="index.html">← Client Manual Menu</a></p>
+</nav>
+<main class="content-area">
+<img src="images/kwelie.svg" alt="Logo" class="logo-header">
+<h1>3. Client Processes</h1>
+
+<h2 id="overview">Overview</h2>
+<p><strong>Navigation:</strong> <code>Clients -> Client Processes</code></p>
+<p>Process documents track the actual work or delivery for a client after a request has been accepted. The system supports two types:</p>
+<ul>
+<li><strong>Job Card</strong> (numbered <code>JC…</code>): authorises and tracks work to be performed.</li>
+<li><strong>Delivery Note</strong> (numbered <code>DN…</code>): records the delivery of goods to the client.</li>
+</ul>
+<p>Process documents do not create accounting entries on their own — they become financial when converted into an invoice. The <strong>Status</strong> column shows: <strong>Draft</strong>, <strong>Active</strong>, <strong>Converted to Invoice</strong>, <strong>Completed</strong>, or <strong>Cancelled</strong>.</p>
+<div class="mock" role="img" aria-label="Client Processes list">
+<div class="mock__bar"><span></span><span></span><span></span><em>kwelie — Client Processes</em></div>
+<div class="mock__body">
+<div class="mock__side"><i></i><i></i><i class="on"></i><i></i><i></i></div>
+<div class="mock__main">
+<div class="mtoolbar">
+<span class="mbtn mbtn--primary">Add Job Card</span>
+<span class="mbtn">Add Delivery Note</span>
+<span class="mspace"></span>
+<span class="mbtn">Toggle Filters</span>
+</div>
+<div class="mtable">
+<div class="mtable__head"><span>Process Number</span><span>Type</span><span>Client</span><span>Status</span><span>Actions</span></div>
+<div class="mtable__row"><span>JC00001</span><span>Job Card</span><span>Acme Corp (ACME)</span><span><span class="mpill mpill--ok">Active</span></span><span><span class="act"><i class="g"></i><i class="g"></i></span></span></div>
+<div class="mtable__row"><span>DN00002</span><span>Delivery Note</span><span>Globex (GLOBEX)</span><span><span class="mpill mpill--new">Draft</span></span><span><span class="act"><i class="g"></i><i class="r"></i></span></span></div>
+<div class="mtable__row"><span>JC00003</span><span>Job Card</span><span>Initech (INITECH)</span><span><span class="mpill mpill--ok">Converted</span></span><span><span class="act"><i class="g"></i></span></span></div>
+</div>
+</div>
+</div>
+</div>
+<p>The list also shows the <strong>Original Request</strong> (a link back to the request the process was converted from, or "Manual" if the process was created directly) and the <strong>Date</strong>. The column headers are clickable and sort the list.</p>
+
+<h2 id="creating">Creating a Process</h2>
+<p>Click <strong>Add Job Card</strong> or <strong>Add Delivery Note</strong> to create a process directly (without a source request). The form asks for the <strong>Client</strong>, <strong>Attention (Name)</strong> and <strong>Attention (Number)</strong>, <strong>Date</strong>, <strong>Order Number</strong>, <strong>Supplier Number</strong>, and optional <strong>Notes</strong>.</p>
+<div class="mock" role="img" aria-label="Add New Job Card form">
+<div class="mock__bar"><span></span><span></span><span></span><em>kwelie — Add New Job Card</em></div>
+<div class="mock__body">
+<div class="mock__side"><i></i><i></i><i class="on"></i><i></i><i></i></div>
+<div class="mock__main">
+<div class="mform">
+<div class="mform__title">Add New Job Card</div>
+<div class="mfield"><span class="mlabel">Client <b>*</b></span><div class="mselect">Acme Corp (ACME)</div></div>
+<div class="mgrid2">
+<div class="mfield"><span class="mlabel">Attention (Name)</span><div class="minput ph">Acme Corp</div></div>
+<div class="mfield"><span class="mlabel">Attention (Number)</span><div class="minput ph">+27 11 000 0000</div></div>
+</div>
+<div class="mgrid2">
+<div class="mfield"><span class="mlabel">Date <b>*</b></span><div class="minput ph">2026-10-01</div></div>
+<div class="mfield"><span class="mlabel">Order Number</span><div class="minput ph">PO-1042</div></div>
+</div>
+<div class="mgrid2">
+<div class="mfield"><span class="mlabel">Supplier Number</span><div class="minput ph"></div></div>
+<div class="mfield"><span class="mlabel">Notes</span><div class="minput ph">Optional…</div></div>
+</div>
+<div class="mnote warn">Manually created process documents do not include an item list. To include items, please convert a Quote, Estimate, or Pro Forma document instead.</div>
+<div class="mform__actions"><span class="mbtn mbtn--primary">Create Job Card</span><span class="mbtn">Cancel</span></div>
+</div>
+</div>
+</div>
+</div>
+<div class="note">
+<p><strong>Note:</strong> manually created process documents do not include an item list. To include items, convert a Quote, Estimate, or Pro Forma document instead — the request's items are carried over automatically.</p>
+</div>
+
+<h2 id="workflow">The Process Workflow</h2>
+<p>The typical flow is: <strong>Request → Process → Invoice</strong>.</p>
+<ol>
+<li>A <a href="requests.html">request</a> (Quote, Estimate, or Pro Forma) is sent to the client.</li>
+<li>Once accepted, <strong>Convert</strong> the request to a process document. The process is dated today, linked to the original request, and inherits its items.</li>
+<li>When the work is done or the goods delivered, <strong>Convert to Invoice</strong> the process to bill the client.</li>
+</ol>
+<p><strong>Convert to Invoice</strong> behaves differently depending on the source:</p>
+<ul>
+<li>If the process was converted from a <strong>Quote</strong> or <strong>Pro Forma</strong>, the conversion is immediate: an invoice is created dated today with a due date of +30 days, using the original request's items.</li>
+<li>If the process came from an <strong>Estimate</strong> or was created <strong>manually</strong>, the system opens the invoice form pre-filled with the process details, so you can confirm or adjust the items and due date before saving.</li>
+</ul>
+<p>In both cases, today must fall within an open financial period (and an open VAT period if the invoice carries VAT). See <a href="invoices.html">Client Invoices</a>.</p>
+
+<h2 id="actions">Process Actions</h2>
+<p>From the process list, each row offers the following actions:</p>
+<ul>
+<li><strong>Delete:</strong> Remove a Draft or Active process, after a confirmation. If the process was converted from a request, the source request reverts to Draft.</li>
+<li><strong>Convert to Invoice:</strong> available for Draft and Active processes (see the workflow above).</li>
+<li><strong>Print:</strong> Generate a PDF of the process document using a process layout (if more than one layout is configured, you choose which one). The PDF opens in a new tab.</li>
+<li><strong>Documents:</strong> Attach and view supporting files for this process.</li>
+</ul>
+</main>
+</div>
+</body>
+</html>

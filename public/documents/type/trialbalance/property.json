@@ -1,0 +1,222 @@
+{
+  "properties": {
+    "TBTable": [
+      {
+        "label": "X:",
+        "type": "number",
+        "id": "tbtable-x",
+        "step": "0.01"
+      },
+      {
+        "label": "Y:",
+        "type": "number",
+        "id": "tbtable-y",
+        "step": "0.01"
+      },
+      {
+        "label": "W:",
+        "type": "number",
+        "id": "tbtable-w",
+        "step": "0.01"
+      },
+      {
+        "label": "H:",
+        "type": "number",
+        "id": "tbtable-h",
+        "step": "0.01"
+      },
+      {
+        "label": "Table Border Show",
+        "type": "checkbox",
+        "id": "tbtable-bordershow"
+      },
+      {
+        "label": "Table Border Color",
+        "type": "color",
+        "id": "tbtable-bordercolor"
+      },
+      {
+        "label": "Table Border Width",
+        "type": "number",
+        "id": "tbtable-borderwidth",
+        "step": "0.01"
+      },
+
+      { "label": "Header Font Family",
+        "type": "select",
+        "id": "tbtable-headerfontfam",
+        "options": [
+          { "value": "Courier",     "text": "Courier" },
+          { "value": "Helvetica",   "text": "Helvetica / Arial" },
+          { "value": "Times",       "text": "Times" }
+        ]
+      },
+      {
+        "label": "Header Bold",
+        "type": "checkbox",
+        "id": "tbtable-headerBold"
+      },
+      {
+        "label": "Header Italic",
+        "type": "checkbox",
+        "id": "tbtable-headerItalic"
+      },
+      {
+        "label": "Header Underline",
+        "type": "checkbox",
+        "id": "tbtable-headerUnderline"
+      },
+      {
+        "label": "Header Font Size",
+        "type": "number",
+        "id": "tbtable-headerfontsize",
+        "step": "0.5"
+      },
+      {
+        "label": "Header Font Color",
+        "type": "color",
+        "id": "tbtable-headerfontcolor"
+      },
+      {
+        "label": "Header Fill",
+        "type": "checkbox",
+        "id": "tbtable-headerfill"
+      },
+      {
+        "label": "Header Fill Color",
+        "type": "color",
+        "id": "tbtable-headerfillcolor"
+      },
+
+      {
+        "label": "Data Font Family",
+        "type": "select",
+        "id": "tbtable-datafontfam",
+        "options": [
+          { "value": "Courier",     "text": "Courier" },
+          { "value": "Helvetica",   "text": "Helvetica / Arial" },
+          { "value": "Times",       "text": "Times" }
+        ]
+      },
+      {
+        "label": "Data Bold",
+        "type": "checkbox",
+        "id": "tbtable-dataBold"
+      },
+      {
+        "label": "Data Italic",
+        "type": "checkbox",
+        "id": "tbtable-dataItalic"
+      },
+      {
+        "label": "Data Underline",
+        "type": "checkbox",
+        "id": "tbtable-dataUnderline"
+      },
+      {
+        "label": "Data Font Size",
+        "type": "number",
+        "id": "tbtable-datafontsize",
+        "step": "0.5"
+      },
+      {
+        "label": "Data Font color",
+        "type": "color",
+        "id": "tbtable-datafontcolor"
+      },
+      {
+        "label": "Data Fill",
+        "type": "select",
+        "id": "tbtable-datafill",
+        "options": [
+          { "value": "none",   "text": "None" },
+          { "value": "solid",  "text": "Solid Fill" },
+          { "value": "stripe", "text": "Even/Odd Rows" }
+        ]
+      },
+      {
+        "label": "Data Fill color",
+        "type": "color",
+        "id": "tbtable-datafillcolor"
+      },
+      {
+        "label": "Data Secondary Fill color",
+        "type": "color",
+        "id": "tbtable-datafillcolor2"
+      },
+      {
+        "label": "Data hierarchy",
+        "type": "checkbox",
+        "id": "tbtable-datahierarchy"
+      },
+      {
+        "label": "Data multicolor",
+        "type": "checkbox",
+        "id": "tbtable-datamulticolor"
+      },
+
+      {
+        "label": "Data ASSET color",
+        "type": "color",
+        "id": "tbtable-colorasset"
+      },
+      {
+        "label": "Data LIABILITY color",
+        "type": "color",
+        "id": "tbtable-colorliab"
+      },
+      {
+        "label": "Data EQUITY color",
+        "type": "color",
+        "id": "tbtable-colorequity"
+      },
+      {
+        "label": "Data TOTALS color",
+        "type": "color",
+        "id": "tbtable-colortotals"
+      },
+      {
+        "label": "Data REVENUE color",
+        "type": "color",
+        "id": "tbtable-colorrevenue"
+      },
+      {
+        "label": "Data EXPENSE color",
+        "type": "color",
+        "id": "tbtable-colorexpense"
+      },
+
+      {
+        "label": "Hide column Code",
+        "type": "checkbox",
+        "id": "tbtable-hidecode"
+      },
+      {
+        "label": "Hide column Account Type",
+        "type": "checkbox",
+        "id": "tbtable-hideaccttype"
+      },
+      {
+        "label": "Hide no-balance rows",
+        "type": "checkbox",
+        "id": "tbtable-hidenobalance"
+      },
+      {
+        "label": "Compile client/supplier into AR/AP",
+        "type": "checkbox",
+        "id": "tbtable-rolluparap"
+      },
+      {
+        "label": "Show parent accounts",
+        "type": "checkbox",
+        "id": "tbtable-showparents"
+      },
+      {
+        "label": "Columns",
+        "type": "columns",
+        "id": "tbtable-columns-editor"
+      }
+    ]
+  }
+}
+

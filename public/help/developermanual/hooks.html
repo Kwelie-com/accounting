@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Hook System Manual</title>
+    <link rel="stylesheet" href="../help_style.css">
+</head>
+<body>
+    <div class="manual-container">
+        <nav class="side-nav">
+            <h3>On This Page</h3>
+            <ul>
+                <li><a href="#concept">Concept</a></li>
+                <li><a href="#registration">Registering a Hook</a></li>
+                <li><a href="#dispatch-modes">The Two Dispatch Modes</a></li>
+                <li><a href="#context">The $context Array</a></li>
+                <li><a href="#do-action">The do_action() Helper</a></li>
+                <li><a href="#hook-points">Available Hook Points</a></li>
+                <li><a href="#example">Practical Example</a></li>
+                <li><a href="#gotchas">Gotchas</a></li>
+            </ul>
+            <p class="nav-link"><a href="index.html">&larr; Main Menu</a></p>
+        </nav>
+        <main class="content-area">
+            <img src="images/kwelie.svg" alt="Logo" class="logo-header">
+            <h1>Using the Hook System</h1>
+
+            <h2 id="concept">Concept</h2>
+            <p>Hooks are the primary way for modules to interact with the core application
+            without modifying its files. They act as "event listeners" at specific points in the
+            code. When the core reaches a hook point, it asks the <code>HookService</code> to run
+            every module that has registered a file for that point. Each registered file is
+            <code>include</code>d in turn, with a shared <code>$context</code> array in scope, so
+            it can read data, echo HTML, or change the context.</p>
+            <p>The whole system lives in <code>private/core/hooks.php</code> (the
+            <code>HookService</code> class) and is wired up in
+            <code>public/components/auth.php</code>, which builds one service per request from the
+            list of active modules and stores it in the service container:</p>
+            <pre><code>$stmt = $pdo-&gt;query("SELECT path FROM modules WHERE is_active = 1");
+$activeModules = $stmt-&gt;fetchAll(PDO::FETCH_COLUMN);
+$hookService = new HookService($activeModules);
+AppServices::set('hooks', $hookService);</code></pre>
+            <p>Only <strong>active</strong> modules (a row in the <code>modules</code> table with
+            <code>is_active = 1</code>) contribute hooks. Deactivating a module in the Module
+            Manager removes its hooks on the next request.</p>
+            <p>The service is stored in the <strong>service container</strong>,
+            <code>AppServices</code> (<code>private/core/services.php</code>) &mdash; a tiny static
+            registry that maps a name to an object. The core registers the <code>HookService</code>
+            under the name <code>'hooks'</code> at bootstrap, and anything that needs it later
+            (page controllers, other core files, modules) retrieves it with
+            <code>AppServices::get('hooks')</code>:</p>
+            <pre><code>class AppServices {
+    private static $services = [];
+
+    public static function set(string $name, object $service): void {
+        self::$services[$name] = $service;
+    }
+
+    public static function get(string $name): ?object {
+        return self::$services[$name] ?? null;
+    }
+}</code></pre>
+
+            <h2 id="registration">Registering a Hook</h2>
+            <p>Hooks are declared in the module's <code>module.json</code> manifest, under a
+            <code>hooks</code> array. Each entry names the hook point, the file to run (relative to
+            the module folder), and an optional <code>priority</code> (default <code>10</code>).
+            The <code>HookService</code> constructor reads every active module's manifest and
+            registers the hooks, sorting each hook point by priority (lower numbers run first):</p>
+            <pre><code>{
+    "name": "My Module",
+    "version": "1.0",
+    "description": "Adds a button to the transactions table.",
+    "hooks": [
+        {
+            "hook_point": "TRANSACTIONS_ACTIONS_COLUMN",
+            "file": "hooks/transaction_actions.php",
+            "priority": 10
+        }
+    ]
+}</code></pre>
+            <p>The <code>HookService</code> only needs <code>hook_point</code> and <code>file</code>;
+            <code>priority</code> is optional and defaults to <code>10</code>.</p>
+
+            <h2 id="dispatch-modes">The Two Dispatch Modes</h2>
+            <p>The <code>HookService</code> exposes two methods, and they behave differently.
+            Choosing the right one is the most important design decision when writing a hook.</p>
+
+            <h3>dispatch() &mdash; first non-null result wins</h3>
+            <p><code>dispatch($hookName, $context)</code> runs the registered files in priority
+            order and <strong>stops as soon as one returns a non-null value</strong>. That value is
+            returned to the caller. Use it when a single module should "claim" the hook &mdash; for
+            example, rendering an action button (the first module that echoes a button and returns
+            <code>true</code> wins) or vetoing an action (returning <code>false</code>).</p>
+            <pre><code>public function dispatch(string $hookName, array $context = []) {
+    if (isset($this-&gt;hooks[$hookName])) {
+        foreach ($this-&gt;hooks[$hookName] as $hook) {
+            $fullPath = MODULES_PATH . $hook['module_path'] . '/' . $hook['file'];
+            if (file_exists($fullPath)) {
+                try {
+                    $result = include $fullPath;
+                    if ($result !== null) {
+                        return $result; // first non-null result wins
+                    }
+                } catch (Throwable $e) {
+                    error_log("Error in hook '{$hookName}' ...: " . $e-&gt;getMessage());
+                }
+            }
+        }
+    }
+    return null;
+}</code></pre>
+
+            <h3>dispatch_gather() &mdash; every listener runs, all modify the context</h3>
+            <p><code>dispatch_gather($hookName, $initialContext)</code> runs <strong>every</strong>
+            registered file (no early stop) and returns the final, possibly-modified context array.
+            Use it when many modules each contribute a piece of data &mdash; registering dashboard
+            widgets, settings tabs, document entity types, or AI actions. Each hook file appends to
+            a key in <code>$context</code> (e.g. <code>$context['widgets'][] = ...</code>).</p>
+            <pre><code>public function dispatch_gather(string $hookName, array $initialContext = []): array
+{
+    $context = $initialContext;
+    if (isset($this-&gt;hooks[$hookName])) {
+        foreach ($this-&gt;hooks[$hookName] as $hook) {
+            $fullPath = MODULES_PATH . $hook['module_path'] . '/' . $hook['file'];
+            if (file_exists($fullPath)) {
+                try {
+                    include $fullPath; // reads + writes $context
+                } catch (Throwable $e) {
+                    error_log("Error in gather hook '{$hookName}' ...: " . $e-&gt;getMessage());
+                }
+            }
+        }
+    }
+    return $context;
+}</code></pre>
+            <p>In the core, gather hooks are called directly through the service container, e.g.
+            <code>AppServices::get('hooks')-&gt;dispatch_gather('REGISTER_DASHBOARD_WIDGETS',
+            ['widgets' =&gt; []])</code>.</p>
+
+            <h2 id="context">The $context Array</h2>
+            <p>The <code>$context</code> variable is how the core passes data to your hook, and how
+            your hook hands data back. It is a plain associative array whose shape depends on the
+            hook point:</p>
+            <ul>
+                <li><strong>Column hooks</strong> (<code>*_ACTIONS_COLUMN</code>) pass the row being
+                rendered, e.g. <code>$context['transaction']</code>, <code>$context['account']</code>,
+                <code>$context['entry']</code>.</li>
+                <li><strong>Gather hooks</strong> pass a seed array the module appends to, e.g.
+                <code>$context['widgets']</code>, <code>$context['tabs']</code>,
+                <code>$context['actions']</code>, <code>$context['types']</code>.</li>
+                <li><strong>Event hooks</strong> (<code>do_action</code>) pass whatever the core
+                chooses, e.g. <code>['id' =&gt; $transactionId, 'debit' =&gt; ..., 'credit' =&gt; ...]</code>.</li>
+            </ul>
+            <p>Always guard for the data you expect before using it:</p>
+            <pre><code>$transaction = $context['transaction'] ?? null;
+if (!$transaction) {
+    return null; // nothing to render for this row
+}</code></pre>
+
+            <h2 id="do-action">The do_action() Helper</h2>
+            <p>For <code>dispatch()</code>-style hooks the core uses a small global helper,
+            <code>do_action()</code>, defined in <code>components/auth.php</code>. It looks up the
+            <code>HookService</code> in the container and forwards the call &mdash; and, importantly,
+            <strong>returns the dispatch result</strong>, so a hook can veto an action:</p>
+            <pre><code>function do_action(string $hookName, array $context = []) {
+    $hookService = AppServices::get('hooks');
+    return $hookService ? $hookService-&gt;dispatch($hookName, $context) : null;
+}</code></pre>
+            <p>Two real uses in the core:</p>
+            <pre><code>// Fire-and-forget event (private/core/transactions.php)
+do_action('TRANSACTION_CREATED', ['id' =&gt; $transactionId, 'debit' =&gt; $debitAccount, 'credit' =&gt; $creditAccount, 'amount' =&gt; $amount]);
+
+// Veto: returning false from a hook cancels the delete (private/core/accounts.php)
+if (do_action('ACCOUNT_BEFORE_DELETE', ['code' =&gt; $code]) === false) {
+    return; // a module said "no"
+}</code></pre>
+            <p>There is no separate <code>apply_filters()</code> helper. The "filter/aggregate"
+            pattern is done by calling <code>dispatch_gather()</code> directly on the service
+            (as the core does for widgets, settings tabs, and AI actions).</p>
+
+            <h2 id="hook-points">Available Hook Points</h2>
+            <p>These are the hook points the current core actually fires. "Mode" tells you whether
+            to return a value (<code>dispatch</code>) or append to the context
+            (<code>dispatch_gather</code>).</p>
+            <table>
+                <thead>
+                    <tr><th>Hook point</th><th>Mode</th><th>Fired from</th><th>Purpose</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td><code>TRANSACTIONS_ACTIONS_COLUMN</code></td><td>dispatch</td><td><code>public/transactions.php</code></td><td>Extra buttons in the Transactions table rows</td></tr>
+                    <tr><td><code>JOURNAL_ENTRIES_ACTIONS_COLUMN</code></td><td>dispatch</td><td><code>public/journal_entries.php</code></td><td>Extra buttons in the Journal Entries table rows</td></tr>
+                    <tr><td><code>ACCOUNTS_ACTIONS_COLUMN</code></td><td>dispatch</td><td><code>public/accounts.php</code></td><td>Extra buttons in the Accounts table rows</td></tr>
+                    <tr><td><code>ACCOUNTS_PAGE_BUTTONS</code></td><td>dispatch</td><td><code>public/accounts.php</code></td><td>Buttons above the Accounts table</td></tr>
+                    <tr><td><code>USERS_PAGE_ACTIONS_COLUMN</code></td><td>dispatch</td><td><code>public/users.php</code></td><td>Extra buttons in the Users table rows</td></tr>
+                    <tr><td><code>FINANCIAL_PERIODS_ACTIONS_COLUMN</code></td><td>dispatch</td><td><code>public/financial_periods.php</code></td><td>Extra buttons in the Periods table rows</td></tr>
+                    <tr><td><code>VAT_PERIODS_ACTIONS_COLUMN</code></td><td>dispatch</td><td><code>public/vat_periods.php</code></td><td>Extra buttons in the VAT Periods table rows</td></tr>
+                    <tr><td><code>EDIT_ACCOUNT_FORM_BOTTOM</code></td><td>dispatch</td><td><code>public/edit_account.php</code></td><td>Extra fields at the bottom of the edit-account form</td></tr>
+                    <tr><td><code>EDIT_USER_FORM_BOTTOM</code></td><td>dispatch</td><td><code>public/edit_user.php</code></td><td>Extra fields at the bottom of the edit-user form</td></tr>
+                    <tr><td><code>RENDER_IN_HEAD</code></td><td>dispatch</td><td><code>components/header.php</code></td><td>Inject &lt;script&gt;/&lt;link&gt; into the page head</td></tr>
+                    <tr><td><code>RENDER_FOOTER_SCRIPTS</code></td><td>dispatch</td><td><code>components/footer.php</code></td><td>Inject scripts just before &lt;/body&gt;</td></tr>
+                    <tr><td><code>DASHBOARD_TOP</code></td><td>dispatch</td><td><code>public/index.php</code></td><td>Content above the dashboard widget grid</td></tr>
+                    <tr><td><code>REGISTER_DASHBOARD_WIDGETS</code></td><td>gather</td><td><code>public/index.php</code></td><td>Register dashboard widgets (<code>$context['widgets']</code>)</td></tr>
+                    <tr><td><code>REGISTER_SETTINGS_TABS</code></td><td>gather</td><td><code>public/settings.php</code></td><td>Register Settings-hub tabs (<code>$context['tabs']</code>)</td></tr>
+                    <tr><td><code>REGISTER_MODULE_ACTIONS</code></td><td>gather</td><td>AIChat / REST API</td><td>Self-declare AI/REST actions (<code>$context['actions']</code>)</td></tr>
+                    <tr><td><code>DOCUMENT_ENTITY_TYPES</code></td><td>gather</td><td><code>private/core/documents.php</code></td><td>Register document-attachment entity types (<code>$context['types']</code>)</td></tr>
+                    <tr><td><code>BACKUP_INCLUDE_PATHS</code></td><td>gather</td><td><code>private/core/backup.php</code></td><td>Add module folders to the backup archive (<code>$context['paths']</code>)</td></tr>
+                    <tr><td><code>CASH_FLOW_FORECAST_DATA</code></td><td>gather</td><td><code>public/cashflowforecast.php</code></td><td>Contribute rows to the cash-flow forecast</td></tr>
+                    <tr><td><code>ACCOUNT_CREATED</code></td><td>event</td><td><code>private/core/accounts.php</code></td><td>Fired after an account is created</td></tr>
+                    <tr><td><code>ACCOUNT_BEFORE_DELETE</code></td><td>event (veto)</td><td><code>private/core/accounts.php</code></td><td>Return <code>false</code> to block the delete</td></tr>
+                    <tr><td><code>TRANSACTION_CREATED</code></td><td>event</td><td><code>private/core/transactions.php</code></td><td>Fired after a transaction is created</td></tr>
+                    <tr><td><code>USER_CREATED</code> / <code>USER_DELETED</code></td><td>event</td><td><code>private/core/users.php</code></td><td>Fired on user create / delete</td></tr>
+                </tbody>
+            </table>
+            <p>Because the hook points are just string names, the core can add new ones over time.
+            If you need a hook point that does not exist yet, the right place to raise it is the
+            core team &mdash; a module cannot create a new core hook point on its own.</p>
+
+            <h2 id="example">Practical Example: Adding a Button to a Table</h2>
+            <p>Let's add a "Reconcile" button to the actions column of the Transactions table for
+            unallocated bank lines. This is the real hook from the Bank module
+            (<code>MODULES/Bank/hooks/transaction_actions.php</code>).</p>
+            <p><strong>Step 1 &mdash; register it in <code>module.json</code>:</strong></p>
+            <pre><code>{
+    "hooks": [
+        {
+            "hook_point": "TRANSACTIONS_ACTIONS_COLUMN",
+            "file": "hooks/transaction_actions.php",
+            "priority": 10
+        }
+    ]
+}</code></pre>
+            <p><strong>Step 2 &mdash; write the hook file.</strong> The file is <code>include</code>d
+            with <code>$context</code> in scope. It echoes the button and returns a non-null value
+            (<code>true</code>) so <code>dispatch()</code> stops here; it returns <code>null</code>
+            when the row is not one it should act on:</p>
+            <pre><code>&lt;?php
+// $context is in scope. For this hook the core passes the transaction row.
+$transaction = $context['transaction'] ?? null;
+if (!$transaction) {
+    return null;
+}
+
+// Pull a value from the module's own config (folder-rename-safe path).
+$bankModuleConfig = require(MODULES_PATH . 'Bank/config.php');
+$unallocatedAccountCode = $bankModuleConfig['unallocated_account_code'] ?? '1300';
+
+// Only show the button for an unallocated line that is not yet in a journal entry.
+if ($transaction['journal_entry_id'] == 0
+    &amp;&amp; ($transaction['debit_account'] === $unallocatedAccountCode
+        || $transaction['credit_account'] === $unallocatedAccountCode)) {
+    echo '&lt;a href="reconcile_transactions.php?transaction_id='
+        . htmlspecialchars($transaction['id'])
+        . '" class="button"&gt;Reconcile&lt;/a&gt;';
+    return true; // claim the hook so no later module also renders
+}
+
+return null;
+?&gt;</code></pre>
+            <p><strong>Step 3 &mdash; how the core calls it.</strong> In
+            <code>public/transactions.php</code>, inside the row loop:</p>
+            <pre><code>do_action('TRANSACTIONS_ACTIONS_COLUMN', ['transaction' =&gt; $transaction]);</code></pre>
+
+            <h2 id="gotchas">Gotchas</h2>
+            <div class="warning">
+                <p><strong>Hook files are <code>include</code>d, not <code>include_once</code>d.</strong>
+                A gather hook can be run more than once per request, so a hook file must
+                <strong>never define functions or classes</strong> at top level &mdash; a re-declaration
+                on the second run would be a fatal error. Keep the hook file a thin shim: it may
+                <code>require_once</code> its real logic (idempotent) and append to
+                <code>$context</code>, but the functions themselves live in a separate file. See
+                <code>MODULES/Bank/hooks/module_actions.php</code> for the canonical pattern.</p>
+            </div>
+            <ul>
+                <li><strong>Return <code>null</code> to pass the turn.</strong> In a
+                <code>dispatch()</code> hook, returning <code>null</code> (or falling off the end of
+                the file) lets the next module in priority order run. Return a non-null value to
+                claim the hook.</li>
+                <li><strong>Lower priority runs first.</strong> The <code>HookService</code> sorts
+                each hook point with <code>uasort</code> on <code>priority</code>, so
+                <code>priority: 1</code> runs before <code>priority: 10</code>.</li>
+                <li><strong>Escape your output.</strong> Hook files echo straight into the page, so
+                wrap any dynamic value in <code>htmlspecialchars()</code>.</li>
+                <li><strong>Errors are logged, not thrown.</strong> A <code>Throwable</code> inside a
+                hook is caught and sent to <code>error_log()</code>; it will not take down the page,
+                but it also will not show the user anything. Check the log when a hook "does
+                nothing".</li>
+                <li><strong>Use <code>__DIR__</code> / <code>MODULES_PATH</code>, not hardcoded
+                paths.</strong> A module's folder name is its identity; derive paths from
+                <code>__DIR__</code> so a rename does not break the module.</li>
+            </ul>
+        </main>
+    </div>
+</body>
+</html>

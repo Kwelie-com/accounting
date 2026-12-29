@@ -1,0 +1,183 @@
+{
+  "properties": {
+    "ISTable": [
+      {
+        "label": "X:",
+        "type": "number",
+        "id": "istable-x",
+        "step": "0.01"
+      },
+      {
+        "label": "Y:",
+        "type": "number",
+        "id": "istable-y",
+        "step": "0.01"
+      },
+      {
+        "label": "W:",
+        "type": "number",
+        "id": "istable-w",
+        "step": "0.01"
+      },
+      {
+        "label": "H:",
+        "type": "number",
+        "id": "istable-h",
+        "step": "0.01"
+      },
+      {
+        "label": "Table Border Show",
+        "type": "checkbox",
+        "id": "istable-bordershow"
+      },
+      {
+        "label": "Table Border Color",
+        "type": "color",
+        "id": "istable-bordercolor"
+      },
+      {
+        "label": "Table Border Width",
+        "type": "number",
+        "id": "istable-borderwidth",
+        "step": "0.01"
+      },
+      {
+        "label": "Header Font Family",
+        "type": "select",
+        "id": "istable-headerfontfam",
+        "options": [
+          { "value": "Courier",     "text": "Courier" },
+          { "value": "Helvetica",   "text": "Helvetica / Arial" },
+          { "value": "Times",       "text": "Times" }
+        ]
+      },
+      {
+        "label": "Header Bold",
+        "type": "checkbox",
+        "id": "istable-headerBold"
+      },
+      {
+        "label": "Header Italic",
+        "type": "checkbox",
+        "id": "istable-headerItalic"
+      },
+      {
+        "label": "Header Underline",
+        "type": "checkbox",
+        "id": "istable-headerUnderline"
+      },
+      {
+        "label": "Header Font Size",
+        "type": "number",
+        "id": "istable-headerfontsize",
+        "step": "0.5"
+      },
+      {
+        "label": "Header Font Color",
+        "type": "color",
+        "id": "istable-headerfontcolor"
+      },
+      {
+        "label": "Header Fill",
+        "type": "checkbox",
+        "id": "istable-headerfill"
+      },
+      {
+        "label": "Header Fill Color",
+        "type": "color",
+        "id": "istable-headerfillcolor"
+      },
+      {
+        "label": "Data Font Family",
+        "type": "select",
+        "id": "istable-datafontfam",
+        "options": [
+          { "value": "Courier",     "text": "Courier" },
+          { "value": "Helvetica",   "text": "Helvetica / Arial" },
+          { "value": "Times",       "text": "Times" }
+        ]
+      },
+      {
+        "label": "Data Bold",
+        "type": "checkbox",
+        "id": "istable-dataBold"
+      },
+      {
+        "label": "Data Italic",
+        "type": "checkbox",
+        "id": "istable-dataItalic"
+      },
+      {
+        "label": "Data Underline",
+        "type": "checkbox",
+        "id": "istable-dataUnderline"
+      },
+      {
+        "label": "Data Font Size",
+        "type": "number",
+        "id": "istable-datafontsize",
+        "step": "0.5"
+      },
+      {
+        "label": "Data Font Color",
+        "type": "color",
+        "id": "istable-datafontcolor"
+      },
+      {
+        "label": "Data Fill",
+        "type": "select",
+        "id": "istable-datafill",
+        "options": [
+          { "value": "none",   "text": "None" },
+          { "value": "solid",  "text": "Fill" },
+          { "value": "stripe", "text": "Even/Odd" }
+        ]
+      },
+      {
+        "label": "Data Fill Color",
+        "type": "color",
+        "id": "istable-datafillcolor"
+      },
+      {
+        "label": "Data Secondary Fill Color",
+        "type": "color",
+        "id": "istable-datafillcolor2"
+      },
+      {
+        "label": "Data hierarchy",
+        "type": "checkbox",
+        "id": "istable-datahierarchy"
+      },
+      {
+        "label": "Data multicolor",
+        "type": "checkbox",
+        "id": "istable-datamulticolor"
+      },
+      {
+        "label": "Data Revenue color",
+        "type": "color",
+        "id": "istable-colorrevenue"
+      },
+      {
+        "label": "Data Expense color",
+        "type": "color",
+        "id": "istable-colorexpense"
+      },
+      {
+        "label": "Totals color",
+        "type": "color",
+        "id": "istable-colortotals"
+      },
+      {
+        "label": "Hide no-balance rows",
+        "type": "checkbox",
+        "id": "istable-hidenobalance"
+      },
+      {
+        "label": "Columns",
+        "type": "columns",
+        "id": "istable-columns-editor"
+      }
+    ]
+  }
+}

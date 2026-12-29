@@ -1,0 +1,15 @@
+{
+"title": "Goods Receipt Parameters",
+"fields": [
+{
+"type": "select",
+"name": "gr_id",
+"label": "Select Goods Receipt",
+"optionsEndpoint": "ajax=list_goods_receipts"
+}
+],
+"buttons": [
+{ "label": "Cancel", "action": "close" },
+{ "label": "Generate PDF", "action": "submit" }
+]
+}

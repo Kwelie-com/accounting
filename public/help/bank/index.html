@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Bank Module Manual</title>
+    <link rel="stylesheet" href="../help_style.css">
+    <link rel="stylesheet" href="../help_mock.css?v=2">
+    <script src="../help_theme.js"></script>
+</head>
+<body>
+    <div class="manual-container">
+        <nav class="side-nav">
+            <h3>On This Page</h3>
+            <ul>
+                <li><a href="#overview">Overview</a></li>
+                <li><a href="#setup">Setup &amp; Management</a></li>
+                <li><a href="#importing">Importing Statements</a></li>
+                <li><a href="#reconciliation">Reconciliation</a></li>
+                <li><a href="#unreconciling">Un-reconciling</a></li>
+                <li><a href="#reporting">Bank Report</a></li>
+                <li><a href="#widgets">Dashboard Widgets</a></li>
+                <li><a href="#ai-chat">AI Chat</a></li>
+            </ul>
+        </nav>
+        <main class="content-area">
+            <img src="images/kwelie.svg" alt="Logo" class="logo-header">
+            <h1>Bank Module User Manual</h1>
+
+            <h2 id="overview">Overview</h2>
+            <p>The Bank Module streamlines your bank reconciliation process. You add your bank accounts, import electronic bank statements, match (reconcile) each imported line against your ledger accounts, and produce bank statements for review.</p>
+            <p>The typical workflow is:</p>
+            <ol>
+                <li><strong>Add each bank account</strong> (<code>Bank -&gt; Bank Accounts</code>).</li>
+                <li><strong>Import the bank's OFX statement</strong> (<code>Bank -&gt; Import Bank Statements</code>). Every line is posted between the bank account and the <strong>Unallocated Account</strong> (code 1300 by default) &mdash; a suspense bucket, not yet an expense or income.</li>
+                <li><strong>Reconcile each line</strong> (<code>Bank -&gt; Reconcile Transactions</code>), reallocating it to the correct account.</li>
+                <li><strong>Un-reconcile</strong> a line if you made a mistake, returning the amount to the suspense bucket.</li>
+                <li><strong>Review activity</strong> with the Bank Report (<code>Bank -&gt; Bank Statement</code>).</li>
+            </ol>
+            <div class="note">
+                Two accounts drive the module: the <strong>parent</strong> under which bank accounts are created (1130 &mdash; Cash/Bank Account, by default) and the <strong>unallocated/suspense account</strong> where imported lines land before reconciliation (1300 &mdash; Unallocated Account/Temporary Account, by default). Both are configurable in <code>Administrator -&gt; Settings -&gt; Bank</code>.
+            </div>
+
+            <h2 id="setup">Setup &amp; Management</h2>
+            <p><strong>Navigation:</strong> <code>Bank -&gt; Bank Accounts</code> (page title: &ldquo;Manage Bank Accounts&rdquo;)</p>
+            <p>This is the central hub for your bank accounts. Before you can import a statement, you must add the corresponding bank account here. The table lists every bank account with its <strong>Code</strong>, <strong>Name</strong> and <strong>Description</strong>, plus a <strong>Delete</strong> action (for users with the delete permission).</p>
+            <div class="mock" role="img" aria-label="Manage Bank Accounts page">
+                <div class="mock__bar"><span></span><span></span><span></span><em>kwelie &mdash; Manage Bank Accounts</em></div>
+                <div class="mock__body">
+                    <div class="mock__side"><i></i><i></i><i class="on"></i><i></i><i></i></div>
+                    <div class="mock__main">
+                        <div class="mtoolbar">
+                            <span class="mbtn mbtn--primary">Add Bank Account</span>
+                            <span class="mspace"></span>
+                        </div>
+                        <div class="mtable">
+                            <div class="mtable__head"><span>Code</span><span>Name</span><span>Description</span><span>Actions</span><span></span></div>
+                            <div class="mtable__row"><span>1131</span><span>FNB Cheque</span><span>Main operating account</span><span><span class="act"><i class="r"></i></span></span><span></span></div>
+                            <div class="mtable__row"><span>1132</span><span>Standard Bank Savings</span><span>Savings account</span><span><span class="act"><i class="r"></i></span></span><span></span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <ul>
+                <li><strong>Add Bank Account:</strong> The button opens a dialog with a <strong>Code</strong> (required, must be unique), a <strong>Name</strong> (required) and an optional <strong>Description</strong>. The account is created as an Asset under the configured parent account (1130 by default). Bank accounts are add/delete only &mdash; there is no edit screen.</li>
+                <li><strong>Delete:</strong> You can only delete a bank account if it has no transactions associated with it (and a zero balance). Accounts that still have activity are refused with a clear message.</li>
+            </ul>
+            <div class="mdim">
+                <div class="mmodal">
+                    <div class="mmodal__head">Add Bank Account<span class="mmodal__x">&times;</span></div>
+                    <div class="mmodal__body">
+                        <div class="mfield"><span class="mlabel">Code <b>*</b></span><div class="minput ph">e.g. 1131</div></div>
+                        <div class="mfield"><span class="mlabel">Name <b>*</b></span><div class="minput ph">e.g. FNB Cheque</div></div>
+                        <div class="mfield"><span class="mlabel">Description</span><div class="mtextarea">Optional notes about the account&hellip;</div></div>
+                    </div>
+                    <div class="mmodal__foot"><span class="mbtn mbtn--primary">Add Bank Account</span></div>
+                </div>
+            </div>
+            <h3>Module Settings</h3>
+            <p><strong>Navigation:</strong> <code>Administrator -&gt; Settings -&gt; Bank</code></p>
+            <p>The Bank tab in the Settings hub holds the two account codes the module works with:</p>
+            <ul>
+                <li><strong>Parent for Bank Accounts</strong> &mdash; all new bank accounts are created under this parent account.</li>
+                <li><strong>Unallocated/Suspense Account</strong> &mdash; transactions from imports are temporarily posted here before reconciliation.</li>
+            </ul>
+            <p>Changes take effect immediately for new bank accounts and imports; existing accounts are not moved.</p>
+            <div class="mock" role="img" aria-label="Bank settings tab">
+                <div class="mock__bar"><span></span><span></span><span></span><em>kwelie &mdash; Settings &mdash; Bank</em></div>
+                <div class="mock__body">
+                    <div class="mock__side"><i></i><i class="on"></i><i></i><i></i><i></i></div>
+                    <div class="mock__main">
+                        <div class="mform">
+                            <div class="mform__title">Bank</div>
+                            <div class="mgrid2">
+                                <div class="mfield"><span class="mlabel">Parent for Bank Accounts</span><div class="mselect">1130 &mdash; Cash/Bank Account</div></div>
+                                <div class="mfield"><span class="mlabel">Unallocated/Suspense Account</span><div class="mselect">1300 &mdash; Unallocated Account</div></div>
+                            </div>
+                            <div class="mform__actions"><span class="mbtn mbtn--primary">Save settings</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <h2 id="importing">Importing Statements</h2>
+            <p><strong>Navigation:</strong> <code>Bank -&gt; Import Bank Statements</code> (page title: &ldquo;Import Bank Statement (OFX)&rdquo;)</p>
+            <p>This feature imports transactions from an <strong>OFX file</strong> downloaded from your online banking portal.</p>
+            <div class="mock" role="img" aria-label="Import Bank Statement page">
+                <div class="mock__bar"><span></span><span></span><span></span><em>kwelie &mdash; Import Bank Statement (OFX)</em></div>
+                <div class="mock__body">
+                    <div class="mock__side"><i></i><i></i><i class="on"></i><i></i><i></i></div>
+                    <div class="mock__main">
+                        <div class="mform">
+                            <div class="mform__title">Import Bank Statement (OFX)</div>
+                            <div class="mfield"><span class="mlabel">Select Bank Account</span><div class="mselect">FNB Cheque (1131)</div></div>
+                            <div class="mfile"><b>Select OFX File</b>.ofx file from your online banking &mdash; browse&hellip;</div>
+                            <div class="mfield"><span class="mlabel">Select Date Range (optional)</span>
+                                <div class="mgrid2">
+                                    <div class="minput ph">Start date</div>
+                                    <div class="minput ph">End date</div>
+                                </div>
+                            </div>
+                            <div class="mform__actions"><span class="mbtn mbtn--primary">Import Bank Statement</span><span class="mbtn">Back</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <ol>
+                <li><strong>Select Bank Account:</strong> Choose the account the statement belongs to.</li>
+                <li><strong>Select OFX File:</strong> Click &ldquo;Browse&hellip;&rdquo; and choose the <code>.ofx</code> file you downloaded from your online banking portal. Only OFX files are accepted on this page.</li>
+                <li><strong>Select Date Range (optional):</strong> Tick the checkbox and enter a Start and End Date to import only the lines that fall within that range.</li>
+                <li>Click <strong>Import Bank Statement</strong>.</li>
+            </ol>
+            <p>Each imported line becomes a transaction between the bank account and the Unallocated Account &mdash; not yet part of a journal entry. Negative amounts (money out of the account) are debited to the unallocated account; positive amounts (money in) are credited to it.</p>
+            <div class="note">
+                Lines that cannot be imported are <strong>skipped, not fatal</strong>: lines outside the selected date range, lines whose date has no financial period, and lines in a closed financial period. After the import you see a summary (&ldquo;Import completed. X transactions were imported. Y transactions were skipped.&rdquo;) and, where applicable, a <strong>Skipped Transactions Details</strong> table (Date, Amount, Description, Reason). From there you can import another statement, go back to Manage Bank Accounts, or continue to Reconcile Transactions.
+            </div>
+
+            <h2 id="reconciliation">Reconciliation</h2>
+            <p><strong>Navigation:</strong> <code>Bank -&gt; Reconcile Transactions</code></p>
+            <p>This is the most important screen in the module. It lists every imported line that is still sitting in the Unallocated Account (not yet in a journal entry), grouped per bank account under a &ldquo;Name (code)&rdquo; heading. The columns are <strong>Date</strong>, <strong>Description</strong> and <strong>Amount (DR/CR)</strong> &mdash; all three sortable by clicking the column header &mdash; plus <strong>Reallocate To</strong> and <strong>Actions</strong>. A line shows <strong>DR</strong> when money left the bank account and <strong>CR</strong> when money came in.</p>
+            <div class="mock" role="img" aria-label="Reconcile Transactions page">
+                <div class="mock__bar"><span></span><span></span><span></span><em>kwelie &mdash; Reconcile Transactions</em></div>
+                <div class="mock__body">
+                    <div class="mock__side"><i></i><i></i><i class="on"></i><i></i><i></i></div>
+                    <div class="mock__main">
+                        <div class="mform__title">FNB Cheque (1131)</div>
+                        <div class="mtable">
+                            <div class="mtable__head"><span>Date</span><span>Description</span><span>Amount (DR/CR)</span><span>Reallocate To</span><span>Actions</span></div>
+                            <div class="mtable__row"><span>2026-09-02</span><span>Bank fees</span><span>120.00 DR</span><div class="mselect">Select Account</div><span><span class="act"><i class="g"></i><i></i><i class="r"></i></span></span></div>
+                            <div class="mtable__row"><span>2026-09-10</span><span>Client #12 payment</span><span>10,000.00 CR</span><div class="mselect">4000 &mdash; Sales Revenue</div><span><span class="act"><i class="g"></i><i></i><i class="r"></i></span></span></div>
+                            <div class="mtable__row"><span>2026-09-15</span><span>Office Rent</span><span>5,000.00 DR</span><div class="mselect">5100 &mdash; Office Rent</div><span><span class="act"><i class="g"></i><i></i><i class="r"></i></span></span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <h3>Reconciling a Transaction</h3>
+            <ol>
+                <li>In the <strong>Reallocate To</strong> column, select the correct account from the full account tree (accounts owned by other modules are listed but disabled).</li>
+                <li>If the selected account is an <strong>Expense</strong> or <strong>Revenue</strong> account, an <strong>Apply VAT</strong> checkbox and a <strong>VAT Rate</strong> select appear. With VAT, the line is posted as two lines: the full amount to the chosen account, plus the VAT portion to VAT receivable (expense) or VAT payable (revenue). An open VAT period covering the line's date is required.</li>
+                <li>Optionally attach a <strong>Receipt / supporting document</strong> (PDF, JPEG or PNG): either <em>Upload new</em> or pick an existing unassigned document from the Document Inbox via <em>Browse Inbox&hellip;</em>. On a successful reconcile it is attached to the new journal entry.</li>
+                <li>Click the <strong>Reconcile</strong> button.</li>
+            </ol>
+            <p>When you reconcile, the system creates a new journal entry (tagged to the Bank module), re-posts the line between the bank account and the account you chose, and removes the original unallocated line. The reconciled line then appears on the Journal Entries list.</p>
+            <h3>Splitting a Transaction</h3>
+            <p>If a single bank line covers more than one thing (e.g. a purchase that includes both office supplies and inventory), use the <strong>Split</strong> button. A &ldquo;Split Transaction&rdquo; dialog asks for the <strong>Amount for First Transaction</strong>: the original line is reduced to that amount (its description gets a &ldquo;_1&rdquo; suffix) and a second line is created for the remainder (&ldquo;_2&rdquo;), keeping the same accounts, date and period. Reconcile each part individually afterwards.</p>
+            <div class="mdim">
+                <div class="mmodal">
+                    <div class="mmodal__head">Split Transaction<span class="mmodal__x">&times;</span></div>
+                    <div class="mmodal__body">
+                        <div class="mfield"><span class="mlabel">Amount for First Transaction</span><div class="minput ph">Max 1,200.00</div></div>
+                    </div>
+                    <div class="mmodal__foot"><span class="mbtn mbtn--primary">OK</span><span class="mbtn">Cancel</span></div>
+                </div>
+            </div>
+            <h3>Deleting an Unreconciled Transaction</h3>
+            <p>The <strong>Delete</strong> button removes an unreconciled line that should not have been imported (after a confirmation). It cannot be used on lines that have already been reconciled &mdash; use Un-reconciling for those.</p>
+            <div class="note">
+                Unreconciled bank lines also appear in the core <strong>Transactions</strong> list with a <strong>Reconcile</strong> action button that jumps to this page with the matching row highlighted. When there is nothing left to reconcile, the page shows &ldquo;No transactions to reconcile.&rdquo;
+            </div>
+
+            <h2 id="unreconciling">Un-reconciling</h2>
+            <p><strong>Navigation:</strong> there is no menu item &mdash; you reach this page (title: &ldquo;Unreconcile Transactions&rdquo;) from the <strong>Un-reconcile</strong> action button on a Bank journal entry in the <strong>Journal Entries</strong> list.</p>
+            <p>The page shows the journal entry's lines (Date, Description, Debit Account, Credit Account, Amount), a <strong>View Documents</strong> button (any receipts attached at reconcile time), and a warning: <em>&ldquo;This cannot be undone. Are you sure?&rdquo;</em></p>
+            <div class="mock" role="img" aria-label="Unreconcile Transactions page">
+                <div class="mock__bar"><span></span><span></span><span></span><em>kwelie &mdash; Unreconcile Transactions</em></div>
+                <div class="mock__body">
+                    <div class="mock__side"><i></i><i></i><i class="on"></i><i></i><i></i></div>
+                    <div class="mock__main">
+                        <div class="mnote warn">You are about to un-reconcile Journal Entry #42. This cannot be undone.</div>
+                        <div class="mtable">
+                            <div class="mtable__head"><span>Date</span><span>Description</span><span>Debit Account</span><span>Credit Account</span><span>Amount</span></div>
+                            <div class="mtable__row"><span>2026-09-15</span><span>Office Rent</span><span>5100</span><span>1131</span><span>5,000.00</span></div>
+                        </div>
+                        <div class="mtoolbar">
+                            <span class="mbtn mbtn--danger">Un-Reconcile Journal Entry</span>
+                            <span class="mbtn">Cancel</span>
+                            <span class="mspace"></span>
+                            <span class="mbtn">View Documents</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <p>Clicking <strong>Un-Reconcile Journal Entry</strong> removes all of the entry's lines and the journal entry itself, then creates a new unallocated transaction that returns the amount to the suspense bucket &mdash; a single line, or the net + VAT lines combined into one &mdash; with the VAT rate cleared. The line reappears on the Reconcile Transactions page, ready to be categorised again. Journal entries with one or two lines are supported.</p>
+
+            <h2 id="reporting">Bank Report</h2>
+            <p><strong>Navigation:</strong> <code>Bank -&gt; Bank Statement</code> (page title: &ldquo;Bank Report&rdquo;)</p>
+            <p>This tool generates a statement of all transactions for a specific bank account within a given date range or financial period, similar to what you would see from your bank. It is useful for reviewing activity and verifying balances.</p>
+            <div class="mock" role="img" aria-label="Bank Report page">
+                <div class="mock__bar"><span></span><span></span><span></span><em>kwelie &mdash; Bank Report</em></div>
+                <div class="mock__body">
+                    <div class="mock__side"><i></i><i></i><i class="on"></i><i></i><i></i></div>
+                    <div class="mock__main">
+                        <div class="mform">
+                            <div class="mform__title">Select Bank Account and Period</div>
+                            <div class="mfield"><span class="mlabel">Bank Account</span><div class="mselect">FNB Cheque (1131)</div></div>
+                            <div class="mfield"><span class="mlabel">Financial Period (optional)</span><div class="mselect">&mdash; Custom Date Range &mdash;</div></div>
+                            <div class="mgrid2">
+                                <div class="mfield"><span class="mlabel">Start Date</span><div class="minput ph">2026-09-01</div></div>
+                                <div class="mfield"><span class="mlabel">End Date</span><div class="minput ph">2026-09-30</div></div>
+                            </div>
+                            <div class="mform__actions"><span class="mbtn mbtn--primary">Generate Bank Report</span><span class="mbtn mbtn--gold">Generate PDF</span></div>
+                        </div>
+                        <div class="mtable">
+                            <div class="mtable__head"><span>Date</span><span>Debit Account</span><span>Credit Account</span><span>Amount</span><span>Description</span></div>
+                            <div class="mtable__row"><span>2026-09-02</span><span>Unallocated</span><span>FNB Cheque</span><span>120.00</span><span>Bank fees</span></div>
+                            <div class="mtable__row"><span>2026-09-10</span><span>FNB Cheque</span><span>Sales Revenue</span><span>10,000.00</span><span>Client #12 payment</span></div>
+                            <div class="mtable__row"><span>2026-09-15</span><span>Office Rent</span><span>FNB Cheque</span><span>5,000.00</span><span>Rent &mdash; September</span></div>
+                        </div>
+                        <div class="mreport">
+                            <div class="mreport__title">Totals for Selected Range</div>
+                            <div class="mreport__row"><span>Total Debit (IN)</span><span>10,000.00</span></div>
+                            <div class="mreport__row"><span>Total Credit (OUT)</span><span>5,120.00</span></div>
+                            <div class="mreport__row total"><span>Net Change (IN - OUT)</span><span>4,880.00</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <ul>
+                <li><strong>Bank Account</strong> (required) and either a <strong>Financial Period</strong> or a custom <strong>Start/End date range</strong> (the custom range is ignored if a period is selected).</li>
+                <li><strong>Generate Bank Report</strong> lists every transaction touching the account in the range (Date, Debit Account, Credit Account, Amount, Description) under &ldquo;Bank Transactions for [code]&rdquo;, followed by <strong>Totals for Selected Range</strong>: Total Debit (IN), Total Credit (OUT) and Net Change (IN - OUT).</li>
+                <li><strong>Generate PDF</strong> renders the statement using a saved &ldquo;Bank Statements&rdquo; layout from the Document Editor (a default layout ships with the module). If several layouts exist, a &ldquo;Select a Bank Statement Layout&rdquo; dialog appears; if none exist, you are pointed to the Document Editor to create one. The PDF opens in a new tab.</li>
+            </ul>
+
+            <h2 id="widgets">Dashboard Widgets</h2>
+            <p>The module adds four widgets to the dashboard's <strong>Add Widget</strong> dialog:</p>
+            <ul>
+                <li><strong>Unreconciled Items</strong> &mdash; the most recent unreconciled transactions waiting to be reconciled, with a button to open the Reconcile Transactions page.</li>
+                <li><strong>Bank Account Balances</strong> &mdash; a list of all bank accounts and their current balances.</li>
+                <li><strong>Bank Cash Flow (6 Months)</strong> &mdash; monthly money in vs money out across all bank accounts for the last six months.</li>
+                <li><strong>Bank Reconciliation Progress</strong> &mdash; how many bank lines are reconciled vs still waiting, with a progress bar.</li>
+            </ul>
+
+            <h2 id="ai-chat">AI Chat integration</h2>
+            <p>When the <strong>AI Chat</strong> module is installed and writes are enabled in its Settings, the assistant can do everything in this module &mdash; including importing a statement. Specifically it can:</p>
+            <ul>
+                <li><strong>List bank accounts</strong> (with balances), and <strong>count / list unreconciled lines</strong> (filterable by amount, date and description) &mdash; to match a receipt it has read to the right bank line before reconciling.</li>
+                <li><strong>Add a bank account</strong> &mdash; give it a unique code and name and it is created under the bank-account parent, just like the manual dialog.</li>
+                <li><strong>Delete a bank account</strong> &mdash; refused with a clear message if the account still has transactions (the same guard as the manual screen).</li>
+                <li><strong>Reconcile a transaction</strong> &mdash; reallocate an unallocated transaction to the correct expense or revenue account, with or without VAT, mirroring the Reconciliation screen.</li>
+                <li><strong>Split a transaction</strong> &mdash; break one transaction into two (the original keeps the accounts/date/period and a second line is created for the remainder).</li>
+                <li><strong>Un-reconcile a journal entry</strong> &mdash; reverse a reconciliation, deleting the journal entry and returning the amount to the unallocated bucket (supports the 1- and 2-line cases the page handles).</li>
+                <li><strong>Delete an unreconciled transaction</strong> &mdash; remove a transaction still sitting in the unallocated bucket.</li>
+                <li><strong>Generate a bank statement</strong> &mdash; list every movement on a bank account for a date range or financial period, with an inline table showing the totals. The <em>downloadable PDF</em> is not produced by the assistant &mdash; for that, use <code>Bank -&gt; Bank Statement</code> above, which the assistant will point you to.</li>
+                <li><strong>Import a bank statement</strong> &mdash; AI-only (there is no user-facing page for it): the assistant reads a statement from any source (a PDF/CSV/OFX of another bank or accounting system, a screenshot, or typed lines) and posts the extracted lines to the unreconciled queue, exactly like the OFX import.</li>
+            </ul>
+            <p>Every write is shown as a confirmation card that re-checks the matching Bank role before anything is posted, and the assistant refuses cleanly if a target no longer exists or a transaction's financial period is closed.</p>
+        </main>
+    </div>
+</body>
+</html>

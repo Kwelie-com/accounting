@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>User Management Manual</title>
+    <link rel="stylesheet" href="../help_style.css">
+    <link rel="stylesheet" href="../help_mock.css?v=2">
+    <script src="../help_theme.js"></script>
+</head>
+<body>
+    <div class="manual-container">
+        <nav class="side-nav">
+            <h3>On This Page</h3>
+            <ul>
+                <li><a href="#managing-users">Managing Users</a></li>
+                <li><a href="#managing-roles">Managing Roles</a></li>
+            </ul>
+            <p class="nav-link"><a href="index.html">← Main Menu</a></p>
+        </nav>
+        <main class="content-area">
+            <img src="images/kwelie.svg" alt="Logo" class="logo-header">
+            <h1>User Management</h1>
+            <p>This section covers the management of users and their permissions.</p>
+
+            <h2 id="managing-users">Managing Users</h2>
+            <p><strong>Navigation:</strong> <code>Administrator → Users</code></p>
+            <p>This screen lists all users of the system. From here, an administrator can add, authorise, edit, reset passwords for, and delete users.</p>
+            <div class="mock" role="img" aria-label="Manage Users">
+                <div class="mock__bar"><span></span><span></span><span></span><em>kwelie — Manage Users</em></div>
+                <div class="mock__body">
+                    <div class="mock__side"><i></i><i></i><i></i><i></i><i class="on"></i></div>
+                    <div class="mock__main">
+                        <div class="mtoolbar">
+                            <span class="mbtn mbtn--primary">Add User</span>
+                            <span class="mbtn">Manage Roles</span>
+                        </div>
+                        <div class="mtable">
+                            <div class="mtable__head" style="grid-template-columns:1fr 1.4fr 1fr 1.2fr 1.6fr"><span>Username</span><span>Email</span><span>Authorized</span><span>Roles</span><span></span></div>
+                            <div class="mtable__row" style="grid-template-columns:1fr 1.4fr 1fr 1.2fr 1.6fr"><span>admin</span><span>admin@kwelie.com</span><span><span class="mpill mpill--ok">Authorized</span></span><span>Admin</span><span><span class="act"><i class="g"></i><i></i><i class="r"></i><i></i></span></span></div>
+                            <div class="mtable__row" style="grid-template-columns:1fr 1.4fr 1fr 1.2fr 1.6fr"><span>john</span><span>john@kwelie.com</span><span><span class="mpill mpill--ok">Authorized</span></span><span>Bookkeeper</span><span><span class="act"><i class="g"></i><i></i><i class="r"></i><i></i></span></span></div>
+                            <div class="mtable__row" style="grid-template-columns:1fr 1.4fr 1fr 1.2fr 1.6fr"><span>sam</span><span>sam@kwelie.com</span><span><span class="mpill mpill--off">Not authorized</span></span><span>Viewer</span><span><span class="act"><i class="g"></i><i></i><i class="r"></i><i></i></span></span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <p>Click <strong>Add User</strong> to create a new user.</p>
+            <div class="mock" role="img" aria-label="Add User">
+                <div class="mock__bar"><span></span><span></span><span></span><em>kwelie — Add User</em></div>
+                <div class="mock__body">
+                    <div class="mock__side"><i></i><i></i><i></i><i></i><i class="on"></i></div>
+                    <div class="mock__main">
+                        <div class="mdim">
+                            <div class="mmodal">
+                                <div class="mmodal__head">Add User<span class="mmodal__x">&times;</span></div>
+                                <div class="mmodal__body">
+                                    <div class="mfield"><span class="mlabel">Username <b>*</b></span><div class="minput ph">e.g. jsmith</div></div>
+                                    <div class="mfield"><span class="mlabel">Email <b>*</b></span><div class="minput ph">e.g. jsmith@kwelie.com</div></div>
+                                    <div class="mfield"><span class="mlabel">Authorize User</span><div class="minput">☐&nbsp;&nbsp;Allow this user to log in</div></div>
+                                    <div class="mfield"><span class="mlabel">Roles</span><div class="mselect">Bookkeeper</div></div>
+                                </div>
+                                <div class="mmodal__foot"><span class="mbtn mbtn--primary">Add User</span><span class="mbtn">Cancel</span></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="note">
+                <strong>Note:</strong> When a user is created, the system generates a one-time password and displays it once. Share it securely with the user — they will be prompted to change it at first login.
+            </div>
+            <p>The available actions for each user are:</p>
+            <ul>
+                <li><strong>Authorize:</strong> Toggle whether the user is allowed to log in. Newly created users must be authorised before they can sign in.</li>
+                <li><strong>Edit:</strong> Change a user's email address and assign or un-assign roles. The username is fixed after creation.</li>
+                <li><strong>Reset Password:</strong> Generate a new temporary password for a user who has been locked out.</li>
+                <li><strong>Delete:</strong> Remove a user account. You cannot delete your own account.</li>
+            </ul>
+
+            <h2 id="managing-roles">Managing Roles</h2>
+            <p><strong>Navigation:</strong> <code>Administrator → Users → Manage Roles</code></p>
+            <p>Roles control what a user is allowed to do. You can create custom roles and assign them to users. The system comes with a set of default roles for granular control over every feature.</p>
+            <div class="mock" role="img" aria-label="Manage Roles">
+                <div class="mock__bar"><span></span><span></span><span></span><em>kwelie — Manage Roles</em></div>
+                <div class="mock__body">
+                    <div class="mock__side"><i></i><i></i><i></i><i></i><i class="on"></i></div>
+                    <div class="mock__main">
+                        <div class="mtoolbar"><span class="mbtn mbtn--primary">Add Role</span></div>
+                        <div class="mtable">
+                            <div class="mtable__head" style="grid-template-columns:2fr 1fr"><span>Role Name</span><span></span></div>
+                            <div class="mtable__row" style="grid-template-columns:2fr 1fr"><span>Admin</span><span><span class="act"><i title="System role — cannot be deleted"></i></span></span></div>
+                            <div class="mtable__row" style="grid-template-columns:2fr 1fr"><span>Bookkeeper</span><span><span class="act"><i class="r"></i></span></span></div>
+                            <div class="mtable__row" style="grid-template-columns:2fr 1fr"><span>Viewer</span><span><span class="act"><i class="r"></i></span></span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <p>Click <strong>Add Role</strong> to create a new role.</p>
+            <div class="mock" role="img" aria-label="Add Role">
+                <div class="mock__bar"><span></span><span></span><span></span><em>kwelie — Add Role</em></div>
+                <div class="mock__body">
+                    <div class="mock__side"><i></i><i></i><i></i><i></i><i class="on"></i></div>
+                    <div class="mock__main">
+                        <div class="mdim">
+                            <div class="mmodal">
+                                <div class="mmodal__head">Add Role<span class="mmodal__x">&times;</span></div>
+                                <div class="mmodal__body">
+                                    <div class="mfield"><span class="mlabel">Role Name <b>*</b></span><div class="minput ph">e.g. Auditor</div></div>
+                                </div>
+                                <div class="mmodal__foot"><span class="mbtn mbtn--primary">Add Role</span><span class="mbtn">Cancel</span></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="note">
+                <strong>Note:</strong> System roles (such as Admin) cannot be deleted. Custom roles can be removed once they are no longer assigned to any user.
+            </div>
+        </main>
+    </div>
+</body>
+</html>

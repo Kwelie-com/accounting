@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Modules &amp; Updates Manual</title>
+    <link rel="stylesheet" href="../help_style.css">
+    <link rel="stylesheet" href="../help_mock.css?v=2">
+    <script src="../help_theme.js"></script>
+</head>
+<body>
+    <div class="manual-container">
+        <nav class="side-nav">
+            <h3>On This Page</h3>
+            <ul>
+                <li><a href="#module-manager">Module Manager</a></li>
+                <li><a href="#update-manager">Update Manager</a></li>
+            </ul>
+            <p class="nav-link"><a href="index.html">← Main Menu</a></p>
+        </nav>
+        <main class="content-area">
+            <img src="images/kwelie.svg" alt="Logo" class="logo-header">
+            <h1>Module &amp; Update Management</h1>
+            <p>This section covers how to extend and maintain your application.</p>
+
+            <h2 id="module-manager">Module Manager</h2>
+            <p><strong>Navigation:</strong> <code>Administrator → Module Manager</code></p>
+            <p>Modules are optional add-ons that provide significant new features. The Module Manager has three tabs: <strong>Module Store</strong> (browse available modules), <strong>Module Install</strong> (install from a file), and <strong>Module Setup</strong> (manage installed modules — the default tab).</p>
+            <div class="mock" role="img" aria-label="Module Manager — Setup">
+                <div class="mock__bar"><span></span><span></span><span></span><em>kwelie — Module Manager</em></div>
+                <div class="mock__body">
+                    <div class="mock__side"><i></i><i></i><i></i><i></i><i class="on"></i></div>
+                    <div class="mock__main">
+                        <div class="mtabs"><i>Module Store</i><i>Module Install</i><i class="on">Module Setup</i></div>
+                        <div class="mtable">
+                            <div class="mtable__head" style="grid-template-columns:1.2fr 0.8fr 1.6fr 1fr 1.6fr"><span>Module Name</span><span>Version</span><span>Description</span><span>Status</span><span></span></div>
+                            <div class="mtable__row" style="grid-template-columns:1.2fr 0.8fr 1.6fr 1fr 1.6fr"><span>Bank</span><span>v1.12</span><span>Bank reconciliation &amp; statement import</span><span><span class="mpill mpill--ok">Activated</span></span><span><span class="act"><i class="r"></i><i title="Remove"></i></span></span></div>
+                            <div class="mtable__row" style="grid-template-columns:1.2fr 0.8fr 1.6fr 1fr 1.6fr"><span>Client</span><span>v1.7</span><span>Client invoicing &amp; statements</span><span><span class="mpill mpill--ok">Activated</span></span><span><span class="act"><i class="r"></i><i title="Remove"></i></span></span></div>
+                            <div class="mtable__row" style="grid-template-columns:1.2fr 0.8fr 1.6fr 1fr 1.6fr"><span>Supplier</span><span>v1.0</span><span>AP &amp; procurement</span><span><span class="mpill mpill--off">Deactivated</span></span><span><span class="act"><i class="g"></i><i class="r"></i><i title="Remove"></i></span></span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <p>From the <strong>Module Setup</strong> tab you can <strong>Activate</strong>, <strong>Deactivate</strong>, or <strong>Remove</strong> an installed module. Removing a module requires you to type the module's path to confirm, as a safeguard against accidental deletion.</p>
+            <div class="mock" role="img" aria-label="Module Manager — Store">
+                <div class="mock__bar"><span></span><span></span><span></span><em>kwelie — Module Manager</em></div>
+                <div class="mock__body">
+                    <div class="mock__side"><i></i><i></i><i></i><i></i><i class="on"></i></div>
+                    <div class="mock__main">
+                        <div class="mtabs"><i class="on">Module Store</i><i>Module Install</i><i>Module Setup</i></div>
+                        <div class="mtable">
+                            <div class="mtable__head" style="grid-template-columns:1.2fr 0.8fr 1.6fr 1fr 1fr"><span>Module Name</span><span>Version</span><span>Description</span><span>Status</span><span></span></div>
+                            <div class="mtable__row" style="grid-template-columns:1.2fr 0.8fr 1.6fr 1fr 1fr"><span>AIChat</span><span>v1.35</span><span>AI assistant</span><span><span class="mpill mpill--new">Available</span></span><span><span class="act"><i class="g" title="Install"></i></span></span></div>
+                            <div class="mtable__row" style="grid-template-columns:1.2fr 0.8fr 1.6fr 1fr 1fr"><span>Bank</span><span>v1.12</span><span>Bank reconciliation</span><span><span class="mpill mpill--ok">Activated</span></span><span><span class="act"><i title="Installed"></i></span></span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="mock" role="img" aria-label="Module Manager — Install">
+                <div class="mock__bar"><span></span><span></span><span></span><em>kwelie — Module Manager</em></div>
+                <div class="mock__body">
+                    <div class="mock__side"><i></i><i></i><i></i><i></i><i class="on"></i></div>
+                    <div class="mock__main">
+                        <div class="mtabs"><i>Module Store</i><i class="on">Module Install</i><i>Module Setup</i></div>
+                        <div class="mform">
+                            <div class="mfile"><b>Choose .dmod file</b>No file selected — browse…</div>
+                            <div class="mform__actions"><span class="mbtn mbtn--primary">Install Module</span><span class="mbtn">Browse for Official Modules</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <h3>Module Installation Workflow</h3>
+            <ol>
+                <li><strong>Install:</strong> On the <strong>Module Install</strong> tab, select a module file (<code>.dmod</code>) from your computer, then click <strong>Install Module</strong>. You can also click <strong>Browse for Official Modules</strong> to fetch the list of official modules.</li>
+                <li><strong>Activate:</strong> Once installed, the module appears in the <strong>Module Setup</strong> tab. Click <strong>Activate</strong> to run its setup script.</li>
+                <li>Some modules will present a configuration dialog before activation. Make your selections and confirm.</li>
+                <li>Once activated, new menu items may appear, and the module status updates to <strong>Activated</strong>.</li>
+                <li><strong>Deactivate:</strong> To turn off a module, click <strong>Deactivate</strong>. Your data is kept and the module can be re-activated anytime.</li>
+                <li><strong>Remove:</strong> Completely delete the module's files from the server. This can only be done after a module is deactivated, and requires typing the module path to confirm.</li>
+            </ol>
+
+            <h2 id="update-manager">Update Manager</h2>
+            <p><strong>Navigation:</strong> <code>Administrator → Update Manager</code></p>
+            <p>This tool allows you to keep your KWELIE software up-to-date. It shows the <strong>System Status</strong> (Current Version and Update Status) and lets you check for and install updates.</p>
+            <div class="mock" role="img" aria-label="Update Manager">
+                <div class="mock__bar"><span></span><span></span><span></span><em>kwelie — Update Manager</em></div>
+                <div class="mock__body">
+                    <div class="mock__side"><i></i><i></i><i></i><i></i><i class="on"></i></div>
+                    <div class="mock__main">
+                        <div class="mstat">
+                            <div><small>Current Version</small><strong>v1.0.1</strong></div>
+                            <div><small>Update Status</small><strong>Update available</strong></div>
+                        </div>
+                        <div class="mtoolbar"><span class="mbtn mbtn--primary">Check for Updates</span><span class="mbtn">Install Update</span></div>
+                        <div class="mtable">
+                            <div class="mtable__head" style="grid-template-columns:1.2fr 0.8fr 0.8fr 1.6fr 1fr"><span>Module Name</span><span>Current</span><span>Available</span><span>Summary</span><span></span></div>
+                            <div class="mtable__row" style="grid-template-columns:1.2fr 0.8fr 0.8fr 1.6fr 1fr"><span>KWELIE Core</span><span>v1.0.1</span><span>v1.0.2</span><span>Bug fixes &amp; improvements</span><span><span class="act"><i class="g" title="Download Page"></i></span></span></div>
+                            <div class="mtable__row" style="grid-template-columns:1.2fr 0.8fr 0.8fr 1.6fr 1fr"><span>Bank</span><span>v1.12</span><span>v1.12</span><span>Up to date</span><span><span class="act"><i title="Latest"></i></span></span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <p>Clicking <strong>Check for Updates</strong> securely contacts the KWELIE update server. If a new version is available, the screen displays the release notes and an <strong>Install Update</strong> button. Clicking <strong>Install Update</strong> automatically backs up your current application and installs the latest version, providing new features and security patches.</p>
+        </main>
+    </div>
+</body>
+</html>

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Budgets Manual</title>
+    <link rel="stylesheet" href="../help_style.css">
+    <link rel="stylesheet" href="../help_mock.css?v=2">
+    <script src="../help_theme.js"></script>
+</head>
+<body>
+    <div class="manual-container">
+        <nav class="side-nav">
+            <h3>On This Page</h3>
+            <ul>
+                <li><a href="#overview">Overview</a></li>
+                <li><a href="#managing">Managing Budgets</a></li>
+                <li><a href="#reporting">Budget vs Actual Report</a></li>
+            </ul>
+            <p class="nav-link"><a href="index.html">← Main Menu</a></p>
+        </nav>
+        <main class="content-area">
+            <img src="images/kwelie.svg" alt="Logo" class="logo-header">
+            <h1>Budgets</h1>
+            <p>Budgets let you set a target amount for an account over a financial period, then compare it against what actually happened.</p>
+
+            <h2 id="overview">Overview</h2>
+            <p><strong>Navigation:</strong> <code>Accounting → Manage Budgets</code></p>
+            <p>A budget pairs an <strong>Account</strong> with a <strong>Financial Period</strong> and a target <strong>Amount</strong>. You can create as many budgets as you need — for example, a monthly rent budget, a marketing spend budget, or a revenue target.</p>
+            <div class="mock" role="img" aria-label="Manage Budgets">
+                <div class="mock__bar"><span></span><span></span><span></span><em>kwelie — Manage Budgets</em></div>
+                <div class="mock__body">
+                    <div class="mock__side"><i></i><i></i><i></i><i></i><i class="on"></i></div>
+                    <div class="mock__main">
+                        <div class="mtoolbar"><span class="mbtn mbtn--primary">Add New Budget</span></div>
+                        <div class="mtable">
+                            <div class="mtable__head" style="grid-template-columns:1.6fr 1.6fr 1fr 1fr"><span>Account</span><span>Period</span><span>Amount</span><span></span></div>
+                            <div class="mtable__row" style="grid-template-columns:1.6fr 1.6fr 1fr 1fr"><span>Office Rent (5000)</span><span>Period 1 (Jul–Sep)</span><span>5,000.00</span><span><span class="act"><i class="g"></i><i class="r"></i></span></span></div>
+                            <div class="mtable__row" style="grid-template-columns:1.6fr 1.6fr 1fr 1fr"><span>Marketing (5100)</span><span>Period 1 (Jul–Sep)</span><span>3,000.00</span><span><span class="act"><i class="g"></i><i class="r"></i></span></span></div>
+                            <div class="mtable__row" style="grid-template-columns:1.6fr 1.6fr 1fr 1fr"><span>Sales Revenue (4000)</span><span>Period 1 (Jul–Sep)</span><span>90,000.00</span><span><span class="act"><i class="g"></i><i class="r"></i></span></span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <h2 id="managing">Managing Budgets</h2>
+            <p>Click <strong>Add New Budget</strong> to create a new budget.</p>
+            <div class="mock" role="img" aria-label="Add New Budget">
+                <div class="mock__bar"><span></span><span></span><span></span><em>kwelie — Add New Budget</em></div>
+                <div class="mock__body">
+                    <div class="mock__side"><i></i><i></i><i></i><i></i><i class="on"></i></div>
+                    <div class="mock__main">
+                        <div class="mdim">
+                            <div class="mmodal">
+                                <div class="mmodal__head">Add New Budget<span class="mmodal__x">&times;</span></div>
+                                <div class="mmodal__body">
+                                    <div class="mfield"><span class="mlabel">Account <b>*</b></span><div class="mselect">5000 — Office Rent</div></div>
+                                    <div class="mfield"><span class="mlabel">Financial Period <b>*</b></span><div class="mselect">Period 1 (Jul–Sep)</div></div>
+                                    <div class="mfield"><span class="mlabel">Budget Amount <b>*</b></span><div class="minput ph">5,000.00</div></div>
+                                </div>
+                                <div class="mmodal__foot"><span class="mbtn mbtn--primary">Add Budget</span><span class="mbtn">Cancel</span></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <ul>
+                <li><strong>Account:</strong> The account the budget applies to.</li>
+                <li><strong>Financial Period:</strong> The period the budget covers. Only <strong>open</strong> periods are available to select.</li>
+                <li><strong>Budget Amount:</strong> The target amount for that account in that period.</li>
+            </ul>
+            <p>Click <strong>Edit</strong> on a budget row to change it. The Account and Period are locked once a budget is created — only the <strong>Budget Amount</strong> can be updated (via <strong>Save Changes</strong>). Use <strong>Delete</strong> to remove a budget you no longer need.</p>
+
+            <h2 id="reporting">Budget vs Actual Report</h2>
+            <p>Once you have budgets in place, the <strong>Budget vs Actual</strong> report (under <a href="reports.html">Financial Reports</a>) compares each budget against the actual amounts recorded, showing the variance and whether each line is <strong>Favorable</strong> or <strong>Unfavorable</strong>.</p>
+            <div class="note">
+                <strong>Note:</strong> If no budgets exist for the selected period, the report shows: <em>No budgets found for the selected period. Create budgets in Manage Budgets first.</em>
+            </div>
+        </main>
+    </div>
+</body>
+</html>

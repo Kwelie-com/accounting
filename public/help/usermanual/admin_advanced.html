@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Advanced Tools Manual</title>
+    <link rel="stylesheet" href="../help_style.css">
+    <link rel="stylesheet" href="../help_mock.css?v=2">
+    <script src="../help_theme.js"></script>
+</head>
+<body>
+    <div class="manual-container">
+        <nav class="side-nav">
+            <h3>On This Page</h3>
+            <ul>
+                <li><a href="#theme">Theme</a></li>
+                <li><a href="#my-theme">My Theme</a></li>
+                <li><a href="#menu-builder">Menu Builder</a></li>
+                <li><a href="#doc-editor">Document Editor</a></li>
+                <li><a href="#image-manager">Image Manager</a></li>
+                <li><a href="#font-manager">Font Manager</a></li>
+            </ul>
+            <p class="nav-link"><a href="index.html">← Main Menu</a></p>
+        </nav>
+        <main class="content-area">
+            <img src="images/kwelie.svg" alt="Logo" class="logo-header">
+            <h1>Advanced Tools</h1>
+            <p>These tools allow for deep customisation of your system's appearance, navigation, and printed documents.</p>
+
+            <h2 id="theme">Theme</h2>
+            <p><strong>Navigation:</strong> <code>Administrator → Theme</code></p>
+            <p>The Theme manager lets you create and manage the colour themes that control the look of the entire application. You can set a default theme for everyone, and individual users can pick their own from <strong>My Theme</strong>.</p>
+            <div class="mock" role="img" aria-label="Theme list">
+                <div class="mock__bar"><span></span><span></span><span></span><em>kwelie — Theme</em></div>
+                <div class="mock__body">
+                    <div class="mock__side"><i></i><i></i><i></i><i></i><i class="on"></i></div>
+                    <div class="mock__main">
+                        <div class="mtoolbar"><span class="mbtn mbtn--primary">+ New theme</span></div>
+                        <div class="mtable">
+                            <div class="mtable__head" style="grid-template-columns:0.8fr 1.6fr 1fr 2fr"><span>Preview</span><span>Theme</span><span>Status</span><span></span></div>
+                            <div class="mtable__row" style="grid-template-columns:0.8fr 1.6fr 1fr 2fr"><span><span style="display:inline-block;width:28px;height:18px;border-radius:4px;background:var(--green)"></span></span><span>Default <span class="mpill mpill--off">built-in</span></span><span><span class="mpill mpill--ok">Active default</span></span><span><span class="act"><i title="Set as Default"></i><i title="Edit"></i><i title="Duplicate"></i><i class="r" title="Delete"></i></span></span></div>
+                            <div class="mtable__row" style="grid-template-columns:0.8fr 1.6fr 1fr 2fr"><span><span style="display:inline-block;width:28px;height:18px;border-radius:4px;background:var(--gold)"></span></span><span>Harvest</span><span>—</span><span><span class="act"><i title="Set as Default"></i><i class="g" title="Edit"></i><i title="Duplicate"></i><i class="r" title="Delete"></i></span></span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <p>Click <strong>Edit</strong> to open the theme editor, or <strong>+ New theme</strong> to create one. The editor is organised into token groups — <strong>Surfaces &amp; text</strong>, <strong>Primary / footer / nav</strong>, <strong>Semantic actions</strong>, <strong>Status / accent</strong>, <strong>Secondary tints</strong>, <strong>Account-type colors</strong>, <strong>Typography</strong>, and <strong>Shadows</strong>. You can start from a blank theme or copy an existing one, optionally <strong>Generate shades from primary</strong>, and see a live preview as you work.</p>
+            <div class="mock" role="img" aria-label="Theme editor">
+                <div class="mock__bar"><span></span><span></span><span></span><em>kwelie — Edit theme</em></div>
+                <div class="mock__body">
+                    <div class="mock__side"><i></i><i></i><i></i><i></i><i class="on"></i></div>
+                    <div class="mock__main">
+                        <div class="mform">
+                            <div class="mform__title">Edit theme — Harvest</div>
+                            <div class="mfield"><span class="mlabel">Start from</span><div class="mselect">Blank</div></div>
+                            <div class="mgrid2">
+                                <div class="mfield"><span class="mlabel">Primary</span><div class="minput" style="background:var(--gold)"></div></div>
+                                <div class="mfield"><span class="mlabel">Surface</span><div class="minput" style="background:var(--cream)"></div></div>
+                            </div>
+                            <div class="mfield"><span class="mlabel">Generate shades from primary</span><div class="minput">✓&nbsp;&nbsp;Auto-derive lighter &amp; darker shades</div></div>
+                            <div class="mnote">Live preview updates as you change each token.</div>
+                            <div class="mform__actions"><span class="mbtn mbtn--primary">Save changes</span><span class="mbtn">Cancel</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="note">
+                <strong>Note:</strong> The built-in <strong>Default</strong> theme is protected — it cannot be edited or deleted. Use <strong>Duplicate</strong> to base a new theme on it.
+            </div>
+
+            <h2 id="my-theme">My Theme</h2>
+            <p><strong>Navigation:</strong> <code>My Theme</code> (available to users when the admin has enabled it)</p>
+            <p>From <strong>My Theme</strong>, a user can choose which theme to use for their own account, overriding the system default. This choice is personal and does not affect other users.</p>
+            <div class="mock" role="img" aria-label="My Theme">
+                <div class="mock__bar"><span></span><span></span><span></span><em>kwelie — My Theme</em></div>
+                <div class="mock__body">
+                    <div class="mock__side"><i></i><i></i><i></i><i></i><i class="on"></i></div>
+                    <div class="mock__main">
+                        <div class="mtable">
+                            <div class="mtable__head" style="grid-template-columns:0.8fr 1.6fr 1fr 1.6fr"><span>Preview</span><span>Theme</span><span>Status</span><span></span></div>
+                            <div class="mtable__row" style="grid-template-columns:0.8fr 1.6fr 1fr 1.6fr"><span><span style="display:inline-block;width:28px;height:18px;border-radius:4px;background:var(--gold)"></span></span><span>Harvest</span><span><span class="mpill mpill--ok">In use</span></span><span><span class="act"><i class="g" title="Use this theme"></i></span></span></div>
+                            <div class="mtable__row" style="grid-template-columns:0.8fr 1.6fr 1fr 1.6fr"><span><span style="display:inline-block;width:28px;height:18px;border-radius:4px;background:var(--green)"></span></span><span>Default</span><span>—</span><span><span class="act"><i title="Use this theme"></i></span></span></div>
+                        </div>
+                        <div class="mtoolbar"><span class="mbtn">Use the default theme</span><span class="mbtn">Back to Dashboard</span></div>
+                    </div>
+                </div>
+            </div>
+            <div class="note">
+                <strong>Note:</strong> An administrator controls whether users may change their own theme via the <strong>Allow users to change their own theme</strong> toggle in <code>Administrator → Settings → Theme</code>.
+            </div>
+
+            <h2 id="menu-builder">Menu Builder</h2>
+            <p><strong>Navigation:</strong> <code>Administrator → Menu Builder</code></p>
+            <p>The Menu Builder lets you customise the application's navigation menu — adding, editing, reordering, and removing menu items, and controlling which role can see each one.</p>
+            <div class="mock" role="img" aria-label="Menu Builder">
+                <div class="mock__bar"><span></span><span></span><span></span><em>kwelie — Menu Builder</em></div>
+                <div class="mock__body">
+                    <div class="mock__side"><i></i><i></i><i></i><i></i><i class="on"></i></div>
+                    <div class="mock__main">
+                        <div class="mtoolbar"><span class="mbtn mbtn--primary">Add New Menu Item</span></div>
+                        <div class="mtable">
+                            <div class="mtable__head" style="grid-template-columns:1fr 1.2fr 1fr 0.6fr 0.8fr 0.8fr 1fr 0.9fr"><span>Name</span><span>URL</span><span>Parent</span><span>Order</span><span>Dropdown</span><span>Visible</span><span>Required Role</span><span></span></div>
+                            <div class="mtable__row" style="grid-template-columns:1fr 1.2fr 1fr 0.6fr 0.8fr 0.8fr 1fr 0.9fr"><span>Accounting</span><span>—</span><span>—</span><span>1</span><span>✓</span><span>✓</span><span>admin</span><span><span class="act"><i class="g"></i><i class="r"></i></span></span></div>
+                            <div class="mtable__row" style="grid-template-columns:1fr 1.2fr 1fr 0.6fr 0.8fr 0.8fr 1fr 0.9fr"><span>Journal Entries</span><span>journal_entries.php</span><span>Accounting</span><span>2</span><span>—</span><span>✓</span><span>bookkeeper</span><span><span class="act"><i class="g"></i><i class="r"></i></span></span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <p>Click <strong>Add New Menu Item</strong> to create a new item.</p>
+            <div class="mock" role="img" aria-label="Add New Menu Item">
+                <div class="mock__bar"><span></span><span></span><span></span><em>kwelie — Add New Menu Item</em></div>
+                <div class="mock__body">
+                    <div class="mock__side"><i></i><i></i><i></i><i></i><i class="on"></i></div>
+                    <div class="mock__main">
+                        <div class="mdim">
+                            <div class="mmodal">
+                                <div class="mmodal__head">Add New Menu Item<span class="mmodal__x">&times;</span></div>
+                                <div class="mmodal__body">
+                                    <div class="mfield"><span class="mlabel">Name <b>*</b></span><div class="minput ph">e.g. Reports</div></div>
+                                    <div class="mfield"><span class="mlabel">URL</span><div class="minput ph">e.g. trialbalance.php</div></div>
+                                    <div class="mfield"><span class="mlabel">Parent Menu</span><div class="mselect">— None —</div></div>
+                                    <div class="mfield"><span class="mlabel">Order Number</span><div class="minput ph">3</div></div>
+                                    <div class="mfield"><span class="mlabel">Is Dropdown</span><div class="minput">☐&nbsp;&nbsp;This item has sub-items</div></div>
+                                    <div class="mfield"><span class="mlabel">Is Visible</span><div class="minput">✓&nbsp;&nbsp;Show in the menu</div></div>
+                                    <div class="mfield"><span class="mlabel">Required Role</span><div class="mselect">admin</div></div>
+                                </div>
+                                <div class="mmodal__foot"><span class="mbtn mbtn--primary">Add Menu Item</span><span class="mbtn">Cancel</span></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="note">
+                <strong>Note:</strong> Dropdown items must not have a URL, while regular items require one. A sub-item's parent must be a dropdown. System menu items can only have their name edited.
+            </div>
+
+            <h2 id="doc-editor">Document Editor</h2>
+            <p><strong>Navigation:</strong> <code>Administrator → Document Editor</code></p>
+            <p>The Document Editor is a powerful visual tool for creating and modifying the layouts of printable PDF documents, such as invoices, statements, and financial reports.</p>
+            <div class="mock" role="img" aria-label="Document Editor">
+                <div class="mock__bar"><span></span><span></span><span></span><em>kwelie — Document Editor</em></div>
+                <div class="mock__body">
+                    <div class="mock__side"><i></i><i></i><i></i><i></i><i class="on"></i></div>
+                    <div class="mock__main">
+                        <div class="mtoolbar">
+                            <span class="mbtn">New Save</span>
+                            <span class="mbtn">Save Layout</span>
+                            <span class="mbtn mbtn--danger">Delete Layout</span>
+                            <span class="mbtn mbtn--primary">Generate PDF</span>
+                            <span class="mbtn">Image Management</span>
+                            <span class="mbtn">Font Manager</span>
+                        </div>
+                        <div class="mtoolbar">
+                            <span class="mbtn mbtn--sm">Type</span>
+                            <span class="mbtn mbtn--sm">Layout</span>
+                            <span class="mbtn mbtn--sm">Size: A4</span>
+                            <span class="mbtn mbtn--sm">Orientation</span>
+                            <span class="mbtn mbtn--sm">Zoom</span>
+                        </div>
+                        <div class="meditor">
+                            <div class="meditor__canvas"><div class="meditor__page"><div class="box solid" style="top:12%;left:10%;width:80%;height:10%"></div><div class="box" style="top:30%;left:10%;width:60%;height:6%"></div><div class="box" style="top:42%;left:10%;width:60%;height:6%"></div><div class="box solid" style="top:54%;left:10%;width:80%;height:30%"></div></div></div>
+                            <div class="meditor__props"><b>Object List</b><div class="mnote">4 elements on page.</div><span class="mbtn mbtn--sm mbtn--danger">Delete</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <h3>How It Works</h3>
+            <ul>
+                <li><strong>Select Type &amp; Layout:</strong> First, choose a document <strong>Type</strong> (e.g., Balance Sheet). Then, select an existing <strong>Layout</strong> to modify or create a new one by clicking <strong>New Save</strong>.</li>
+                <li><strong>Toolbar:</strong> Use the element toolbar to add new elements — <strong>Line</strong>, <strong>Rect</strong>, <strong>Cell</strong>, <strong>MultiCell</strong>, <strong>Image</strong>, and <strong>Text</strong> — to the page canvas.</li>
+                <li><strong>Properties Panel:</strong> When you select an element on the page, its details appear in the right-hand <strong>Object List</strong> / Properties panel. Here you can change fonts, sizes, borders, and other attributes, or <strong>Delete</strong> the element.</li>
+                <li><strong>Page Setup:</strong> Choose the page <strong>Size</strong> (A4, A3, Letter, or Custom) and <strong>Orientation</strong>, and adjust the <strong>Zoom</strong> for editing.</li>
+                <li><strong>Generate PDF:</strong> Click this button to preview your layout with real data. The system will prompt you for any necessary parameters, like a date range.</li>
+            </ul>
+
+            <h2 id="image-manager">Image Manager</h2>
+            <p><strong>Navigation:</strong> <code>Administrator → Document Editor → Image Management</code></p>
+            <p>Use the Image Manager to upload and delete images, such as your company logo. These images can then be placed onto your custom layouts in the Document Editor.</p>
+            <div class="mock" role="img" aria-label="Manage Images">
+                <div class="mock__bar"><span></span><span></span><span></span><em>kwelie — Manage Images</em></div>
+                <div class="mock__body">
+                    <div class="mock__side"><i></i><i></i><i></i><i></i><i class="on"></i></div>
+                    <div class="mock__main">
+                        <div class="mtoolbar"><span class="mbtn mbtn--primary">Upload Image</span></div>
+                        <div class="mtable">
+                            <div class="mtable__head" style="grid-template-columns:1fr 2fr 1fr"><span>Preview</span><span>Filename</span><span></span></div>
+                            <div class="mtable__row" style="grid-template-columns:1fr 2fr 1fr"><span><span style="display:inline-block;width:28px;height:18px;border-radius:4px;background:var(--tint);border:1px solid var(--line)"></span></span><span>logo.png</span><span><span class="act"><i class="r" title="Delete"></i></span></span></div>
+                            <div class="mtable__row" style="grid-template-columns:1fr 2fr 1fr"><span><span style="display:inline-block;width:28px;height:18px;border-radius:4px;background:var(--tint);border:1px solid var(--line)"></span></span><span>signature.jpg</span><span><span class="act"><i class="r" title="Delete"></i></span></span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <h2 id="font-manager">Font Manager</h2>
+            <p><strong>Navigation:</strong> <code>Administrator → Document Editor → Font Manager</code></p>
+            <p>To ensure your documents match your company's branding, the Font Manager allows you to upload custom TrueType (<code>.ttf</code>) or OpenType (<code>.otf</code>) fonts. Once uploaded, these fonts will appear in the font selection dropdowns within the Document Editor.</p>
+            <div class="mock" role="img" aria-label="Font Manager">
+                <div class="mock__bar"><span></span><span></span><span></span><em>kwelie — Font Manager</em></div>
+                <div class="mock__body">
+                    <div class="mock__side"><i></i><i></i><i></i><i></i><i class="on"></i></div>
+                    <div class="mock__main">
+                        <div class="mform">
+                            <div class="mform__title">Upload New Font</div>
+                            <div class="mfield"><span class="mlabel">Font Name <b>*</b></span><div class="minput ph">e.g. Ubuntu</div></div>
+                            <div class="mfield"><span class="mlabel">Font File <b>*</b> (.ttf / .otf)</span><div class="minput ph">Choose file…</div></div>
+                            <div class="mform__actions"><span class="mbtn mbtn--primary">Upload and Process Font</span><span class="mbtn">Back to Editor</span></div>
+                        </div>
+                        <div class="mtable">
+                            <div class="mtable__head" style="grid-template-columns:2fr 1.4fr 1fr"><span>Font Name</span><span>CSS Family</span><span></span></div>
+                            <div class="mtable__row" style="grid-template-columns:2fr 1.4fr 1fr"><span>Ubuntu</span><span>Ubuntu</span><span><span class="act"><i class="r" title="Delete"></i></span></span></div>
+                            <div class="mtable__row" style="grid-template-columns:2fr 1.4fr 1fr"><span>Exo</span><span>Exo</span><span><span class="act"><i class="r" title="Delete"></i></span></span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+</body>
+</html>

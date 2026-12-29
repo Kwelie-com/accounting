@@ -1,0 +1,198 @@
+{
+  "properties": {
+    "BSTable": [
+      {
+        "label": "X:",
+        "type": "number",
+        "id": "bstable-x",
+        "step": "0.01"
+      },
+      {
+        "label": "Y:",
+        "type": "number",
+        "id": "bstable-y",
+        "step": "0.01"
+      },
+      {
+        "label": "W:",
+        "type": "number",
+        "id": "bstable-w",
+        "step": "0.01"
+      },
+      {
+        "label": "H:",
+        "type": "number",
+        "id": "bstable-h",
+        "step": "0.01"
+      },
+      {
+        "label": "Table Border Show",
+        "type": "checkbox",
+        "id": "bstable-bordershow"
+      },
+      {
+        "label": "Table Border Color",
+        "type": "color",
+        "id": "bstable-bordercolor"
+      },
+      {
+        "label": "Table Border Width",
+        "type": "number",
+        "id": "bstable-borderwidth",
+        "step": "0.01"
+      },
+      {
+        "label": "Table Header Font Family",
+        "type": "select",
+        "id": "bstable-headerfontfam",
+        "options": [
+          { "value": "Courier",     "text": "Courier" },
+          { "value": "Helvetica",   "text": "Helvetica / Arial" },
+          { "value": "Times",       "text": "Times" }
+        ]
+      },
+{
+  "label": "Table Header Bold",
+  "type": "checkbox",
+  "id": "bstable-headerBold"
+},
+{
+  "label": "Table Header Italic",
+  "type": "checkbox",
+  "id": "bstable-headerItalic"
+},
+{
+  "label": "Table Header Underline",
+  "type": "checkbox",
+  "id": "bstable-headerUnderline"
+},
+      {
+        "label": "Table Header Font Size",
+        "type": "number",
+        "id": "bstable-headerfontsize",
+        "step": "0.5"
+      },
+      {
+        "label": "Table Header Font Color",
+        "type": "color",
+        "id": "bstable-headerfontcolor"
+      },
+      {
+        "label": "Table Header Fill",
+        "type": "checkbox",
+        "id": "bstable-headerfill"
+      },
+      {
+        "label": "Table Header Fill Color",
+        "type": "color",
+        "id": "bstable-headerfillcolor"
+      },
+      {
+        "label": "Table Data Font Family",
+        "type": "select",
+        "id": "bstable-datafontfam",
+        "options": [
+          { "value": "Courier",     "text": "Courier" },
+          { "value": "Helvetica",   "text": "Helvetica / Arial" },
+          { "value": "Times",       "text": "Times" }
+        ]
+      },
+{
+  "label": "Table Data Bold",
+  "type": "checkbox",
+  "id": "bstable-dataBold"
+},
+{
+  "label": "Table Data Italic",
+  "type": "checkbox",
+  "id": "bstable-dataItalic"
+},
+{
+  "label": "Table Data Underline",
+  "type": "checkbox",
+  "id": "bstable-dataUnderline"
+},
+      {
+        "label": "Table Data Font Size",
+        "type": "number",
+        "id": "bstable-datafontsize",
+        "step": "0.5"
+      },
+      {
+        "label": "Table Data Font color",
+        "type": "color",
+        "id": "bstable-datafontcolor"
+      },
+      {
+        "label": "Table Data Fill",
+        "type": "select",
+        "id": "bstable-datafill",
+        "options": [
+          { "value": "none",   "text": "None" },
+          { "value": "solid",  "text": "Fill" },
+          { "value": "stripe", "text": "Even/Odd" }
+        ]
+      },
+      {
+        "label": "Table Data Fill color",
+        "type": "color",
+        "id": "bstable-datafillcolor"
+      },
+      {
+        "label": "Table Data Secondary Fill color",
+        "type": "color",
+        "id": "bstable-datafillcolor2"
+      },
+      {
+        "label": "Table Data hierarchy",
+        "type": "checkbox",
+        "id": "bstable-datahierarchy"
+      },
+      {
+        "label": "Table Data multicolor",
+        "type": "checkbox",
+        "id": "bstable-datamulticolor"
+      },
+      {
+        "label": "Table Data ASSET color",
+        "type": "color",
+        "id": "bstable-colorasset"
+      },
+      {
+        "label": "Table Data LIABILITY color",
+        "type": "color",
+        "id": "bstable-colorliab"
+      },
+      {
+        "label": "Table Data EQUITY color",
+        "type": "color",
+        "id": "bstable-colorequity"
+      },
+      {
+        "label": "Table Data Totals color",
+        "type": "color",
+        "id": "bstable-colortotals"
+      },
+      {
+        "label": "Hide column Code",
+        "type": "checkbox",
+        "id": "bstable-hidecode"
+      },
+      {
+        "label": "Hide column Account Type",
+        "type": "checkbox",
+        "id": "bstable-hideaccttype"
+      },
+      {
+        "label": "Hide no-balance rows",
+        "type": "checkbox",
+        "id": "bstable-hidenobalance"
+      },
+      {
+        "label": "Columns",
+        "type": "columns",
+        "id": "bstable-columns-editor"
+      }
+    ]
+  }
+}
