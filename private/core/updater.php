@@ -181,7 +181,7 @@ function performUpdateInPlace(PDO $pdo): array
         if (!$file->isDir()) {
             $filePath = $file->getRealPath();
             $relativePath = substr($filePath, strlen($rootPath) + 1);
-            if (strpos($relativePath, 'private/backups') === false) {
+            if (strpos($relativePath, 'private/backups') === false && filesize($filePath) > 0) {
                 $backupFileList[] = $filePath;
             }
         }
@@ -414,8 +414,7 @@ function checkForModuleUpdates(PDO $pdo): array
                     foreach (($release['assets'] ?? []) as $asset) {
                         $aname = (string)($asset['name'] ?? '');
                         if (strtolower(pathinfo($aname, PATHINFO_EXTENSION)) === 'dmod') {
-                            $downloadUrl = $asset['browser_download_url'] ?? null;
-                            $digest = $asset['digest'] ?? null;
+                            $downloadUrl = 'https://raw.githubusercontent.com/' . $repo . '/' . $release['tag_name'] . '/' . $aname;
                             break;
                         }
                     }

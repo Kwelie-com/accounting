@@ -79,7 +79,8 @@ if ($action === 'check') {
 
     $response = [
         'core_update' => $coreUpdateInfo,
-        'module_updates' => $moduleUpdateInfo
+        'module_updates' => $moduleUpdateInfo,
+        'checked_at' => time()
     ];
 
     $_SESSION['update_info'] = $response;
@@ -132,15 +133,27 @@ if ($action === 'install') {
 if ($action === 'install_module') {
     csrf_ajax_require();
     $modulePath  = (string)($_POST['module_path'] ?? '');
-    $downloadUrl = (string)($_POST['download_url'] ?? '');
-    $newVersion  = (string)($_POST['new_version'] ?? '');
-    $digest      = $_POST['digest'] ?? null;
     if ($modulePath === '' || $modulePath === '.' || $modulePath === '..' || basename($modulePath) !== $modulePath) {
         echo json_encode(['ok' => false, 'message' => 'Invalid module.']);
         exit;
     }
+    $rows = checkForModuleUpdates($pdo);
+    $row = null;
+    foreach ($rows as $r) {
+        if (($r['path'] ?? '') === $modulePath) {
+            $row = $r;
+            break;
+        }
+    }
+    if ($row === null) {
+        echo json_encode(['ok' => false, 'message' => 'No detected update for this module.']);
+        exit;
+    }
+    $downloadUrl = (string)($row['download_url'] ?? '');
+    $newVersion  = (string)($row['new_version'] ?? '');
+    $digest      = $row['digest'] ?? null;
     if ($downloadUrl === '' || !preg_match('#^https://#i', $downloadUrl)) {
-        echo json_encode(['ok' => false, 'message' => 'Invalid download URL.']);
+        echo json_encode(['ok' => false, 'message' => 'No download URL for this update.']);
         exit;
     }
     if ($newVersion === '') {

@@ -14,16 +14,20 @@ require_once(CORE_PATH . 'updater.php');
 $localVersionFile = PRIVATE_PATH . '/data/version.txt';
 $currentVersion = (is_file($localVersionFile) ? trim((string)file_get_contents($localVersionFile)) : '0.0.0');
 $updateInfo = $_SESSION['update_info'] ?? ['core_update' => ['update_available' => false], 'module_updates' => []];
-$staleModuleRows = false;
+$stale = !isset($updateInfo['module_updates'])
+    || !isset($updateInfo['checked_at'])
+    || (time() - (int) $updateInfo['checked_at']) > 300;
 foreach (($updateInfo['module_updates'] ?? []) as $row) {
     if (!isset($row['download_url'])) {
-        $staleModuleRows = true;
+        $stale = true;
         break;
     }
 }
-if ($staleModuleRows) {
+if ($stale) {
+    $updateInfo['core_update'] = checkForUpdates($pdo);
     $updateInfo['module_updates'] = checkForModuleUpdates($pdo);
-    $_SESSION['update_info']['module_updates'] = $updateInfo['module_updates'];
+    $updateInfo['checked_at'] = time();
+    $_SESSION['update_info'] = $updateInfo;
 }
 ?>
 <h1>Update Manager</h1>
@@ -110,6 +114,20 @@ document.addEventListener('DOMContentLoaded', function() {
         return d.innerHTML;
     }
 
+    function showModuleUpdateModal(message) {
+        const host = document.getElementById('modal-host');
+        if (!host || typeof window.openModal !== 'function') { return; }
+        host.innerHTML = '<div style="padding: 28px 24px 24px; text-align: center;">'
+            + '<div style="width: 64px; height: 64px; margin: 0 auto 16px; border-radius: 50%; background-color: var(--color-success-bg); display: flex; align-items: center; justify-content: center;">'
+            + '<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="var(--color-success)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>'
+            + '</div>'
+            + '<h3 style="margin: 0 0 8px; color: var(--color-success-text);">Update Successful</h3>'
+            + '<p style="margin: 0 0 20px; color: var(--color-muted);">' + escHtml(message) + '</p>'
+            + '<button type="button" class="button button-orange" onclick="closeModal()" style="min-width: 120px;">OK</button>'
+            + '</div>';
+        window.openModal();
+    }
+
     function displayModuleUpdates(updates) {
         moduleUpdatesCards.innerHTML = '';
         if (!updates || updates.length === 0) {
@@ -124,15 +142,12 @@ document.addEventListener('DOMContentLoaded', function() {
             card.style.marginBottom = '20px';
             card.style.maxWidth = '800px';
 
-            const ghBtn = mod.page_url
-                ? '<a href="' + escHtml(mod.page_url) + '" class="button button-sm" target="_blank" rel="noopener noreferrer">Full release notes on GitHub &rarr;</a>'
-                : '';
             let notesHtml = '';
-            if (mod.notes || ghBtn) {
+            if (mod.notes) {
                 notesHtml = '<div style="display: block; margin-top: 15px; padding: 10px; border: 1px solid #ddd; background-color: #f9f9f9;">'
-                    + (mod.notes ? '<h4>Release Notes for Version ' + escHtml(mod.new_version) + ':</h4>'
-                        + '<pre style="white-space: pre-wrap; max-height: 220px; overflow-y: auto;">' + escHtml(mod.notes) + '</pre>' : '')
-                    + (ghBtn ? '<p style="margin-top: 8px;">' + ghBtn + '</p>' : '')
+                    + '<h4>Release Notes for Version ' + escHtml(mod.new_version) + ':</h4>'
+                    + '<pre style="white-space: pre-wrap; max-height: 220px; overflow-y: auto;">' + escHtml(mod.notes) + '</pre>'
+                    + (mod.page_url ? '<p style="margin-top: 8px;"><a href="' + escHtml(mod.page_url) + '" target="_blank" rel="noopener noreferrer" class="button button-sm">Full release notes on GitHub &rarr;</a></p>' : '')
                     + '</div>';
             }
 
@@ -179,6 +194,7 @@ document.addEventListener('DOMContentLoaded', function() {
                         if (data.ok) {
                             msg.textContent = data.message || 'Updated.';
                             msg.style.color = 'green';
+                            showModuleUpdateModal(data.message || 'Module updated successfully.');
                             setTimeout(function() { checkBtn.click(); }, 900);
                         } else {
                             msg.textContent = data.message || 'Update failed.';
@@ -261,4 +277,12 @@ document.addEventListener('DOMContentLoaded', function() {
     });
 });
 </script>
+<link rel="stylesheet" href="css/modal.css?v=<?php echo filemtime(__DIR__ . '/css/modal.css'); ?>">
+<script src="js/modal.js?v=<?php echo filemtime(__DIR__ . '/js/modal.js'); ?>" defer></script>
+<div id="app-modal" class="app-modal">
+    <div class="app-modal-content">
+        <button type="button" class="app-modal-close" aria-label="Close">&times;</button>
+        <div id="modal-host"></div>
+    </div>
+</div>
 <?php require_once('components/footer.php'); ?>
