@@ -129,5 +129,27 @@ if ($action === 'install') {
     exit;
 }
 
+if ($action === 'install_module') {
+    csrf_ajax_require();
+    $modulePath  = (string)($_POST['module_path'] ?? '');
+    $downloadUrl = (string)($_POST['download_url'] ?? '');
+    $newVersion  = (string)($_POST['new_version'] ?? '');
+    $digest      = $_POST['digest'] ?? null;
+    if ($modulePath === '' || $modulePath === '.' || $modulePath === '..' || basename($modulePath) !== $modulePath) {
+        echo json_encode(['ok' => false, 'message' => 'Invalid module.']);
+        exit;
+    }
+    if ($downloadUrl === '' || !preg_match('#^https://#i', $downloadUrl)) {
+        echo json_encode(['ok' => false, 'message' => 'Invalid download URL.']);
+        exit;
+    }
+    if ($newVersion === '') {
+        echo json_encode(['ok' => false, 'message' => 'Missing target version.']);
+        exit;
+    }
+    echo json_encode(module_update_install($modulePath, $downloadUrl, $newVersion, is_string($digest) ? $digest : null));
+    exit;
+}
+
 echo json_encode(['success' => false, 'message' => 'Invalid action specified.']);
 exit;

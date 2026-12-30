@@ -10,9 +10,21 @@ if (!saasFeature('update_manager')) {
     exit;
 }
 require_once('components/header.php');
+require_once(CORE_PATH . 'updater.php');
 $localVersionFile = PRIVATE_PATH . '/data/version.txt';
 $currentVersion = (is_file($localVersionFile) ? trim((string)file_get_contents($localVersionFile)) : '0.0.0');
 $updateInfo = $_SESSION['update_info'] ?? ['core_update' => ['update_available' => false], 'module_updates' => []];
+$staleModuleRows = false;
+foreach (($updateInfo['module_updates'] ?? []) as $row) {
+    if (!isset($row['download_url'])) {
+        $staleModuleRows = true;
+        break;
+    }
+}
+if ($staleModuleRows) {
+    $updateInfo['module_updates'] = checkForModuleUpdates($pdo);
+    $_SESSION['update_info']['module_updates'] = $updateInfo['module_updates'];
+}
 ?>
 <h1>Update Manager</h1>
 
@@ -39,22 +51,12 @@ $updateInfo = $_SESSION['update_info'] ?? ['core_update' => ['update_available' 
     </div>
 </div>
 
-<div id="module-updates-section" style="display: none; margin-top: 30px;" class="form-container">
-    <h2>Module Updates</h2>
-    <p>Download the updated module file (.dmod) from the module's page and then install it using the <a href="module_manager.php?tab=store">Module Manager</a>.</p>
-    <table id="module-updates-table" style="width:100%;">
-        <thead>
-            <tr>
-                <th>Module Name</th>
-                <th>Current</th>
-                <th>Available</th>
-                <th>Summary</th>
-                <th>Action</th>
-            </tr>
-        </thead>
-        <tbody>
-        </tbody>
-    </table>
+<div id="module-updates-section" style="display: none; margin-top: 30px;">
+    <div style="max-width: 800px; margin: 0 auto;">
+        <h2 style="text-align: center;">Module Updates</h2>
+        <p class="muted" style="text-align: center;">Updates install in one click; the link on a card opens the module's release page on GitHub.</p>
+        <div id="module-updates-cards"></div>
+    </div>
 </div>
 
 <link rel="stylesheet" href="css/table.css">
@@ -71,7 +73,7 @@ document.addEventListener('DOMContentLoaded', function() {
     const updateProgress = document.getElementById('update-progress');
     const progressLog = document.getElementById('progress-log');
     const moduleUpdatesSection = document.getElementById('module-updates-section');
-    const moduleUpdatesTableBody = document.querySelector('#module-updates-table tbody');
+    const moduleUpdatesCards = document.getElementById('module-updates-cards');
 
     function displayCoreUpdateStatus(info) {
         if (!info) return;
@@ -102,8 +104,14 @@ document.addEventListener('DOMContentLoaded', function() {
         }
     }
 
+    function escHtml(s) {
+        const d = document.createElement('div');
+        d.textContent = (s === null || s === undefined) ? '' : String(s);
+        return d.innerHTML;
+    }
+
     function displayModuleUpdates(updates) {
-        moduleUpdatesTableBody.innerHTML = '';
+        moduleUpdatesCards.innerHTML = '';
         if (!updates || updates.length === 0) {
             moduleUpdatesSection.style.display = 'none';
             return;
@@ -111,14 +119,79 @@ document.addEventListener('DOMContentLoaded', function() {
 
         moduleUpdatesSection.style.display = 'block';
         updates.forEach(mod => {
-            const row = moduleUpdatesTableBody.insertRow();
-            row.innerHTML = `
-                <td>${mod.name}</td>
-                <td>${mod.current_version}</td>
-                <td>${mod.new_version}</td>
-                <td>${mod.summary}</td>
-                <td><a href="${mod.page_url}" class="button" target="_blank" rel="noopener noreferrer">Download Page</a></td>
-            `;
+            const card = document.createElement('div');
+            card.className = 'form-container';
+            card.style.marginBottom = '20px';
+            card.style.maxWidth = '800px';
+
+            const ghBtn = mod.page_url
+                ? '<a href="' + escHtml(mod.page_url) + '" class="button button-sm" target="_blank" rel="noopener noreferrer">Full release notes on GitHub &rarr;</a>'
+                : '';
+            let notesHtml = '';
+            if (mod.notes || ghBtn) {
+                notesHtml = '<div style="display: block; margin-top: 15px; padding: 10px; border: 1px solid #ddd; background-color: #f9f9f9;">'
+                    + (mod.notes ? '<h4>Release Notes for Version ' + escHtml(mod.new_version) + ':</h4>'
+                        + '<pre style="white-space: pre-wrap; max-height: 220px; overflow-y: auto;">' + escHtml(mod.notes) + '</pre>' : '')
+                    + (ghBtn ? '<p style="margin-top: 8px;">' + ghBtn + '</p>' : '')
+                    + '</div>';
+            }
+
+            let btns = '';
+            if (mod.download_url) {
+                btns += '<button type="button" class="button edit-button module-update-btn"'
+                    + ' data-path="' + escHtml(mod.path) + '" data-url="' + escHtml(mod.download_url) + '"'
+                    + ' data-ver="' + escHtml(mod.new_version) + '" data-digest="' + escHtml(mod.digest || '') + '">Update</button>';
+            } else {
+                btns += '<button type="button" class="button edit-button" disabled title="No direct download URL for this update — open the release page instead.">Update</button>';
+            }
+
+            card.innerHTML =
+                '<h2>' + escHtml(mod.name) + '</h2>'
+                + '<p><strong>Current Version:</strong> ' + escHtml(mod.current_version) + '</p>'
+                + '<p><strong>Update Status:</strong> <span style="color: green;">A module update is available! Version: ' + escHtml(mod.new_version) + '</span></p>'
+                + notesHtml
+                + '<div class="button-group" style="margin-top: 20px;">' + btns + '</div>'
+                + '<div class="module-update-msg" style="margin-top: 10px;"></div>';
+            moduleUpdatesCards.appendChild(card);
+        });
+
+        moduleUpdatesCards.querySelectorAll('.module-update-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const msg = btn.closest('.form-container').querySelector('.module-update-msg');
+                if (!confirm('Update to version ' + btn.dataset.ver + '? The current version will be backed up. Continue?')) {
+                    return;
+                }
+                btn.disabled = true;
+                msg.textContent = 'Updating…';
+                msg.style.color = 'inherit';
+                const fd = new FormData();
+                fd.append('module_path', btn.dataset.path);
+                fd.append('download_url', btn.dataset.url);
+                fd.append('new_version', btn.dataset.ver);
+                fd.append('digest', btn.dataset.digest);
+                fetch('perform_update.php?action=install_module', {
+                    method: 'POST',
+                    headers: { 'X-CSRF-Token': window.CSRF_TOKEN || '' },
+                    body: fd
+                })
+                    .then(response => response.json())
+                    .then(data => {
+                        if (data.ok) {
+                            msg.textContent = data.message || 'Updated.';
+                            msg.style.color = 'green';
+                            setTimeout(function() { checkBtn.click(); }, 900);
+                        } else {
+                            msg.textContent = data.message || 'Update failed.';
+                            msg.style.color = 'red';
+                            btn.disabled = false;
+                        }
+                    })
+                    .catch(() => {
+                        msg.textContent = 'Update failed (network).';
+                        msg.style.color = 'red';
+                        btn.disabled = false;
+                    });
+            });
         });
     }
 

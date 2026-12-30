@@ -1,18 +1,19 @@
 <?php
 if (!function_exists('fetchUrlWithCurl')) {
-function fetchUrlWithCurl(string $url): string|false
+function fetchUrlWithCurl(string $url, string $userAgent = 'KWELIE-Updater/1.0'): string|false
 {
     if (!function_exists('curl_init')) {
-        $context = stream_context_create(['http' => ['timeout' => 15]]);
+        $context = stream_context_create(['http' => ['timeout' => 15, 'header' => 'User-Agent: ' . $userAgent]]);
         return @file_get_contents($url, false, $context);
     }
     $ch = curl_init();
     curl_setopt($ch, CURLOPT_URL, $url);
-    curl_setopt($ch, CURLOPT_RETURNTRANSFER, 1);
+    curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
     curl_setopt($ch, CURLOPT_FOLLOWLOCATION, true);
     curl_setopt($ch, CURLOPT_TIMEOUT, 30);
     curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, true);
     curl_setopt($ch, CURLOPT_SSL_VERIFYHOST, 2);
+    curl_setopt($ch, CURLOPT_USERAGENT, $userAgent);
     $result = curl_exec($ch);
     $httpCode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
     if ($httpCode >= 400) {
@@ -170,24 +171,24 @@ function performUpdateInPlace(PDO $pdo): array
         mkdir($backupDir, 0775, true);
     }
     $backupFile = $backupDir . 'backup-before-update-' . date('Y-m-d-His') . '.zip';
-    try {
-        $zip = new ZipArchive();
-        if ($zip->open($backupFile, ZipArchive::CREATE | ZipArchive::OVERWRITE) !== TRUE) {
-            throw new Exception("Cannot create backup archive at: $backupFile");
-        }
-        $files = new RecursiveIteratorIterator(new RecursiveDirectoryIterator($rootPath), RecursiveIteratorIterator::LEAVES_ONLY);
-        foreach ($files as $name => $file) {
-            if (!$file->isDir()) {
-                $filePath = $file->getRealPath();
-                $relativePath = substr($filePath, strlen($rootPath) + 1);
-                if (strpos($relativePath, 'private/backups') === false) {
-                    $zip->addFile($filePath, $relativePath);
-                }
+    if (!defined('LIB_PATH') || !is_file(LIB_PATH . 'pclzip/pclzip.lib.php')) {
+        return ['success' => false, 'message' => 'PclZip library not found — cannot create the backup archive.'];
+    }
+    require_once(LIB_PATH . 'pclzip/pclzip.lib.php');
+    $backupFileList = [];
+    $files = new RecursiveIteratorIterator(new RecursiveDirectoryIterator($rootPath), RecursiveIteratorIterator::LEAVES_ONLY);
+    foreach ($files as $name => $file) {
+        if (!$file->isDir()) {
+            $filePath = $file->getRealPath();
+            $relativePath = substr($filePath, strlen($rootPath) + 1);
+            if (strpos($relativePath, 'private/backups') === false) {
+                $backupFileList[] = $filePath;
             }
         }
-        $zip->close();
-    } catch (Exception $e) {
-        return ['success' => false, 'message' => 'Backup failed: ' . $e->getMessage()];
+    }
+    $backupArchive = new PclZip($backupFile);
+    if ($backupArchive->create($backupFileList, PCLZIP_OPT_REMOVE_PATH, $rootPath) == 0) {
+        return ['success' => false, 'message' => 'Backup failed: ' . $backupArchive->errorInfo(true)];
     }
     $updateInfo = checkForUpdates($pdo);
     if (!$updateInfo['update_available']) {
@@ -230,15 +231,15 @@ function kwelieZipExtractBytes(string $zipBytes, string $destDir, string $tmpDir
     if (file_put_contents($tmpFile, $zipBytes) === false) {
         return false;
     }
-    $zip = new ZipArchive();
-    if ($zip->open($tmpFile) !== true) {
+    if (!defined('LIB_PATH') || !is_file(LIB_PATH . 'pclzip/pclzip.lib.php')) {
         @unlink($tmpFile);
         return false;
     }
-    $ok = $zip->extractTo($destDir);
-    $zip->close();
+    require_once(LIB_PATH . 'pclzip/pclzip.lib.php');
+    $archive = new PclZip($tmpFile);
+    $result = $archive->extract(PCLZIP_OPT_PATH, $destDir);
     @unlink($tmpFile);
-    return $ok;
+    return $result > 0;
 }
 
 function copyDirRecursive(string $src, string $dst, array $skip = []): void
@@ -312,6 +313,36 @@ function updater_maybe_auto_apply(PDO $pdo, array $updateInfo): ?string {
     return $token;
 }
 
+function github_module_repo(string $moduleDir, array $manifest): ?string
+{
+    foreach (['github', 'repository', 'repo'] as $key) {
+        if (!empty($manifest[$key]) && is_string($manifest[$key])) {
+            $value = $manifest[$key];
+            if (preg_match('#github\.com[/:]([\w.-]+/[\w.-]+)#', $value, $m)) {
+                return $m[1];
+            }
+            if (preg_match('#^[\w.-]+/[\w.-]+$#', $value)) {
+                return $value;
+            }
+        }
+    }
+    $org = defined('KWELIE_GITHUB_ORG') ? KWELIE_GITHUB_ORG : 'Kwelie-com';
+    return $org . '/' . $moduleDir;
+}
+
+function github_latest_release(string $repo): ?array
+{
+    $json = fetchUrlWithCurl('https://api.github.com/repos/' . $repo . '/releases/latest');
+    if ($json === false || $json === '') {
+        return null;
+    }
+    $release = json_decode($json, true);
+    if (!is_array($release) || empty($release['tag_name'])) {
+        return null;
+    }
+    return $release;
+}
+
 function checkForModuleUpdates(PDO $pdo): array
 {
     $availableUpdates = [];
@@ -332,40 +363,238 @@ function checkForModuleUpdates(PDO $pdo): array
         }
 
         $localManifest = json_decode(file_get_contents($localManifestPath), true);
-        if (!$localManifest || !isset($localManifest['update']) || !isset($localManifest['version'])) {
+        if (!$localManifest || !isset($localManifest['version'])) {
             continue;
         }
 
         $localVersion = $localManifest['version'];
-        $updateUrl = rtrim($localManifest['update'], '/') . '/module.json';
+        $updated = false;
 
-        $remoteManifestJson = fetchUrlWithCurl($updateUrl);
-        if ($remoteManifestJson === false) {
-            continue;
-        }
+        // 1) Declared update manifest (e.g. kwelie.com) when present.
+        if (!empty($localManifest['update'])) {
+            $updateUrl = rtrim($localManifest['update'], '/') . '/module.json';
+            $remoteManifestJson = fetchUrlWithCurl($updateUrl);
+            if ($remoteManifestJson !== false) {
+                $remoteManifest = json_decode($remoteManifestJson, true);
+                if (is_array($remoteManifest) && isset($remoteManifest['version'])
+                    && version_compare($remoteManifest['version'], $localVersion, '>')) {
+                    $pageUrl = rtrim($localManifest['update'], '/');
+                    if (isset($remoteManifest['page_url'])) {
+                        $pageUrl .= '/' . ltrim($remoteManifest['page_url'], '/');
+                    }
 
-        $remoteManifest = json_decode($remoteManifestJson, true);
-        if (!$remoteManifest || !isset($remoteManifest['version'])) {
-            continue;
-        }
-
-        $remoteVersion = $remoteManifest['version'];
-
-        if (version_compare($remoteVersion, $localVersion, '>')) {
-            $pageUrl = rtrim($localManifest['update'], '/');
-            if (isset($remoteManifest['page_url'])) {
-                $pageUrl .= '/' . ltrim($remoteManifest['page_url'], '/');
+                    $availableUpdates[] = [
+                        'path' => $moduleDir,
+                        'name' => $remoteManifest['name'] ?? $localManifest['name'],
+                        'current_version' => $localVersion,
+                        'new_version' => $remoteManifest['version'],
+                        'summary' => $remoteManifest['summary'] ?? 'No summary available.',
+                        'page_url' => $pageUrl,
+                        'notes' => (string)($remoteManifest['notes'] ?? ''),
+                        'download_url' => $remoteManifest['download_url'] ?? null,
+                        'digest' => $remoteManifest['sha256'] ?? null
+                    ];
+                    $updated = true;
+                }
             }
+        }
+        if ($updated) {
+            continue;
+        }
 
-            $availableUpdates[] = [
-                'name' => $remoteManifest['name'] ?? $localManifest['name'],
-                'current_version' => $localVersion,
-                'new_version' => $remoteVersion,
-                'summary' => $remoteManifest['summary'] ?? 'No summary available.',
-                'page_url' => $pageUrl
-            ];
+        // 2) Fallback: the module's GitHub release (open-source / self-hosted).
+        $repo = github_module_repo($moduleDir, $localManifest);
+        if ($repo !== null) {
+            $release = github_latest_release($repo);
+            if ($release !== null && !empty($release['tag_name'])) {
+                $remoteVersion = ltrim((string)$release['tag_name'], 'vV');
+                if (version_compare($remoteVersion, $localVersion, '>')) {
+                    $downloadUrl = null;
+                    $digest = null;
+                    foreach (($release['assets'] ?? []) as $asset) {
+                        $aname = (string)($asset['name'] ?? '');
+                        if (strtolower(pathinfo($aname, PATHINFO_EXTENSION)) === 'dmod') {
+                            $downloadUrl = $asset['browser_download_url'] ?? null;
+                            $digest = $asset['digest'] ?? null;
+                            break;
+                        }
+                    }
+                    $availableUpdates[] = [
+                        'path' => $moduleDir,
+                        'name' => $localManifest['name'] ?? $moduleDir,
+                        'current_version' => $localVersion,
+                        'new_version' => $remoteVersion,
+                        'summary' => 'New release on GitHub: ' . ($release['name'] ?? $release['tag_name']),
+                        'page_url' => $release['html_url'] ?? ('https://github.com/' . $repo),
+                        'notes' => (string)($release['body'] ?? ''),
+                        'download_url' => $downloadUrl,
+                        'digest' => $digest
+                    ];
+                }
+            }
         }
     }
 
     return $availableUpdates;
+}
+
+function module_rrmdir(string $dir): void
+{
+    if (!is_dir($dir)) {
+        return;
+    }
+    $items = scandir($dir);
+    if ($items === false) {
+        return;
+    }
+    foreach ($items as $item) {
+        if ($item === '.' || $item === '..') {
+            continue;
+        }
+        $path = $dir . '/' . $item;
+        if (is_dir($path)) {
+            module_rrmdir($path);
+        } else {
+            @unlink($path);
+        }
+    }
+    @rmdir($dir);
+}
+
+function module_update_install(string $modulePath, string $downloadUrl, string $expectedVersion, ?string $digest = null): array
+{
+    if (!defined('MODULES_PATH')) {
+        return ['ok' => false, 'message' => 'MODULES_PATH not defined.'];
+    }
+    $modulesDir = rtrim(MODULES_PATH, '/') . '/';
+    $finalPath = $modulesDir . $modulePath;
+    if (!is_dir($finalPath)) {
+        return ['ok' => false, 'message' => "Module '$modulePath' is not installed."];
+    }
+
+    $localManifestPath = $finalPath . '/module.json';
+    $localVersion = '0.0.0';
+    if (is_file($localManifestPath)) {
+        $lm = json_decode((string)file_get_contents($localManifestPath), true);
+        if (is_array($lm) && isset($lm['version'])) {
+            $localVersion = (string)$lm['version'];
+        }
+    }
+    if (version_compare($expectedVersion, $localVersion, '<=')) {
+        return ['ok' => false, 'message' => "Version $expectedVersion is not newer than the installed $localVersion."];
+    }
+
+    $tmpDir = sys_get_temp_dir() . '/kwelie_modupd_' . bin2hex(random_bytes(6));
+    if (!mkdir($tmpDir, 0777, true)) {
+        return ['ok' => false, 'message' => 'Could not create a temporary folder.'];
+    }
+
+    $body = fetchUrlWithCurl($downloadUrl);
+    if ($body === false || $body === '') {
+        module_rrmdir($tmpDir);
+        return ['ok' => false, 'message' => 'Could not download the module archive.'];
+    }
+    $zipPath = $tmpDir . '/module.dmod';
+    file_put_contents($zipPath, $body);
+
+    if ($digest !== null && $digest !== '') {
+        $expected = $digest;
+        if (stripos($expected, 'sha256:') === 0) {
+            $expected = substr($expected, 7);
+        }
+        if (strtolower(hash_file('sha256', $zipPath)) !== strtolower($expected)) {
+            module_rrmdir($tmpDir);
+            return ['ok' => false, 'message' => 'Checksum mismatch — the download was not installed.'];
+        }
+    }
+
+    if (!defined('LIB_PATH') || !is_file(LIB_PATH . 'pclzip/pclzip.lib.php')) {
+        module_rrmdir($tmpDir);
+        return ['ok' => false, 'message' => 'PclZip library not found.'];
+    }
+    require_once(LIB_PATH . 'pclzip/pclzip.lib.php');
+    $archive = new PclZip($zipPath);
+    $archiveList = $archive->listContent();
+    if (!is_array($archiveList)) {
+        module_rrmdir($tmpDir);
+        return ['ok' => false, 'message' => 'Could not read the module archive.'];
+    }
+    $unsafeEntry = false;
+    foreach ($archiveList as $entry) {
+        $zname = str_replace('\\', '/', (string)($entry['stored_filename'] ?? ($entry['filename'] ?? '')));
+        if ($zname === '') {
+            continue;
+        }
+        if ($zname[0] === '/' || preg_match('#^[a-zA-Z]:#', $zname)) {
+            $unsafeEntry = true;
+            break;
+        }
+        foreach (explode('/', $zname) as $seg) {
+            if ($seg === '..') {
+                $unsafeEntry = true;
+                break 2;
+            }
+        }
+    }
+    if ($unsafeEntry) {
+        module_rrmdir($tmpDir);
+        return ['ok' => false, 'message' => 'Archive contains an unsafe path. Installation aborted.'];
+    }
+    $extractDir = $tmpDir . '/extract';
+    if (!mkdir($extractDir, 0777, true)) {
+        module_rrmdir($tmpDir);
+        return ['ok' => false, 'message' => 'Could not create the extraction folder.'];
+    }
+    $result = $archive->extract(PCLZIP_OPT_PATH, $extractDir);
+    if ($result == 0) {
+        module_rrmdir($tmpDir);
+        return ['ok' => false, 'message' => 'Extraction failed: ' . $archive->errorInfo(true)];
+    }
+
+    $manifestRoot = null;
+    if (is_file($extractDir . '/module.json')) {
+        $manifestRoot = $extractDir;
+    } else {
+        $subs = array_values(array_filter(scandir($extractDir) ?: [], static fn($d) => $d !== '.' && $d !== '..'));
+        if (count($subs) === 1 && is_dir($extractDir . '/' . $subs[0]) && is_file($extractDir . '/' . $subs[0] . '/module.json')) {
+            $manifestRoot = $extractDir . '/' . $subs[0];
+        }
+    }
+    if ($manifestRoot === null) {
+        module_rrmdir($tmpDir);
+        return ['ok' => false, 'message' => 'module.json not found in the archive.'];
+    }
+    $newManifest = json_decode((string)file_get_contents($manifestRoot . '/module.json'), true);
+    $newVersion = (is_array($newManifest) && isset($newManifest['version'])) ? (string)$newManifest['version'] : '';
+    if ($newVersion === '' || version_compare($newVersion, $expectedVersion, '!=')) {
+        module_rrmdir($tmpDir);
+        return ['ok' => false, 'message' => 'Archive version does not match the detected version.'];
+    }
+
+    $backupBase = (defined('DATA_PATH') ? DATA_PATH : PRIVATE_PATH . '/data/') . 'module_backups/';
+    if (!is_dir($backupBase)) {
+        @mkdir($backupBase, 0777, true);
+    }
+    $backupPath = $backupBase . $modulePath . '_' . date('Ymd_His');
+    if (!rename($finalPath, $backupPath)) {
+        module_rrmdir($tmpDir);
+        return ['ok' => false, 'message' => 'Could not back up the current module.'];
+    }
+
+    if (!is_dir($finalPath) && !mkdir($finalPath, 0775, true)) {
+        rename($backupPath, $finalPath);
+        module_rrmdir($tmpDir);
+        return ['ok' => false, 'message' => 'Could not recreate the module folder.'];
+    }
+    try {
+        copyDirRecursive($manifestRoot, $finalPath);
+    } catch (Throwable $e) {
+        module_rrmdir($finalPath);
+        rename($backupPath, $finalPath);
+        module_rrmdir($tmpDir);
+        return ['ok' => false, 'message' => 'Copy failed — previous version restored.'];
+    }
+    module_rrmdir($tmpDir);
+
+    return ['ok' => true, 'message' => "Module '$modulePath' updated to $newVersion.", 'backup' => $backupPath];
 }
